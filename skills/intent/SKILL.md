@@ -102,7 +102,7 @@ Some intents are a kind of work, whatever their size. Check these first:
 
 | The intent is to... | Do this |
 | --- | --- |
-| Understand something: how the code works, why it does something, where something lives | Answer it from the code, without changing anything. If the answer shows work to do, say so and ask whether to do it. |
+| Understand something: explain how a service or workflow works, why the code does something, where something lives | Answer it from the code, without changing anything. See **Answers**. |
 | Fix something broken, throwing, failing or slow, when the cause isn't known | Use `diagnosing-bugs` to find the cause, then fix it at its size. After a hard one, use `retro` to find what would have caught it. |
 | Check, test or audit something and report on it | Do the checking, and write a report: what was covered, what passed, and each finding with its evidence (steps, output, screenshots). See **Reports**. |
 | Answer "how should this look?" or "does this logic feel right?" | Use `prototype`. See **Research and prototypes**. |
@@ -130,6 +130,17 @@ Both answer a question; neither is the work itself. Know which question they're 
 - **Prototype**: before you build it, say which question it answers and which kind it is: logic or UI. It's throwaway code kept on a `prototype/<name>` branch, out of main.
   - If it came up while grilling, show me the result and settle the question with me, then carry on.
   - Record the verdict, the question and the answer, where the work will find it: on the issue if there is one; in the spec when the work is **Large**; otherwise in the commit message of the change it led to.
+
+### Answers
+
+An answer explains things; it doesn't change them.
+
+- Make sure you know what I'm asking about. "The workflow for service y" could mean what the service does step by step, or how it's built, run and deployed. If it could mean either, ask in the playback.
+- Trace it through the code end to end; don't answer from file names or docs alone. Check docs and comments against the code, and say where they disagree.
+- Split a big trace by area, and run the areas in parallel subagents.
+- Use the project's own terms from `GLOSSARY.md`. Show flows with the smallest picture that makes them clear: a call tree, a sequence diagram, a state list. Point to the code with `file:line` so I can follow it.
+- Say what you couldn't confirm, and what you only inferred.
+- Answer in the conversation. If it's worth keeping, ask whether to save it as a doc in the repo. If the answer shows work to do, say so and ask whether to do it.
 
 ### Reports
 
