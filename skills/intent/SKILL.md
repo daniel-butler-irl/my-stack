@@ -42,12 +42,13 @@ Skills marked **(you)** you call yourself with the Skill tool. Skills marked **(
 ### By size
 
 - **Small**: start work now. No spec, no tickets.
-  - If there's a seam to test at, call `tdd` (you). Otherwise make the change and run the checks the repo has.
+  - If it changes what code does, call `tdd` (you) where there's a seam to test at.
+  - Anything else (docs, a README, comments, copy, config that no test covers) has no behaviour to test: make the change, then check it the way that kind of change is checked, such as links resolving, the page rendering, or the repo's linters passing.
   - If it turns out to be bigger than it looked, stop and size it again.
 - **Medium**: settle the decisions first, then build in this session.
   - Call `grilling` (you). Also call `domain-modeling` (you) when the intent names or changes domain terms.
   - When we've reached a shared understanding, check the size again: if the grilling showed it won't fit in one session, carry on with the **Large** route at `/to-spec`.
-  - Otherwise build it with `tdd` (you) at the seams we agreed, then call `code-review` (you).
+  - Otherwise build it: with `tdd` (you) at the seams we agreed if it changes what code does, directly if it doesn't. Then call `code-review` (you).
 - **Large**: settle the decisions, then turn them into work that more than one session can pick up.
   1. Call `grilling` and `domain-modeling` (you).
   2. Then tell me to run `/to-spec` (me), then `/to-tickets` (me).
