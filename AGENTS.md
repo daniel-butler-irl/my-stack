@@ -126,3 +126,13 @@ If the change to `intent` changes how it routes, add an `intent:` line under `##
 ## Updating references
 
 When the owner asks to update the references or check for upstream changes, follow the `update-skills` skill in [`skills/update-skills/SKILL.md`](skills/update-skills/SKILL.md). It pulls every source, finds what changed upstream in each skill, and proposes the changes to the owner before touching anything.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in this repo's GitHub Issues, through the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
