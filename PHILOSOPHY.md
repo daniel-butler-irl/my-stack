@@ -43,6 +43,18 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 - **Why:** not stated yet. I kept this even for fully autonomous runs: pushing to a shared branch, deleting data, migrations, and anything outside the repo wait for me.
 - **Since:** 2026-11-16
 
+## Code quality
+
+### Quality gates are recommended when a repo needs them, then enforced; they're never forced on every repo
+
+- **Why:** "Because the gates are optional you wouldn't need them for every repository. It should recommend the gates when needed and when they are needed then we build in agent hooks to enforce them." For example, "a simple script written in Golang probably doesn't need a crap score."
+- **Since:** 2026-11-16
+
+### Agents don't write comments in code, except what pstack's keep list allows
+
+- **Why:** Agents litter code with comments, and those comments send later agents off in the wrong direction. "I want to ensure that we have something that stops the agents writing comments in the code." I chose pstack's keep list (legal headers, public API docs, behaviour forced by something external, issue or RFC links) over allowing any why-comment.
+- **Since:** 2026-11-16
+
 ## Superseded
 
 Nothing yet.
