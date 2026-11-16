@@ -226,11 +226,11 @@ def cmd_check(args: argparse.Namespace) -> int:
             try:
                 old = read_version(base_files[skill_md])
                 new = read_version(head_files[skill_md])
-                if new is None:
-                    continue  # reported above
+                if new is None or old is None:
+                    continue  # unversioned before: any valid version will do
                 if old is not None and parse(new) < parse(old):
                     errors.append(f"{skill}: version went down, {old} -> {new}")
-                elif not same and (old is None or parse(new) <= parse(old)):
+                elif not same and parse(new) <= parse(old):
                     errors.append(
                         f"{skill}: changed but still at {new}. "
                         f"Run: scripts/skills.py bump {skill} <major|minor|patch>"
