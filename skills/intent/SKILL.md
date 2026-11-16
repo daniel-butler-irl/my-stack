@@ -23,7 +23,7 @@ When one of my decisions turns up partway through the work, stop at that point, 
 The skills in this stack sit next to this one, at `../<name>/SKILL.md` from this file.
 
 - Skills you can call with the Skill tool, call that way.
-- Some skills are set so only I can start them by command (`disable-model-invocation: true`): `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder`, `implement`, `implement-spec`, `handoff`, `retro`, `setup-matt-pocock-skills` and `update-skills`. Asking for my intent is asking for those too, when the work needs them. Read the skill's `SKILL.md` and follow it here, as if I had typed its command.
+- Some skills are set so only I can start them by command (`disable-model-invocation: true`): `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder`, `implement`, `implement-spec`, `handoff`, `retro`, `setup-matt-pocock-skills`, `update-skills`, `blast-radius`, `correct` and `unslop`. Asking for my intent is asking for those too, when the work needs them. Read the skill's `SKILL.md` and follow it here, as if I had typed its command.
 - If you can't run a skill (you can't find its `SKILL.md`, it isn't installed, this harness won't let you, or it has to start in a fresh session), say so and why. Give me the exact command to paste, with its argument, in its own code block, and stop there. Don't fake the skill's work from memory.
 
 Either way, read a skill's `SKILL.md` before you use it. The summaries below are for orientation, and the skill wins when they disagree. If a skill exists that isn't in this file, use it when its `description` fits.
@@ -111,6 +111,9 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 | Kick ideas around, explore options or see what's out there: there's no intent yet, just an area | Use `brainstorm` instead of sizing. If I want to carry on from what it records, that record is the intent. |
 | Stress-test a plan or idea, with nothing to build yet | Use `grill-with-docs`, or `grilling` when there's no repo to keep docs in. |
 | Improve a module's design, find a seam, make code easier to test | Use `codebase-design` to design the change, then do it at its size. |
+| Find out what a change could break outside its diff, or check a small diff I don't trust | Use `blast-radius`. |
+| Stop agents repeating a mistake I keep correcting in this repo | Use `correct`. |
+| Clean up writing so it doesn't read as AI-written | Use `unslop`. |
 | Open a PR | Push the branch and open it, with the body written by `pr`. |
 | Carry on with a wayfinder map | Use `wayfinder` to work its next ticket. |
 | Build a spec that already has tickets | Use `implement-spec`. |
