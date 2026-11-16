@@ -74,6 +74,7 @@ For each changed skill, list the upstream changes as ideas, not diffs. An idea i
 - **Why I might want it**: the problem it solves or what it improves, and how that fits the way my skill works. Be concrete: name the step or situation in my skill it would affect.
 - **Why I might not**: if it conflicts with something I wrote on purpose, adds weight for little gain, or only suits upstream's setup. Leave this out if there's no real reason.
 - **Already covered?**: yes, partly or no, with where in my skill.
+- **Fits my philosophy?**: check it against `PHILOSOPHY.md`. If it conflicts with a stance, name the stance. Recommend skipping it, or say it's my call whether the stance should change.
 - **Recommendation**: take it, skip it, or my call, in one line.
 
 Put wording-only and formatting-only changes in a single line at the end of the skill's section, or leave them out.
@@ -93,6 +94,7 @@ For each idea I pick, work it into my skill in my own wording and structure:
 - Add or adjust only what the idea needs. Keep everything else as it is.
 - Write it the way the rest of my skill is written. Never paste upstream's text or replace whole sections.
 - If an idea conflicts with something I wrote, ask me instead of choosing.
+- If I take an idea that conflicts with a stance in `PHILOSOPHY.md`, ask me why, and record the change with `record-philosophy`.
 - If I pick nothing for a skill, don't change its content.
 
 ## 7. Record the new sha

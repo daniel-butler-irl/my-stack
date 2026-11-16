@@ -4,6 +4,9 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
+- record-philosophy: new skill. Records your stances on how you work, with your reasons, in `PHILOSOPHY.md` as you state them, so you don't have to repeat them; old views are kept as superseded.
+- update-skills: checks each upstream idea against `PHILOSOPHY.md` and flags any that conflict with a stance.
+- retro: checks the session against `PHILOSOPHY.md` and records stances you stated that aren't there yet.
 - how: new skill, from pstack. Explains how a subsystem works or where something should live.
 - why: new skill, from pstack. Answers why the code is built a certain way from its commits and PR discussions.
 - intent: interfaces, seams and the data model are yours to decide, and the agent suggests patterns for them unprompted; how the code works behind an agreed interface is the agent's call. Once you agree the playback it works without checking in, parking any design decision nothing settled and bringing them all to you together, and still stopping before anything hard to undo.
