@@ -1,0 +1,5 @@
+interface:
+  display_name: "Intent"
+  short_description: "Say what you want to do and get routed"
+policy:
+  allow_implicit_invocation: false
