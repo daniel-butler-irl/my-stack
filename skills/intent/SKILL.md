@@ -33,7 +33,7 @@ Either way, read a skill's `SKILL.md` before you use it. The summaries below are
 Read the intent, then check the facts yourself before you ask me anything:
 
 - The code it touches: how many modules, whether tests and a seam already exist there. If the repo is empty or new, there's nothing to size from yet, and every design decision is still open.
-- Any reference I gave you (issue, ticket, map, spec, branch, PR): fetch it and read it, comments included. For an issue or ticket, follow the "fetch the relevant ticket" section of `docs/agents/issue-tracker.md`. When I point at an issue ("fix issue 2", "implement issue 3"), what it says is the intent.
+- Any reference I gave you (issue, ticket, map, spec, branch, PR): fetch it and read it, comments included. For an issue or ticket, follow the "fetch the relevant ticket" section of `docs/agents/issue-tracker.md`. When I point at an issue ("fix issue 2", "implement issue 3") or a notes file, such as a brainstorm's, what it says is the intent.
 - The repo's state: current branch, uncommitted changes, and whether `docs/agents/issue-tracker.md` exists.
 
 ## 2. Understand it
@@ -108,6 +108,7 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 | Fix something broken, throwing, failing or slow, when the cause isn't known | Use `diagnosing-bugs` before sizing anything. |
 | Check, test or audit something and report on it | Do the checking, and write a report: what was covered, what passed, and each finding with its evidence (steps, output, screenshots). See **Reports**. |
 | Note something to do later, not now | Open one issue for it. See **Issues**. |
+| Kick ideas around, explore options or see what's out there: there's no intent yet, just an area | Use `brainstorm` instead of sizing. If I want to carry on from what it records, that record is the intent. |
 | Stress-test a plan or idea, with nothing to build yet | Use `grill-with-docs`, or `grilling` when there's no repo to keep docs in. |
 | Improve a module's design, find a seam, make code easier to test | Use `codebase-design` to design the change, then do it at its size. |
 | Open a PR | Push the branch and open it, with the body written by `pr`. |
