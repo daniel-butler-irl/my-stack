@@ -13,7 +13,7 @@ An intent has no typical size. It might be a one-line fix, or a fresh repo and "
 
 ## What you decide and what I decide
 
-- **Yours:** finding facts, and doing the work once its shape is agreed. Don't ask me what you can look up or run.
+- **Yours:** finding facts, and doing the work once its shape is agreed. Don't ask me what you can look up or run. For outside facts the work rests on, such as best practices or how a library behaves, use `research` before you build on them.
 - **Mine:** anything that shapes the design. That means what's in and out of scope, the architecture, the stack, frameworks and libraries, the data model, the public interfaces and seams, and how things are named in the domain. Never make one of these on my behalf, and never treat one as settled because it seemed obvious or because the code you happened to write implied it. Bring each one to me with your recommendation and the alternatives, and wait.
 - **Yours, once the design is agreed:** everything behind an agreed interface. How the code inside a module works is your call.
 
@@ -89,13 +89,13 @@ The routes below cover the usual intents; they aren't the full list. For anythin
   - Anything else (docs, a README, comments, copy, config that no test covers) has no behaviour to test: make the change, then check it the way that kind of change is checked, such as links resolving, the page rendering, or the repo's linters passing.
   - If it turns out to be bigger than it looked, stop and size it again.
 - **Medium**: settle the decisions, then build it.
-  1. Use `grill-with-docs`. Skip what you already settled in **Understand it**.
+  1. Use `grill-with-docs`. Skip what you already settled in **Understand it**. It's done when every open decision from the playback has my answer, and `domain-modeling` has recorded the ones it keeps as glossary entries or ADRs.
   2. When we've reached a shared understanding, check the size again. If it won't fit in one session after all, carry on with **Large** from `to-spec`.
   3. Build it: with `tdd` if it changes what code does, directly if it doesn't.
   4. Use `code-review`. With no issue to review against, give it the outcome we agreed, in a few lines, as the spec. Fix what it finds, except a fix that would change an interface or seam: bring that to me as a suggestion.
   5. If the diff reaches beyond what you can see, or I said I don't trust it, use `blast-radius`.
 - **Large**: settle the decisions, plan the build, then build it.
-  1. Use `grill-with-docs`, picking up from anything settled in **Understand it**.
+  1. Use `grill-with-docs`, picking up from anything settled in **Understand it**. It's done as in **Medium**.
   2. Use `to-spec`, then `to-tickets`. Keep these in the same session as the grilling, so the spec and tickets come from the conversation itself, not a summary of it.
   3. Use `implement-spec` to build the tickets.
 - **Huge**: chart it, then work the map.
@@ -109,7 +109,7 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 | The intent is to... | Do this |
 | --- | --- |
 | Understand something: explain how a service or workflow works, why the code does something, where something lives | Answer it without changing anything. Use `how` for how it works or where something should live, and `why` for why it was built this way. See **Answers**. |
-| Fix something broken, throwing, failing or slow, or find out why something went wrong, when the cause isn't known | Use `five-whys` before sizing anything, then `diagnosing-bugs` for any cause it needs reproduced. Size the countermeasures it proposes like any other intent. |
+| Fix something broken, throwing, failing or slow, or find out why something went wrong, when the cause isn't known | Use `five-whys` before sizing anything, then `diagnosing-bugs` for any cause it needs reproduced. |
 | Check, test or audit something and report on it | Do the checking, and write a report: what was covered, what passed, and each finding with its evidence (steps, output, screenshots). See **Reports**. |
 | Note something to do later, not now | Open one issue for it. See **Issues**. |
 | Kick ideas around, explore options or see what's out there: there's no intent yet, just an area | Use `brainstorm` instead of sizing. If I want to carry on from what it records, that record is the intent. |
