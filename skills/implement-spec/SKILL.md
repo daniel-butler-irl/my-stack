@@ -32,12 +32,16 @@ Communication to and from subagents should be sparse. Communicate primarily thro
    - calls the Skill tool with `tdd` to build the ticket;
    - merges the integration branch tip into its own branch before reporting done
 
+   If a ticket needs an **interface** or **seam** that the spec and tickets didn't settle, the implementer stops that ticket and reports it as parked, with its recommendation and the alternatives. It doesn't pick one itself (see the "Who decides" section of `codebase-design`).
+
 5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 
-7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
+7. Once every ticket is complete or parked, call the Skill tool with `code-review` on the integration branch. Fix the issues it raises in a single fresh **implementer subagent**, except any fix that would change an **interface** or **seam**: treat that as a parked decision.
 
-8. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
+8. If any tickets were parked, bring their decisions to the user together, each with its recommendation and the alternatives. Once the user answers, build those tickets the same way and run step 7 again.
 
-9. Clean up all **implementer subagent** worktrees.
+9. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
+
+10. Clean up all **implementer subagent** worktrees.

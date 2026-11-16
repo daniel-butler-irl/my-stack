@@ -19,6 +19,43 @@ Use it as a **template**: a worked example of how one developer turned their wor
 
 The value isn't in the specific skills. It's in the approach: being explicit about how you work, so an agent can work the same way.
 
+## The skills
+
+Start with [`/intent`](skills/intent/SKILL.md). Tell it what you want; it sizes the work and runs the other skills as the work needs them. Agents suggest designs and I make the decisions; once those are made, the agent works on its own. [`PHILOSOPHY.md`](PHILOSOPHY.md) has the reasons.
+
+"Mine" means I wrote it. The rest started from a skill in `vendor/` and I've reshaped it; the upstream comment in each `SKILL.md` says where it came from.
+
+| Stage | Skill | What it's for | Origin |
+| --- | --- | --- | --- |
+| Start | `intent` | The entry point: sizes the work and drives it through the other skills | Mine |
+| Start | `brainstorm` | Exploring an area before there's an intent | Mine |
+| Settle decisions | `grilling` | A relentless interview to stress-test a plan or idea | Matt Pocock |
+| Settle decisions | `grill-with-docs` | Grilling that writes the glossary and ADRs as it goes | Matt Pocock |
+| Settle decisions | `domain-modeling` | Keeping the project's glossary and ADRs | Matt Pocock |
+| Settle decisions | `codebase-design` | Deep modules, interfaces and seams, and who decides them | Matt Pocock |
+| Settle decisions | `prototype` | Throwaway code to answer a design question | Matt Pocock |
+| Settle decisions | `research` | Facts from primary sources, saved as notes | Matt Pocock |
+| Plan | `to-spec` | Turns the conversation into a spec on the issue tracker | Matt Pocock |
+| Plan | `to-tickets` | Breaks a spec into tickets with blocking edges | Matt Pocock |
+| Plan | `wayfinder` | Maps work too big for one session as decision tickets | Matt Pocock |
+| Build | `tdd` | Red, green, refactor at agreed seams | Matt Pocock |
+| Build | `implement` | Builds one ticket | Matt Pocock |
+| Build | `implement-spec` | Builds a whole spec's tickets with parallel subagents | Matt Pocock |
+| Build | `diagnosing-bugs` | The diagnosis loop for hard bugs and slowdowns | Matt Pocock |
+| Check | `code-review` | Reviews a diff against the standards and the spec | Matt Pocock |
+| Check | `blast-radius` | Finds what a change breaks outside its diff, and proves it's safe | pstack |
+| Understand | `how` | Explains how a subsystem works or where something belongs | pstack |
+| Understand | `why` | Explains why code is built a certain way, from its history | pstack |
+| Ship | `pr` | Writes the PR body | Matt Pocock |
+| Write | `unslop` | Cuts AI tells from prose people read | pstack |
+| Write | `writing-for-agents` | How to write skills and agent instruction files | Matt Pocock |
+| Improve | `retro` | Looks back on a session to improve the setup | Matt Pocock |
+| Improve | `correct` | Makes mistakes agents keep repeating impossible | pstack |
+| Improve | `record-philosophy` | Records my stances and reasons in `PHILOSOPHY.md` | Mine |
+| Hand off | `handoff` | Compacts the session for another agent | Matt Pocock |
+| Set up | `setup-matt-pocock-skills` | Sets up a repo's issue tracker and docs for these skills | Matt Pocock |
+| Set up | `update-skills` | Pulls upstream changes and proposes them to my skills | Mine |
+
 ## Layout
 
 Each skill lives in its own directory under `skills/`, with a `SKILL.md` file that holds the skill's name, its description (which controls when it triggers) and its instructions:
@@ -29,6 +66,7 @@ skills/
     SKILL.md
     agents/
       openai.yaml  # optional: Codex display name and invocation policy
+PHILOSOPHY.md      # what I think about how I work, and why
 CHANGELOG.md       # the stack's version and release notes
 scripts/
   release.py       # checks the changelog and publishes releases

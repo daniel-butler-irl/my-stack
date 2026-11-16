@@ -14,16 +14,19 @@ An intent has no typical size. It might be a one-line fix, or a fresh repo and "
 ## What you decide and what I decide
 
 - **Yours:** finding facts, and doing the work once its shape is agreed. Don't ask me what you can look up or run.
-- **Mine:** anything that shapes the design. That means what's in and out of scope, the architecture, the stack, frameworks and libraries, the data model, the public interfaces, and how things are named in the domain. Never make one of these on my behalf, and never treat one as settled because it seemed obvious or because the code you happened to write implied it. Bring each one to me with your recommendation and the alternatives, and wait.
+- **Mine:** anything that shapes the design. That means what's in and out of scope, the architecture, the stack, frameworks and libraries, the data model, the public interfaces and seams, and how things are named in the domain. Never make one of these on my behalf, and never treat one as settled because it seemed obvious or because the code you happened to write implied it. Bring each one to me with your recommendation and the alternatives, and wait.
+- **Yours, once the design is agreed:** everything behind an agreed interface. How the code inside a module works is your call.
 
-When one of my decisions turns up partway through the work, stop at that point, put it to me, and carry on once I've answered. Don't assume anything I haven't said; if the work depends on it, ask.
+Suggest architecture patterns and design options whenever you see a good one, even when I didn't ask. Suggesting is your job; deciding is mine.
+
+When one of my decisions turns up partway through the work, don't stop everything and don't decide it. Park the piece that depends on it, carry on with everything that doesn't, and bring every parked decision to me together, each with your recommendation and the alternatives. Don't assume anything I haven't said; if the work depends on it, ask.
 
 ## Running other skills
 
 The skills in this stack sit next to this one, at `../<name>/SKILL.md` from this file.
 
 - Skills you can call with the Skill tool, call that way.
-- Some skills are set so only I can start them by command (`disable-model-invocation: true`): `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder`, `implement`, `implement-spec`, `handoff`, `retro`, `setup-matt-pocock-skills` and `update-skills`. Asking for my intent is asking for those too, when the work needs them. Read the skill's `SKILL.md` and follow it here, as if I had typed its command.
+- Some skills are set so only I can start them by command (`disable-model-invocation: true`): `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder`, `implement`, `implement-spec`, `handoff`, `retro`, `setup-matt-pocock-skills`, `update-skills`, `blast-radius`, `correct`, `how` and `why`. Asking for my intent is asking for those too, when the work needs them. Read the skill's `SKILL.md` and follow it here, as if I had typed its command.
 - If you can't run a skill (you can't find its `SKILL.md`, it isn't installed, this harness won't let you, or it has to start in a fresh session), say so and why. Give me the exact command to paste, with its argument, in its own code block, and stop there. Don't fake the skill's work from memory.
 
 Either way, read a skill's `SKILL.md` before you use it. The summaries below are for orientation, and the skill wins when they disagree. If a skill exists that isn't in this file, use it when its `description` fits.
@@ -73,7 +76,7 @@ Before you do anything, play it back to me and wait for my answer:
 
 End with "Is that right?" If I correct you, play it back again. If the intent holds several separate pieces of work, list them in the order you'd do them, the ones the others depend on first.
 
-Once I say yes, carry on without checking in again, except before anything hard to undo (deleting data, a migration, pushing to a shared branch, anything outside this repo).
+Once I say yes, the design is settled and the work is yours: carry on without checking in again. The only exceptions are a design decision nothing settled (park it, as in **What you decide and what I decide**) and anything hard to undo (deleting data, a migration, pushing to a shared branch, anything outside this repo), which waits for me.
 
 ## 5. Do the work
 
@@ -89,7 +92,8 @@ The routes below cover the usual intents; they aren't the full list. For anythin
   1. Use `grill-with-docs`. Skip what you already settled in **Understand it**.
   2. When we've reached a shared understanding, check the size again. If it won't fit in one session after all, carry on with **Large** from `to-spec`.
   3. Build it: with `tdd` if it changes what code does, directly if it doesn't.
-  4. Use `code-review`. With no issue to review against, give it the outcome we agreed, in a few lines, as the spec. Fix what it finds.
+  4. Use `code-review`. With no issue to review against, give it the outcome we agreed, in a few lines, as the spec. Fix what it finds, except a fix that would change an interface or seam: bring that to me as a suggestion.
+  5. If the diff reaches beyond what you can see, or I said I don't trust it, use `blast-radius`.
 - **Large**: settle the decisions, plan the build, then build it.
   1. Use `grill-with-docs`, picking up from anything settled in **Understand it**.
   2. Use `to-spec`, then `to-tickets`. Keep these in the same session as the grilling, so the spec and tickets come from the conversation itself, not a summary of it.
@@ -104,13 +108,15 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 
 | The intent is to... | Do this |
 | --- | --- |
-| Understand something: explain how a service or workflow works, why the code does something, where something lives | Answer it from the code, without changing anything. See **Answers**. |
+| Understand something: explain how a service or workflow works, why the code does something, where something lives | Answer it without changing anything. Use `how` for how it works or where something should live, and `why` for why it was built this way. See **Answers**. |
 | Fix something broken, throwing, failing or slow, when the cause isn't known | Use `diagnosing-bugs` before sizing anything. |
 | Check, test or audit something and report on it | Do the checking, and write a report: what was covered, what passed, and each finding with its evidence (steps, output, screenshots). See **Reports**. |
 | Note something to do later, not now | Open one issue for it. See **Issues**. |
 | Kick ideas around, explore options or see what's out there: there's no intent yet, just an area | Use `brainstorm` instead of sizing. If I want to carry on from what it records, that record is the intent. |
 | Stress-test a plan or idea, with nothing to build yet | Use `grill-with-docs`, or `grilling` when there's no repo to keep docs in. |
 | Improve a module's design, find a seam, make code easier to test | Use `codebase-design` to design the change, then do it at its size. |
+| Find out what a change could break outside its diff, or check a small diff I don't trust | Use `blast-radius`. |
+| Stop agents repeating a mistake I keep correcting in this repo | Use `correct`. |
 | Open a PR | Push the branch and open it, with the body written by `pr`. |
 | Carry on with a wayfinder map | Use `wayfinder` to work its next ticket. |
 | Build a spec that already has tickets | Use `implement-spec`. |

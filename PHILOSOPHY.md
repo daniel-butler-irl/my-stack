@@ -1,0 +1,48 @@
+# Philosophy
+
+What I think about how I work, and why. Agents keep this up to date from what I tell them, through the [`record-philosophy`](skills/record-philosophy/SKILL.md) skill, so I don't have to repeat myself. Each stance has my reasoning and the date I stated it. When I change my mind, the old view moves to **Superseded** instead of being deleted.
+
+New skills should fit what's here. When one doesn't, either the skill changes to match, or I decide this file is wrong and it gets updated with my new reasoning.
+
+## Building the stack
+
+### I pick and choose skills from other people's frameworks, then make them my own
+
+- **Why:** "I don't follow any one skill framework. I pick and choose skills from other people's frameworks when I need them or when they fit how I work, then tweak them for my own use." (README)
+- **Since:** 2026-11-16
+
+### Matt Pocock's skills are my base
+
+- **Why:** "His philosophy aligns more to mine." In particular, he keeps design decisions with the human while giving agents more freedom to run the work.
+- **Since:** 2026-11-16
+
+### My philosophy is recorded, not repeated
+
+- **Why:** So I "don't have to keep telling you over and over again". There should be one document of my thoughts on the workflows and why we do things the way we do them.
+- **Since:** 2026-11-16
+
+## Agents and design decisions
+
+### Agents suggest architecture; I make the final decision
+
+- **Why:** "The agents should be suggesting architecture patterns and making suggestions but the user makes the final decisions." This follows Matt Pocock's approach: I own the interface, the agent owns the implementation.
+- **Since:** 2026-11-16
+
+### Once the intent is nailed down, the agent works without me
+
+- **Why:** "Once the intent is finally nailed down with full documentation and decisions are made the agent should be able to work autonomously without input from the user."
+- **Since:** 2026-11-16
+
+### A design decision nobody settled gets parked, not decided and not a full stop
+
+- **Why:** not stated yet. I chose this over stopping the whole run, and over letting the agent decide and log it: park the piece that depends on the decision, carry on with the rest, and bring every parked decision to me together.
+- **Since:** 2026-11-16
+
+### Agents still stop before anything hard to undo
+
+- **Why:** not stated yet. I kept this even for fully autonomous runs: pushing to a shared branch, deleting data, migrations, and anything outside the repo wait for me.
+- **Since:** 2026-11-16
+
+## Superseded
+
+Nothing yet.
