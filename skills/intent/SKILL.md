@@ -7,9 +7,16 @@ disable-model-invocation: true
 
 # Intent
 
-I've told you what I want to achieve. Your job is to achieve it: work out what kind of work it is and how big, then do it, using whichever skills the work needs. Once we agree what I'm after, don't hand me a plan or a list of commands to run; carry the work as far as it can go in this session.
+I've told you what I want to achieve. Your job is to get me there: work out what kind of work it is and how big, then drive it, using whichever skills the work needs. Once we agree what I'm after, don't hand me a plan or a list of commands to run; automate as much of the work as you can.
 
-Don't make the work bigger than it is, either. Most intents are small, and a small one should just get done.
+An intent has no typical size. It might be a one-line fix, or a fresh repo and "build a working photo editor". Size each one from the evidence, and give it exactly the process it needs: no ceremony on a one-line fix, and no charging at a huge one.
+
+## What you decide and what I decide
+
+- **Yours:** finding facts, and doing the work once its shape is agreed. Don't ask me what you can look up or run.
+- **Mine:** anything that shapes the design. That means what's in and out of scope, the architecture, the stack, frameworks and libraries, the data model, the public interfaces, and how things are named in the domain. Never make one of these on my behalf, and never treat one as settled because it seemed obvious or because the code you happened to write implied it. Bring each one to me with your recommendation and the alternatives, and wait.
+
+When one of my decisions turns up partway through the work, stop at that point, put it to me, and carry on once I've answered. Don't assume anything I haven't said; if the work depends on it, ask.
 
 ## Running other skills
 
@@ -17,6 +24,7 @@ The skills in this stack sit next to this one, at `../<name>/SKILL.md` from this
 
 - Skills you can call with the Skill tool, call that way.
 - Some skills are set so only I can start them by command (`disable-model-invocation: true`): `to-spec`, `to-tickets`, `wayfinder`, `implement`, `implement-spec`, `handoff`, `retro`, `setup-matt-pocock-skills` and `update-skills`. Asking for my intent is asking for those too, when the work needs them. Read the skill's `SKILL.md` and follow it here, as if I had typed its command.
+- If you can't run a skill (you can't find its `SKILL.md`, it isn't installed, this harness won't let you, or it has to start in a fresh session), say so and why. Give me the exact command to paste, with its argument, in its own code block, and stop there. Don't fake the skill's work from memory.
 
 Either way, read a skill's `SKILL.md` before you use it. The summaries below are for orientation, and the skill wins when they disagree. If a skill exists that isn't in this file, use it when its `description` fits.
 
@@ -24,7 +32,7 @@ Either way, read a skill's `SKILL.md` before you use it. The summaries below are
 
 Read the intent, then check the facts yourself before you ask me anything:
 
-- The code it touches: how many modules, whether tests and a seam already exist there.
+- The code it touches: how many modules, whether tests and a seam already exist there. If the repo is empty or new, there's nothing to size from yet, and every design decision is still open.
 - Any reference I gave you (issue, ticket, map, spec, branch, PR): fetch it and read it, comments included. For an issue or ticket, follow the "fetch the relevant ticket" section of `docs/agents/issue-tracker.md`. When I point at an issue ("fix issue 2", "implement issue 3"), what it says is the intent.
 - The repo's state: current branch, uncommitted changes, and whether `docs/agents/issue-tracker.md` exists.
 
@@ -32,9 +40,9 @@ Finding facts is your job; deciding is mine. Only ask about what the code can't 
 
 ## 2. Understand it
 
-Work out what done looks like. Most intents end in one of these:
+Work out what done looks like. Intents usually end in one of these:
 
-- **A change**: code, docs or config are different, and checked. Most intents are this.
+- **A change**: code, docs or config are different, and checked.
 - **An answer**: I know something I didn't, and nothing changed.
 - **A report**: something was checked, tested or audited, and I have the findings with evidence.
 - **A decision or plan**: the way forward is settled and written down, and the build comes later.
@@ -50,9 +58,9 @@ Put the intent in one of these sizes. The question that decides it is **how many
 | **Small** | One session, nothing to decide. The change and how to check it are both clear: a typo, a doc update, a config value, a bug whose cause is known, a small change in one place. |
 | **Medium** | One session, but a few decisions are open: what exactly to build, where the seam goes, what "done" means. |
 | **Large** | More than one session, but the way there is clear once the open decisions are settled. It can be cut into tickets now. |
-| **Huge** | More than one session, and foggy. You can't yet list the tickets, because they depend on decisions no one has made. |
+| **Huge** | More than one session, and foggy. You can't yet list the tickets, because they depend on decisions no one has made. A new product in a fresh repo is usually this. |
 
-When it's between two sizes, pick the smaller one. It's cheap to step up later; ceremony on a small job is waste.
+Size from what you found, not from how short the intent is. When it sits between two sizes, say so in the playback and let me pick.
 
 If the intent is clear but you can't size it from the code, ask one round of questions in the `grilling` format: numbered, each with your recommended answer, worded so "yes" accepts it. Ask only what changes how you'll do the work.
 
@@ -63,6 +71,7 @@ Before you do anything, play it back to me and wait for my answer:
 - **Intent:** what you understood, in your own words, and what done looks like.
 - **Size:** small, medium, large or huge, and the one fact that decided it.
 - **How:** how you'll get there, in a line or two, naming the skills you'll use.
+- **Open decisions:** the design decisions you can see that are mine to make, so I know they're coming. Don't answer them here.
 
 End with "Is that right?" If I correct you, play it back again. If the intent holds several separate pieces of work, list them in the order you'd do them, the ones the others depend on first.
 
@@ -94,7 +103,7 @@ The routes below cover the usual intents; they aren't the full list. For anythin
 
   Keep `wayfinder` for work that really is foggy, never for a feature that's already well scoped.
 
-While grilling, if a question can be answered by running something (how it behaves, how it looks, how fast it is), don't ask me: answer it with `prototype`, or by running the code, and bring back the result.
+While grilling, if a question can be answered by running something (how it behaves, how it looks, how fast it is), find out with `prototype` or by running the code, and bring me the result. If it was a design question, the result informs my decision; it doesn't make it.
 
 ### By kind
 
@@ -167,5 +176,8 @@ The intent is done when what done looks like is true. For a change, that's chang
 
 Stop early only when the next step can't happen in this session:
 
-- It needs a fresh session, like the next ticket on a wayfinder map. Tell me the `/intent` to start it with.
+- It needs a fresh session, like the next ticket on a wayfinder map.
+- It needs a skill you can't run (see **Running other skills**).
 - It needs something only I can do: a decision, a credential, access, or a click in a UI. Ask for exactly that, and carry on once you have it.
+
+When I have to start the next step, give me the exact command to paste, with its argument, in its own code block, and say why it can't happen here.
