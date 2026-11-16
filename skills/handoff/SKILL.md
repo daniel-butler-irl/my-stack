@@ -3,6 +3,8 @@ name: handoff
 description: Compact the current conversation into a handoff document for another agent to pick up.
 argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
+metadata:
+  version: "1.0.0"
 ---
 <!-- upstream: vendor/mattpocock/skills/productivity/handoff @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
 

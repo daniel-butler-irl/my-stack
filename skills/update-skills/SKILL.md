@@ -2,6 +2,8 @@
 name: update-skills
 description: Pull the latest version of every vendored reference source, find what changed upstream in the skills mine started from, and propose updates to my skills with the reasons I might want each one. Use when I ask to update the skills or references, or to check for upstream changes.
 disable-model-invocation: true
+metadata:
+  version: "1.0.0"
 ---
 
 # Update skills
@@ -102,5 +104,7 @@ Update `<sha>` in the upstream comment of every skill you processed to `<new-sha
 ## 8. Commit
 
 `git subtree pull` commits the pulls itself. Commit each skill update separately, with a message that names the skill and the ideas merged in, or says the changes were reviewed and declined.
+
+If I picked ideas for a skill, bump its version in the same commit with `scripts/skills.py bump <name> <part>`: minor for a new step or file, patch for wording or fixes, major only if I'd use the skill differently afterwards. Skills where only the sha moved don't need a bump. Run `scripts/skills.py check --base main` before you finish.
 
 Then tell me what was committed.

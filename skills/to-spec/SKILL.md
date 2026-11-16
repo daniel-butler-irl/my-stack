@@ -2,6 +2,8 @@
 name: to-spec
 description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
 disable-model-invocation: true
+metadata:
+  version: "1.0.0"
 ---
 <!-- upstream: vendor/mattpocock/skills/engineering/to-spec @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
 

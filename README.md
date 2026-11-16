@@ -19,7 +19,7 @@ The value isn't in the specific skills. It's in the approach: being explicit abo
 
 ## Layout
 
-Each skill lives in its own directory under `skills/`, with a `SKILL.md` file that holds the skill's name, its description (which controls when it triggers) and its instructions:
+Each skill lives in its own directory under `skills/`, with a `SKILL.md` file that holds the skill's name, its description (which controls when it triggers), its version and its instructions:
 
 ```
 skills/
@@ -27,12 +27,41 @@ skills/
     SKILL.md
     agents/
       openai.yaml  # optional: Codex display name and invocation policy
+scripts/
+  skills.py        # bump, check and release skill versions
 vendor/
   SOURCES.md
   <source>/        # someone else's skill repository, for reference only
 ```
 
-Everything here is plain Markdown. There is no code to build and nothing to install beyond copying the skills to wherever your agent loads them from.
+The skills are plain Markdown. There is nothing to build: copy a skill to wherever your agent loads skills from, or download it from a release.
+
+## Versions and releases
+
+Every skill has its own [semantic version](https://semver.org) in its frontmatter:
+
+```yaml
+---
+name: tdd
+description: ...
+metadata:
+  version: "1.2.0"
+---
+```
+
+Any change to a skill's directory needs a version bump. Pick the part by what someone using the skill would notice:
+
+- **major**: it works differently enough that they'd need to adapt, such as a rename, a removed step or argument, or a different output.
+- **minor**: it does something new, such as a new step, reference file or trigger.
+- **patch**: it does the same thing better, such as clearer wording or a fix.
+
+```bash
+scripts/skills.py bump tdd minor
+```
+
+A pull request that changes a skill without raising its version fails the `Skill versions` check. Changes to the upstream comment alone don't count.
+
+When a new version lands on `main`, the `Release skills` workflow tags it `<skill>/v<version>` and publishes a GitHub release with the skill zipped as `<skill>-<version>.zip` and the commits since its last release. Unzip it into your agent's skills directory. `scripts/skills.py release --dry-run` shows what would be released.
 
 ## Reference skills
 

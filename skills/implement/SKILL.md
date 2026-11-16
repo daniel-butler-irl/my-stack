@@ -2,6 +2,8 @@
 name: implement
 description: "Implement a piece of work based on a spec or set of tickets."
 disable-model-invocation: true
+metadata:
+  version: "1.0.0"
 ---
 <!-- upstream: vendor/mattpocock/skills/engineering/implement @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
 

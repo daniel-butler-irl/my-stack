@@ -1,6 +1,8 @@
 ---
 name: prototype
 description: Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.
+metadata:
+  version: "1.0.0"
 ---
 <!-- upstream: vendor/mattpocock/skills/engineering/prototype @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
 

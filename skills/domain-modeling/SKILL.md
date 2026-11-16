@@ -1,6 +1,8 @@
 ---
 name: domain-modeling
 description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+metadata:
+  version: "1.0.0"
 ---
 <!-- upstream: vendor/mattpocock/skills/engineering/domain-modeling @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
 

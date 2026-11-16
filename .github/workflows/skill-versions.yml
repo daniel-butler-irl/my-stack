@@ -1,0 +1,20 @@
+name: Skill versions
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - "scripts/skills.py"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Every changed skill has a higher version
+        run: python3 scripts/skills.py check --base "${{ github.event.pull_request.base.sha }}"
