@@ -2,7 +2,7 @@
 
 The version of this skill stack, and what changed in each release. See [`AGENTS.md`](AGENTS.md) for how it's kept up to date and how a release is cut.
 
-## Unreleased
+## 0.2.0 - 2026-11-16
 
 - record-philosophy: new skill. Records your stances on how you work, with your reasons, in `PHILOSOPHY.md` as you state them, so you don't have to repeat them; old views are kept as superseded.
 - update-skills: checks each upstream idea against `PHILOSOPHY.md` and flags any that conflict with a stance.
