@@ -103,4 +103,6 @@ Update `<sha>` in the upstream comment of every skill you processed to `<new-sha
 
 `git subtree pull` commits the pulls itself. Commit each skill update separately, with a message that names the skill and the ideas merged in, or says the changes were reviewed and declined.
 
+For each skill that took ideas, add a line under `## Unreleased` in `CHANGELOG.md` saying what changed for me. Skills where only the sha moved don't need one.
+
 Then tell me what was committed.

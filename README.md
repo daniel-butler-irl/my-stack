@@ -27,12 +27,24 @@ skills/
     SKILL.md
     agents/
       openai.yaml  # optional: Codex display name and invocation policy
+CHANGELOG.md       # the stack's version and release notes
+scripts/
+  release.py       # checks the changelog and publishes releases
 vendor/
   SOURCES.md
   <source>/        # someone else's skill repository, for reference only
 ```
 
-Everything here is plain Markdown. There is no code to build and nothing to install beyond copying the skills to wherever your agent loads them from.
+The skills are plain Markdown. There is nothing to build: copy the skills to wherever your agent loads them from, or install them with [`npx skills`](https://github.com/vercel-labs/skills).
+
+## Releases
+
+The stack has one version for all the skills. [`CHANGELOG.md`](CHANGELOG.md) holds it, with the notes for each release, and changes collect under `## Unreleased` until I cut a release by giving them a version number. When that lands on `main`, the `Release` workflow tags it `v<version>` and publishes a GitHub release.
+
+```bash
+npx skills add daniel-butler-irl/my-stack           # latest on main
+npx skills add daniel-butler-irl/my-stack@v1.0.0    # a specific release
+```
 
 ## Reference skills
 

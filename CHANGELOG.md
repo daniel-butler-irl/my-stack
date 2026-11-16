@@ -1,0 +1,8 @@
+# Changelog
+
+The version of this skill stack, and what changed in each release. See [`AGENTS.md`](AGENTS.md) for how it's kept up to date and how a release is cut.
+
+## 0.1.0 - 2026-11-16
+
+- First versioned release of the stack: code-review, codebase-design, diagnosing-bugs, domain-modeling, grill-with-docs, grilling, handoff, implement, implement-spec, pr, prototype, research, retro, setup-matt-pocock-skills, tdd, to-spec, to-tickets, update-skills and wayfinder.
+- Releases: the stack has one version, recorded here and published as a `v<version>` tag and GitHub release.
