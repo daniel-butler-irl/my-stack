@@ -82,13 +82,13 @@ The routes below cover the usual intents; they aren't the full list. For anythin
 ### By size
 
 - **Small**: do it now. No spec, no tickets.
-  - If it changes what code does, use `tdd` where there's a seam to test at.
+  - If it changes what code does, use `tdd`.
   - Anything else (docs, a README, comments, copy, config that no test covers) has no behaviour to test: make the change, then check it the way that kind of change is checked, such as links resolving, the page rendering, or the repo's linters passing.
   - If it turns out to be bigger than it looked, stop and size it again.
 - **Medium**: settle the decisions, then build it.
   1. Use `grilling`, and `domain-modeling` too when the intent names or changes domain terms. Skip what you already settled in **Understand it**.
   2. When we've reached a shared understanding, check the size again. If it won't fit in one session after all, carry on with **Large** from `to-spec`.
-  3. Build it: with `tdd` at the seams we agreed if it changes what code does, directly if it doesn't.
+  3. Build it: with `tdd` if it changes what code does, directly if it doesn't.
   4. Use `code-review`. With no issue to review against, give it the outcome we agreed, in a few lines, as the spec. Fix what it finds.
 - **Large**: settle the decisions, plan the build, then build it.
   1. Use `grilling` and `domain-modeling`, picking up from anything settled in **Understand it**.
@@ -98,8 +98,6 @@ The routes below cover the usual intents; they aren't the full list. For anythin
   1. Use `wayfinder` to chart the map. This session ends there: each ticket after it gets its own session, started with `/intent <map>`.
   2. When the map is clear, the work carries on as **Large** from `to-spec`.
 
-While grilling, if a question can be answered by running something (how it behaves, how it looks, how fast it is), find out with `prototype` or by running the code, and bring me the result.
-
 ### By kind
 
 Some intents are a kind of work, whatever their size. Check these first:
@@ -107,10 +105,10 @@ Some intents are a kind of work, whatever their size. Check these first:
 | The intent is to... | Do this |
 | --- | --- |
 | Understand something: explain how a service or workflow works, why the code does something, where something lives | Answer it from the code, without changing anything. See **Answers**. |
-| Fix something broken, throwing, failing or slow, when the cause isn't known | Use `diagnosing-bugs` to find the cause, then fix it at its size. After a hard one, use `retro` to find what would have caught it. |
+| Fix something broken, throwing, failing or slow, when the cause isn't known | Use `diagnosing-bugs`. |
 | Check, test or audit something and report on it | Do the checking, and write a report: what was covered, what passed, and each finding with its evidence (steps, output, screenshots). See **Reports**. |
-| Answer "how should this look?" or "does this logic feel right?" | Use `prototype`. See **Research and prototypes**. |
-| Find facts from docs, APIs or other sources outside this repo | Use `research`. See **Research and prototypes**. |
+| Answer "how should this look?" or "does this logic feel right?" | Use `prototype`. |
+| Find facts from docs, APIs or other sources outside this repo | Use `research`. |
 | Note something to do later, not now | Open one issue for it. See **Issues**. |
 | Stress-test a plan or idea, with nothing to build yet | Use `grilling`. |
 | Improve a module's design, find a seam, make code easier to test | Use `codebase-design` to design the change, then do it at its size. |
@@ -123,10 +121,6 @@ Some intents are a kind of work, whatever their size. Check these first:
 | Move the work to another harness, directory or person | Use `handoff`. |
 | Look back on a session to improve the setup | Use `retro`. |
 | Pull upstream changes into my skill stack | Use `update-skills`. |
-
-### Research and prototypes
-
-Both answer a question; neither is the work itself. Take the answer back to the work that raised it, and carry on from there. When one was the whole intent, give me the answer and where it's kept.
 
 ### Answers
 
