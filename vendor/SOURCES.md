@@ -9,10 +9,12 @@ Other people's skill repositories, vendored here as git subtrees for reference. 
 | cursor-plugins | https://github.com/cursor/plugins | main |
 | tstack | https://github.com/t3dotgg/tstack | main |
 | mattpocock | https://github.com/mattpocock/skills | main |
+| ub-mode | https://github.com/unclebob/ub-mode | master |
 
 Notes:
 
 - `cursor-plugins` is the canonical home of Poteto's pstack, at `pstack/` (skills under `pstack/skills/<name>`). The rest of that repository is other plugins, kept only because subtree can't vendor a single folder.
+- `ub-mode` is a single skill with `SKILL.md` at the repository root, so its upstream comment has no path: `<!-- upstream: vendor/ub-mode @ <sha> -->`.
 
 <!-- Add one row per source, e.g. | example | https://github.com/owner/repo | main |
      Name is the directory under vendor/, so the subtree lives at vendor/<name>/. -->
