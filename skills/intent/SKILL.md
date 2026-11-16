@@ -108,6 +108,7 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 | Fix something broken, throwing, failing or slow, when the cause isn't known | Use `diagnosing-bugs` before sizing anything. |
 | Check, test or audit something and report on it | Do the checking, and write a report: what was covered, what passed, and each finding with its evidence (steps, output, screenshots). See **Reports**. |
 | Note something to do later, not now | Open one issue for it. See **Issues**. |
+| Kick ideas around, explore options or see what's out there, with no direction picked yet | Use `brainstorm`. Don't size anything until I pick a direction; then size that as its own intent. |
 | Stress-test a plan or idea, with nothing to build yet | Use `grill-with-docs`, or `grilling` when there's no repo to keep docs in. |
 | Improve a module's design, find a seam, make code easier to test | Use `codebase-design` to design the change, then do it at its size. |
 | Open a PR | Push the branch and open it, with the body written by `pr`. |
