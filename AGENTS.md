@@ -5,6 +5,7 @@ This repository is a personal stack of agent skills. These instructions are for 
 ## Layout
 
 - `skills/<name>/SKILL.md`: the owner's skills. These are the only skills in this repository.
+- `skills/intent/SKILL.md`: the entry point to the workflow. It routes every intent to the skills that do the work, so it has to know about each of them. See "Keeping intent current" below.
 - `vendor/<source>/`: other people's skill repositories, vendored as git subtrees. **They are reference material only and are never loaded as skills.** Don't copy, link or point any skill loader at anything under `vendor/`.
 - `vendor/SOURCES.md`: the name, URL and branch of each vendored source.
 - `CHANGELOG.md`: the stack's version and the notes for each release. See "Releases" below.
@@ -98,7 +99,20 @@ A skill without this comment has no upstream and is skipped by the update workfl
 
 3. Add the upstream comment, with that sha, right after the frontmatter.
 4. Add a line for the new skill under `## Unreleased` in `CHANGELOG.md`.
-5. Leave the rest for the owner to customize.
+5. Update `intent` for the new skill (see "Keeping intent current").
+6. Leave the rest for the owner to customize.
+
+## Keeping intent current
+
+`intent` only routes to skills it knows how to reach. Whenever a skill in `skills/` is added, renamed or removed, or its `description` or `disable-model-invocation` changes, update `skills/intent/SKILL.md` in the same change:
+
+- **Command-only skills** (`disable-model-invocation: true`): the agent can't see their descriptions, so `intent` has to name them. Keep the list under "Running other skills" matching the frontmatter, and give each one a row in the "By kind" table, or a step in a size route, that says when to use it.
+- **Skills the agent can call itself**: their description is enough for routing. Add one to `intent` only when it changes the order of the work, such as running before sizing or feeding a size route.
+- **Renamed or removed skills**: fix or remove every mention in `intent`.
+
+In `intent`, only say when to use a skill. Don't restate the skill's own instructions; it reads the skill for those.
+
+If the change to `intent` changes how it routes, add an `intent:` line under `## Unreleased` in `CHANGELOG.md`, as for any skill change.
 
 ## Updating references
 
