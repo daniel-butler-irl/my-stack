@@ -19,7 +19,7 @@ The value isn't in the specific skills. It's in the approach: being explicit abo
 
 ## Layout
 
-Each skill lives in its own directory under `skills/`, with a `SKILL.md` file that holds the skill's name, its description (which controls when it triggers), its version and its instructions:
+Each skill lives in its own directory under `skills/`, with a `SKILL.md` file that holds the skill's name, its description (which controls when it triggers) and its instructions:
 
 ```
 skills/
@@ -27,41 +27,24 @@ skills/
     SKILL.md
     agents/
       openai.yaml  # optional: Codex display name and invocation policy
+CHANGELOG.md       # the stack's version and release notes
 scripts/
-  skills.py        # bump, check and release skill versions
+  release.py       # checks the changelog and publishes releases
 vendor/
   SOURCES.md
   <source>/        # someone else's skill repository, for reference only
 ```
 
-The skills are plain Markdown. There is nothing to build: copy a skill to wherever your agent loads skills from, or download it from a release.
+The skills are plain Markdown. There is nothing to build: copy the skills to wherever your agent loads them from, or install them with [`npx skills`](https://github.com/vercel-labs/skills).
 
-## Versions and releases
+## Releases
 
-Every skill has its own [semantic version](https://semver.org) in its frontmatter:
-
-```yaml
----
-name: tdd
-description: ...
-metadata:
-  version: "1.2.0"
----
-```
-
-Any change to a skill's directory needs a version bump. Pick the part by what someone using the skill would notice:
-
-- **major**: it works differently enough that they'd need to adapt, such as a rename, a removed step or argument, or a different output.
-- **minor**: it does something new, such as a new step, reference file or trigger.
-- **patch**: it does the same thing better, such as clearer wording or a fix.
+The stack has one version for all the skills. [`CHANGELOG.md`](CHANGELOG.md) holds it, with the notes for each release, and changes collect under `## Unreleased` until I cut a release by giving them a version number. When that lands on `main`, the `Release` workflow tags it `v<version>` and publishes a GitHub release.
 
 ```bash
-scripts/skills.py bump tdd minor
+npx skills add daniel-butler-irl/my-stack           # latest on main
+npx skills add daniel-butler-irl/my-stack@v1.0.0    # a specific release
 ```
-
-A pull request that changes a skill without raising its version fails the `Skill versions` check. Changes to the upstream comment alone don't count.
-
-When a new version lands on `main`, the `Release skills` workflow tags it `<skill>/v<version>` and publishes a GitHub release with the skill zipped as `<skill>-<version>.zip` and the commits since its last release. Unzip it into your agent's skills directory. `scripts/skills.py release --dry-run` shows what would be released.
 
 ## Reference skills
 

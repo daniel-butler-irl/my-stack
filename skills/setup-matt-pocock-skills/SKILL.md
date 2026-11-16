@@ -2,8 +2,6 @@
 name: setup-matt-pocock-skills
 description: "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills."
 disable-model-invocation: true
-metadata:
-  version: "1.0.0"
 ---
 <!-- upstream: vendor/mattpocock/skills/engineering/setup-matt-pocock-skills @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
 

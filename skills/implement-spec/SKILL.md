@@ -2,8 +2,6 @@
 name: implement-spec
 description: "Implement the result of /to-spec and /to-tickets in code."
 disable-model-invocation: true
-metadata:
-  version: "1.0.0"
 ---
 <!-- upstream: vendor/mattpocock/skills/engineering/implement-spec @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
 

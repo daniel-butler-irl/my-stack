@@ -1,8 +1,6 @@
 ---
 name: research
 description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
-metadata:
-  version: "1.0.0"
 ---
 <!-- upstream: vendor/mattpocock/skills/engineering/research @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
 
