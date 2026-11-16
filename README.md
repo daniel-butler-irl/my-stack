@@ -1,6 +1,6 @@
 # my-stack
 
-My personal stack of Claude Code skills. It writes down how I actually work so an agent can follow the same workflow.
+My personal stack of agent skills. It writes down how I actually work so an agent can follow the same workflow.
 
 ## What this repository is (and isn't)
 
