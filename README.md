@@ -25,6 +25,15 @@ Each skill lives in its own directory under `skills/`, with a `SKILL.md` file th
 skills/
   <skill-name>/
     SKILL.md
+vendor/
+  SOURCES.md
+  <source>/        # someone else's skill repository, for reference only
 ```
 
 Everything here is plain Markdown. There is no code to build and nothing to install beyond copying the skills to wherever your agent loads them from.
+
+## Reference skills
+
+`vendor/` holds other people's skill repositories as git subtrees, listed in [`vendor/SOURCES.md`](vendor/SOURCES.md). They're reference material, never loaded as skills. I copy a skill I like into `skills/` and make it my own, and an agent keeps the references up to date and tells me when upstream has ideas worth bringing in.
+
+The workflow is in [`AGENTS.md`](AGENTS.md), so any agent can run it. Licenses that come with a vendored source stay with that source.
