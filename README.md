@@ -2,6 +2,8 @@
 
 My personal stack of agent skills. It writes down how I actually work so an agent can follow the same workflow.
 
+I don't follow any one skill framework. I pick and choose skills from other people's frameworks when I need them or when they fit how I work, then tweak them for my own use. Some skills here are my own; others started life somewhere else and have been reshaped to suit me.
+
 ## What this repository is (and isn't)
 
 This is **not** a skill pack you're meant to install and use as-is. The skills here reflect my habits, my tools and my preferences, and many of them won't fit how you work.
