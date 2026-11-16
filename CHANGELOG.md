@@ -10,6 +10,9 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - code-review: the smell baseline adds Magic Number, Unwanted Comment, Redundant Test, Missing Error Handling and Stale Docs, plus Not Idempotent and Shared Mutable State when the diff writes state.
 - codebase-design: new principles to suggest: make illegal states unrepresentable, and parse outside data once at the seam where it comes in. Design It Twice always includes a design that treats a new requirement as if it had been there from the start.
 - grill-with-docs: asks for the data shape before any logic is decided.
+- tdd: writes comments only from the keep list (legal headers, public API docs, behaviour forced by something external, issue or RFC links), and leaves out any it's unsure of.
+- implement: writes comments only from the same keep list.
+- code-review: adds a third axis, Comments: a separate sub-agent that didn't write the code reports every added comment outside the keep list, flags comments explaining our own odd code as refactors, and suggests encoding constraint comments with `correct`.
 
 ## 0.3.0 - 2026-11-16
 

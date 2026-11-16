@@ -1,15 +1,16 @@
 ---
 name: code-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along three axes: Standards (does the code follow this repo's documented coding standards?), Spec (does the code match what the originating issue/spec asked for?) and Comments (does every added comment fit the keep list?). Runs the reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
 ---
 <!-- upstream: vendor/mattpocock/skills/engineering/code-review @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
 
-Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
+Three-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
+- **Comments**: does every comment the diff adds fit the keep list?
 
-Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
+All three axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
 
 The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
 
@@ -21,7 +22,7 @@ Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main
 
 Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
 
-Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
+Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside the parallel sub-agents.
 
 ### 2. Identify the spec source
 
@@ -66,9 +67,9 @@ Only when the diff writes state (files, a database, a queue, shared memory):
 - **Not Idempotent**: running it twice, or again after a crash halfway, ends in a different state. → make the write idempotent or resumable.
 - **Shared Mutable State**: two actors can write the same thing. → give each its own, or have one writer the structure enforces.
 
-### 4. Spawn both sub-agents in parallel
+### 4. Spawn the sub-agents in parallel
 
-Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
+Issue all three sub-agent calls together, in the foreground, and aggregate the reports they return.
 
 **Standards sub-agent prompt** should include:
 
@@ -84,17 +85,35 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
+**Comments sub-agent prompt** should include:
+
+- The diff command and commit list.
+- The keep list, pasted in full:
+
+  ```
+  keep   legal / license headers
+         doc comments that define a public API contract
+         behaviour forced by something external we can't change (vendor, platform, protocol)
+         issue / RFC links explaining a constraint code can't express
+         prettier-ignore; lint suppressions only for pedantic or style-only rules
+  cut    everything else: narration, banners, commented-out code, workaround essays
+  ```
+
+- The brief: "You didn't write this code; judge its comments as a stranger. Read-only: change nothing. Report every comment the diff adds that isn't on the keep list, quoting it with file:line. When unsure whether a keep item applies, it's cut. Before you accept an external-constraint comment, read the code around it and confirm the constraint is real and outside our code. Mark two kinds of comment specially: (a) one explaining a surprise in our own code is a **refactor flag**: name the symbol and the rename, extraction or type that makes the comment unnecessary, in place of a reworded comment. (b) One claiming a constraint ('do not remove', 'must run first') is an **encode flag**: suggest encoding it as a type, test or lint with the `correct` skill, then deleting the comment. Under 400 words."
+
 ### 5. Aggregate
 
-Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
+Present the three reports under `## Standards`, `## Spec` and `## Comments` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the axes are deliberately separate (see _Why separate axes_).
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
-## Why two axes
+## Why separate axes
 
-A change can pass one axis and fail the other:
+A change can pass one axis and fail another:
 
 - Code that follows every standard but implements the wrong thing → **Standards pass, Spec fail.**
 - Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
 
-Reporting them separately stops one axis from masking the other.
+Comments get their own axis because an author defends its own comments. A reviewer that didn't write them, and looks at nothing else, judges them against the keep list instead of the author's reasons.
+
+Reporting the axes separately stops one from masking another.
