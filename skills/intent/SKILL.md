@@ -36,8 +36,6 @@ Read the intent, then check the facts yourself before you ask me anything:
 - Any reference I gave you (issue, ticket, map, spec, branch, PR): fetch it and read it, comments included. For an issue or ticket, follow the "fetch the relevant ticket" section of `docs/agents/issue-tracker.md`. When I point at an issue ("fix issue 2", "implement issue 3"), what it says is the intent.
 - The repo's state: current branch, uncommitted changes, and whether `docs/agents/issue-tracker.md` exists.
 
-Finding facts is your job; deciding is mine. Only ask about what the code can't tell you.
-
 ## 2. Understand it
 
 Work out what done looks like. Intents usually end in one of these:
@@ -62,7 +60,7 @@ Put the intent in one of these sizes. The question that decides it is **how many
 
 Size from what you found, not from how short the intent is. When it sits between two sizes, say so in the playback and let me pick.
 
-If the intent is clear but you can't size it from the code, ask one round of questions in the `grilling` format: numbered, each with your recommended answer, worded so "yes" accepts it. Ask only what changes how you'll do the work.
+If the intent is clear but you can't size it from the code, ask one round of questions in `grilling`'s format, only about what changes how you'll do the work.
 
 ## 4. Check you've understood
 
@@ -95,15 +93,12 @@ The routes below cover the usual intents; they aren't the full list. For anythin
 - **Large**: settle the decisions, plan the build, then build it.
   1. Use `grilling` and `domain-modeling`, picking up from anything settled in **Understand it**.
   2. Use `to-spec`, then `to-tickets`. Keep these in the same session as the grilling, so the spec and tickets come from the conversation itself, not a summary of it.
-  3. Use `implement-spec` to build the tickets. It runs each one in a fresh subagent, so this session doesn't fill up.
+  3. Use `implement-spec` to build the tickets.
 - **Huge**: chart it, then work the map.
-  1. Use `wayfinder` to chart the map. Charting is a whole session's work.
-  2. The map is then worked one ticket per session, so this is where this session ends. Tell me the map is ready, and that `/intent <map>` in a fresh session works its next ticket.
-  3. When the map is clear, the work carries on as **Large** from `to-spec`.
+  1. Use `wayfinder` to chart the map. This session ends there: each ticket after it gets its own session, started with `/intent <map>`.
+  2. When the map is clear, the work carries on as **Large** from `to-spec`.
 
-  Keep `wayfinder` for work that really is foggy, never for a feature that's already well scoped.
-
-While grilling, if a question can be answered by running something (how it behaves, how it looks, how fast it is), find out with `prototype` or by running the code, and bring me the result. If it was a design question, the result informs my decision; it doesn't make it.
+While grilling, if a question can be answered by running something (how it behaves, how it looks, how fast it is), find out with `prototype` or by running the code, and bring me the result.
 
 ### By kind
 
@@ -122,7 +117,7 @@ Some intents are a kind of work, whatever their size. Check these first:
 | Settle terminology, or write a glossary entry or ADR | Use `domain-modeling`. |
 | Review changes | Use `code-review`. |
 | Open a PR | Push the branch and open it, with the body written by `pr`. |
-| Carry on with a wayfinder map | Use `wayfinder` to work its next ticket. One ticket per session. |
+| Carry on with a wayfinder map | Use `wayfinder` to work its next ticket. |
 | Build a spec that already has tickets | Use `implement-spec`. |
 | Build one ticket | If it's buildable as written (clear acceptance criteria, nothing left to decide), use `implement`. Tickets from `to-tickets` are. If it's a raw request with open decisions, size it like any other intent. |
 | Move the work to another harness, directory or person | Use `handoff`. |
@@ -131,14 +126,7 @@ Some intents are a kind of work, whatever their size. Check these first:
 
 ### Research and prototypes
 
-Both answer a question; neither is the work itself. Know which question they're answering, and take the answer back to the work that raised it.
-
-- **Research** runs in a background agent and leaves a Markdown file with cited sources, where the repo keeps such notes. Carry on with whatever doesn't depend on it while it reads.
-  - If it came up while grilling, the questions that wait on it stay open until it reports. Then use what it found to settle them.
-  - If it was the whole intent, give me the answer and where the file is.
-- **Prototype**: before you build it, say which question it answers and which kind it is: logic or UI. It's throwaway code kept on a `prototype/<name>` branch, out of main.
-  - If it came up while grilling, show me the result and settle the question with me, then carry on.
-  - Record the verdict, the question and the answer, where the work will find it: on the issue if there is one; in the spec when the work is **Large**; otherwise in the commit message of the change it led to.
+Both answer a question; neither is the work itself. Take the answer back to the work that raised it, and carry on from there. When one was the whole intent, give me the answer and where it's kept.
 
 ### Answers
 
