@@ -36,7 +36,7 @@ Look for the originating spec, in this order:
 
 Search the repo for every file that documents how code should be written. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list.
 
-On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
+On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of code smells (most from Fowler's _Refactoring_, ch.3, plus hygiene and state-writing smells) that applies even when a repo documents nothing. Two rules bind it:
 
 - **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.
 - **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. Like any standard here, skip anything tooling already enforces.
@@ -55,6 +55,16 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Message Chains**: long `a.b().c().d()` navigation the caller shouldn't depend on. → hide the walk behind one method on the first object.
 - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
+- **Magic Number**: an unexplained literal. → name it.
+- **Unwanted Comment**: a comment that's stale, or isn't one of the kinds worth keeping (legal header, public API doc, behaviour forced by something external, issue or RFC link). → delete it; if it explained our own code, change the code so it doesn't need it.
+- **Redundant Test**: a test that checks what another test already checks. → merge or delete it.
+- **Missing Error Handling**: a failure that can enter at a seam (I/O, outside input, a call that can fail) and isn't handled. → handle it at that seam.
+- **Stale Docs**: a public API or behaviour changed, but its docs or README didn't. → update them in the same change.
+
+Only when the diff writes state (files, a database, a queue, shared memory):
+
+- **Not Idempotent**: running it twice, or again after a crash halfway, ends in a different state. → make the write idempotent or resumable.
+- **Shared Mutable State**: two actors can write the same thing. → give each its own, or have one writer the structure enforces.
 
 ### 4. Spawn both sub-agents in parallel
 

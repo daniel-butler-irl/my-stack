@@ -2,6 +2,15 @@
 
 The version of this skill stack, and what changed in each release. See [`AGENTS.md`](AGENTS.md) for how it's kept up to date and how a release is cut.
 
+## Unreleased
+
+- implement: removes what the change makes dead or redundant before adding anything, and scripts repeated edits after doing the first one by hand.
+- to-tickets: work that repeats one mechanical edit across many places starts with a lever ticket, a script or codemod proven on one hand-done instance.
+- diagnosing-bugs: after two fixes resting on the same premise fail, writes the premise down and tests it before trying a third.
+- code-review: the smell baseline adds Magic Number, Unwanted Comment, Redundant Test, Missing Error Handling and Stale Docs, plus Not Idempotent and Shared Mutable State when the diff writes state.
+- codebase-design: new principles to suggest: make illegal states unrepresentable, and parse outside data once at the seam where it comes in. Design It Twice always includes a design that treats a new requirement as if it had been there from the start.
+- grill-with-docs: asks for the data shape before any logic is decided.
+
 ## 0.3.0 - 2026-11-16
 
 - five-whys: new skill. Finds the root cause of something that went wrong by asking "why?" until it reaches a cause you can fix, answering each why from evidence before asking you, then proposes countermeasures and offers to open them as issues.
