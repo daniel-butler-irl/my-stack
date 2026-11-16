@@ -4,7 +4,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
-- intent: new skill, the entry point to the workflow. Tell it what you want to do and it sizes the work, then starts it, calls the right skill, or tells you which command to run next. It also knows what research, prototypes and issues are for on each route.
+- intent: new skill, the entry point to the workflow. Tell it what you want to achieve and it sizes the work and does it, running whichever skills the work needs (including command-only ones like to-spec, to-tickets and wayfinder), and only stops when the next step needs a fresh session or something only you can do.
 
 ## 0.1.0 - 2026-11-16
 
