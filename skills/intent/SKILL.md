@@ -23,7 +23,7 @@ When one of my decisions turns up partway through the work, stop at that point, 
 The skills in this stack sit next to this one, at `../<name>/SKILL.md` from this file.
 
 - Skills you can call with the Skill tool, call that way.
-- Some skills are set so only I can start them by command (`disable-model-invocation: true`): `to-spec`, `to-tickets`, `wayfinder`, `implement`, `implement-spec`, `handoff`, `retro`, `setup-matt-pocock-skills` and `update-skills`. Asking for my intent is asking for those too, when the work needs them. Read the skill's `SKILL.md` and follow it here, as if I had typed its command.
+- Some skills are set so only I can start them by command (`disable-model-invocation: true`): `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder`, `implement`, `implement-spec`, `handoff`, `retro`, `setup-matt-pocock-skills` and `update-skills`. Asking for my intent is asking for those too, when the work needs them. Read the skill's `SKILL.md` and follow it here, as if I had typed its command.
 - If you can't run a skill (you can't find its `SKILL.md`, it isn't installed, this harness won't let you, or it has to start in a fresh session), say so and why. Give me the exact command to paste, with its argument, in its own code block, and stop there. Don't fake the skill's work from memory.
 
 Either way, read a skill's `SKILL.md` before you use it. The summaries below are for orientation, and the skill wins when they disagree. If a skill exists that isn't in this file, use it when its `description` fits.
@@ -45,7 +45,7 @@ Work out what done looks like. Intents usually end in one of these:
 - **A report**: something was checked, tested or audited, and I have the findings with evidence.
 - **A decision or plan**: the way forward is settled and written down, and the build comes later.
 
-If you can't say what done looks like, or the intent reads more than one way, it isn't clear yet. Don't guess. Use `grilling` to pin it down with me, and `domain-modeling` alongside it when terms are fuzzy. This is the grilling a **Medium**, **Large** or **Huge** intent would start with anyway, so carry on from it later rather than running it twice.
+If you can't say what done looks like, or the intent reads more than one way, it isn't clear yet. Don't guess. Use `grill-with-docs` to pin it down with me. This is the grilling a **Medium**, **Large** or **Huge** intent would start with anyway, so carry on from it later rather than running it twice.
 
 ## 3. Size it
 
@@ -86,12 +86,12 @@ The routes below cover the usual intents; they aren't the full list. For anythin
   - Anything else (docs, a README, comments, copy, config that no test covers) has no behaviour to test: make the change, then check it the way that kind of change is checked, such as links resolving, the page rendering, or the repo's linters passing.
   - If it turns out to be bigger than it looked, stop and size it again.
 - **Medium**: settle the decisions, then build it.
-  1. Use `grilling`, and `domain-modeling` too when the intent names or changes domain terms. Skip what you already settled in **Understand it**.
+  1. Use `grill-with-docs`. Skip what you already settled in **Understand it**.
   2. When we've reached a shared understanding, check the size again. If it won't fit in one session after all, carry on with **Large** from `to-spec`.
   3. Build it: with `tdd` if it changes what code does, directly if it doesn't.
   4. Use `code-review`. With no issue to review against, give it the outcome we agreed, in a few lines, as the spec. Fix what it finds.
 - **Large**: settle the decisions, plan the build, then build it.
-  1. Use `grilling` and `domain-modeling`, picking up from anything settled in **Understand it**.
+  1. Use `grill-with-docs`, picking up from anything settled in **Understand it**.
   2. Use `to-spec`, then `to-tickets`. Keep these in the same session as the grilling, so the spec and tickets come from the conversation itself, not a summary of it.
   3. Use `implement-spec` to build the tickets.
 - **Huge**: chart it, then work the map.
@@ -110,7 +110,7 @@ Some intents are a kind of work, whatever their size. Check these first:
 | Answer "how should this look?" or "does this logic feel right?" | Use `prototype`. |
 | Find facts from docs, APIs or other sources outside this repo | Use `research`. |
 | Note something to do later, not now | Open one issue for it. See **Issues**. |
-| Stress-test a plan or idea, with nothing to build yet | Use `grilling`. |
+| Stress-test a plan or idea, with nothing to build yet | Use `grill-with-docs`, or `grilling` when there's no repo to keep docs in. |
 | Improve a module's design, find a seam, make code easier to test | Use `codebase-design` to design the change, then do it at its size. |
 | Settle terminology, or write a glossary entry or ADR | Use `domain-modeling`. |
 | Review changes | Use `code-review`. |
