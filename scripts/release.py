@@ -20,6 +20,13 @@ Commands:
         section, at the top, and MAJOR.MINOR.PATCH versions that go down
         the file from newest to oldest, each with a date.
 
+    release.py check-skills [--base REF]
+        Check the rules in AGENTS.md that tie skills to other files: the
+        command-only list in skills/intent/SKILL.md matches every other skill
+        whose frontmatter sets disable-model-invocation: true, and, with
+        --base, a change under skills/ since REF also changes CHANGELOG.md
+        (a change to an upstream comment alone doesn't count).
+
     release.py release [--dry-run]
         For every version in CHANGELOG.md with no v<version> tag yet, create
         the tag and a GitHub release with that version's notes. Needs the gh
@@ -40,6 +47,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CHANGELOG = ROOT / "CHANGELOG.md"
+SKILLS = ROOT / "skills"
+COMMAND_ONLY_FLAG = "(`disable-model-invocation: true`):"
+UPSTREAM_COMMENT = re.compile(r"^<!-- upstream: .* -->$")
 HEADING = re.compile(r"^## (.*?)\s*$")
 RELEASE = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*) - (\d{4}-\d{2}-\d{2})$")
 
@@ -108,6 +118,70 @@ def cmd_check(_: argparse.Namespace) -> int:
     return 0
 
 
+def frontmatter(text: str) -> str:
+    if not text.startswith("---\n"):
+        return ""
+    end = text.find("\n---", 4)
+    return text[4:end] if end != -1 else ""
+
+
+def command_only_skills(skills_dir: Path) -> set[str]:
+    """Names of the skills whose frontmatter sets disable-model-invocation: true."""
+    return {
+        path.parent.name
+        for path in skills_dir.glob("*/SKILL.md")
+        if re.search(r"^disable-model-invocation:\s*true\s*$", frontmatter(path.read_text()), re.M)
+    }
+
+
+def intent_command_only(text: str) -> set[str] | None:
+    """The skill names intent lists as command-only, or None if it has no such list."""
+    for line in text.splitlines():
+        if COMMAND_ONLY_FLAG in line:
+            listed = line.split(COMMAND_ONLY_FLAG, 1)[1].split(". ", 1)[0]
+            return set(re.findall(r"`([^`]+)`", listed))
+    return None
+
+
+def skill_list_errors(actual: set[str], listed: set[str] | None) -> list[str]:
+    if listed is None:
+        return ["skills/intent/SKILL.md has no command-only skill list"]
+    errors = []
+    if actual - listed:
+        errors.append(f"command-only skills missing from intent's list: {', '.join(sorted(actual - listed))}")
+    if listed - actual:
+        errors.append(f"intent lists skills that aren't command-only: {', '.join(sorted(listed - actual))}")
+    return errors
+
+
+def needs_changelog(changed: list[str], skills_diff: str) -> bool:
+    """Whether a change under skills/ is missing its CHANGELOG.md line."""
+    if "CHANGELOG.md" in changed or not any(f.startswith("skills/") for f in changed):
+        return False
+    for line in skills_diff.splitlines():
+        if line.startswith(("+++", "---")) or not line.startswith(("+", "-")):
+            continue
+        if not UPSTREAM_COMMENT.match(line[1:].strip()):
+            return True
+    return False
+
+
+def cmd_check_skills(args: argparse.Namespace) -> int:
+    intent = (SKILLS / "intent" / "SKILL.md").read_text()
+    errors = skill_list_errors(command_only_skills(SKILLS) - {"intent"}, intent_command_only(intent))
+    if args.base:
+        changed = git("diff", "--name-only", f"{args.base}...HEAD").split()
+        diff = git("diff", "-U0", f"{args.base}...HEAD", "--", "skills/")
+        if needs_changelog(changed, diff):
+            errors.append("skills/ changed but CHANGELOG.md didn't: add a line under '## Unreleased'")
+    for error in errors:
+        print(f"error: {error}", file=sys.stderr)
+    if errors:
+        return 1
+    print("Skills are consistent with intent and CHANGELOG.md.")
+    return 0
+
+
 def cmd_release(args: argparse.Namespace) -> int:
     found = load()
     tags = set(git("tag", "--list", "v*").split())
@@ -144,6 +218,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check", help="check CHANGELOG.md").set_defaults(func=cmd_check)
+    skills = sub.add_parser("check-skills", help="check skills against intent and CHANGELOG.md")
+    skills.add_argument("--base", help="ref to compare against for the changelog rule")
+    skills.set_defaults(func=cmd_check_skills)
     release = sub.add_parser("release", help="tag and release new versions")
     release.add_argument("--dry-run", action="store_true")
     release.set_defaults(func=cmd_release)

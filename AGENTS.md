@@ -10,7 +10,8 @@ This repository is a personal stack of agent skills. These instructions are for 
 - `vendor/SOURCES.md`: the name, URL and branch of each vendored source.
 - `PHILOSOPHY.md`: the owner's stances on how they work, and why. See "Philosophy" below.
 - `CHANGELOG.md`: the stack's version and the notes for each release. See "Releases" below.
-- `scripts/release.py`: checks `CHANGELOG.md` and publishes its releases.
+- `scripts/release.py`: checks `CHANGELOG.md` and publishes its releases. `check-skills --base main` checks that skill changes have a changelog line and that `intent`'s command-only list matches the frontmatter; CI runs it on every pull request.
+- `tests/`: tests for the scripts, run with `python3 -m unittest discover -s tests`.
 
 ## Rules
 
