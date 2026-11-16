@@ -21,6 +21,11 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 - **Why:** So I "don't have to keep telling you over and over again". There should be one document of my thoughts on the workflows and why we do things the way we do them.
 - **Since:** 2026-11-16
 
+### I judge a tool by its author's experience, not by stars or repo age
+
+- **Why:** "I trust uncle bob he is an industry veteran and I don't weigh his contributions on stars or repo age." Said when choosing Uncle Bob's crapper, dryer and mutator over older, better-known tools.
+- **Since:** 2026-11-16
+
 ## Agents and design decisions
 
 ### Agents suggest architecture; I make the final decision
