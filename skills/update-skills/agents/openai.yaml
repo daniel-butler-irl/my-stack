@@ -1,0 +1,5 @@
+interface:
+  display_name: "Update Skills"
+  short_description: "Pull upstream references and propose updates to my skills"
+policy:
+  allow_implicit_invocation: false
