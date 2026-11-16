@@ -100,7 +100,7 @@ For each skill with upstream changes, describe them as ideas, not as raw diffs. 
 - removed or replaced guidance
 - a new reference file, script or example
 
-Mention wording-only or formatting-only changes in one line, or leave them out. Say whether the owner's skill already covers each idea.
+Mention wording-only or formatting-only changes in one line, or leave them out. For each idea, say why the owner might want it (what it solves or improves in their skill), and whether their skill already covers it.
 
 ### 4. Ask the owner
 
