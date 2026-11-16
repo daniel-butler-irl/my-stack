@@ -16,6 +16,7 @@ Read the intent, then check the facts yourself before you ask me anything:
 - The code it touches: how many modules, whether tests and a seam already exist there.
 - Any reference I gave you (issue, ticket, map, spec, branch, PR): fetch it and read it.
 - The repo's state: current branch, uncommitted changes, and whether `docs/agents/issue-tracker.md` exists.
+- Any skill you're about to route to: read its `SKILL.md` first. The summaries below are for orientation, and the skill wins when they disagree.
 
 Finding facts is your job; deciding is mine. Only ask about what the code can't tell you.
 
@@ -45,12 +46,17 @@ Skills marked **(you)** you call yourself with the Skill tool. Skills marked **(
   - If it turns out to be bigger than it looked, stop and size it again.
 - **Medium**: settle the decisions first, then build in this session.
   - Call `grilling` (you). Also call `domain-modeling` (you) when the intent names or changes domain terms.
-  - When we've reached a shared understanding, build it with `tdd` (you) at the seams we agreed, then call `code-review` (you).
+  - When we've reached a shared understanding, check the size again: if the grilling showed it won't fit in one session, carry on with the **Large** route at `/to-spec`.
+  - Otherwise build it with `tdd` (you) at the seams we agreed, then call `code-review` (you).
 - **Large**: settle the decisions, then turn them into work that more than one session can pick up.
   1. Call `grilling` and `domain-modeling` (you).
   2. Then tell me to run `/to-spec` (me), then `/to-tickets` (me).
-  3. Then `/implement-spec <spec>` (me) to build the lot, or `/implement <ticket>` (me) to build one ticket at a time.
-- **Huge**: don't grill it here. Tell me to run `/wayfinder <the intent, in one line>` (me). It charts the decisions as a map on the issue tracker, and works through them one session at a time.
+  3. Then `/implement-spec <spec>` (me) to build the lot, or `/implement <ticket>` (me) to build one ticket at a time, with `/clear` between tickets.
+
+  Keep the grilling, `/to-spec` and `/to-tickets` in this one session, so the spec and tickets are written from the conversation itself, not a summary of it.
+- **Huge**: don't grill it here. Tell me to run `/wayfinder <the intent, in one line>` (me). It charts the decisions as a map on the issue tracker, and works through them one session at a time. When the map is clear, the work joins the **Large** route at `/to-spec`. Keep wayfinder for work that really is foggy, never for a feature that's already well scoped.
+
+While grilling, if a question can be answered by running something (how it behaves, how it looks, how fast it is), don't ask me: answer it with `prototype` (you), or by running the code, and bring back the result.
 
 ### By kind
 
@@ -58,7 +64,8 @@ Some intents are a kind of work, whatever their size. These come first:
 
 | The intent is to... | Route |
 | --- | --- |
-| Fix something broken, throwing, failing or slow, and the cause isn't known | `diagnosing-bugs` (you). Once the cause is known, size the fix as above. |
+| Understand something: how the code works, why it does something, where something lives | Answer it from the code. Don't change anything; if the answer shows work to do, size that work and say so. |
+| Fix something broken, throwing, failing or slow, and the cause isn't known | `diagnosing-bugs` (you). Once the cause is known, size the fix as above. After a hard one, suggest `/retro` (me) to find what would have caught it. |
 | Answer "how should this look?" or "does this logic feel right?" | `prototype` (you) |
 | Find facts from docs, APIs or other sources outside this repo | `research` (you) |
 | Stress-test a plan or idea, with nothing to build yet | `grilling` (you) |
@@ -73,11 +80,13 @@ Some intents are a kind of work, whatever their size. These come first:
 | Look back on a session to improve the setup | `/retro` (me) |
 | Pull upstream changes into my skill stack | `/update-skills` (me) |
 
+If a skill exists that isn't in this file, route by its `description`.
+
 ### Before you send me to a command
 
 `/to-spec`, `/to-tickets`, `/wayfinder`, `/implement-spec` and `code-review` read the issue tracker. If `docs/agents/issue-tracker.md` doesn't exist, send me to `/setup-matt-pocock-skills` (me) first, and say that's why.
 
-If this session's context is already full of work, suggest `/handoff` (me) before a long next step, so the next skill starts fresh.
+`/handoff` is only for moving the work somewhere else: another harness, another directory or a colleague. To start fresh in the same place, suggest `/clear` when nothing in this session matters to the next step, and `/compact` when it does.
 
 ## 4. Say the route, then go
 
@@ -89,7 +98,7 @@ Before you act, tell me in two or three lines:
 
 Then:
 
-- If the next step is yours, start it straight away. Don't wait for me to agree to the route; I'll stop you if it's wrong.
+- If the next step is yours, start it straight away. Don't wait for me to agree to the route; I'll stop you if it's wrong. The exception is anything hard to undo (deleting data, a migration, pushing to a shared branch, anything outside this repo): ask first.
 - If the next step is mine, stop there. Give me the command in its own code block, ready to paste.
 
 If the intent holds several separate pieces of work, route each one and ask me which to start with.
