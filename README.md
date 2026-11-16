@@ -25,6 +25,8 @@ Each skill lives in its own directory under `skills/`, with a `SKILL.md` file th
 skills/
   <skill-name>/
     SKILL.md
+    agents/
+      openai.yaml  # optional: Codex display name and invocation policy
 vendor/
   SOURCES.md
   <source>/        # someone else's skill repository, for reference only
@@ -36,4 +38,4 @@ Everything here is plain Markdown. There is no code to build and nothing to inst
 
 `vendor/` holds other people's skill repositories as git subtrees, listed in [`vendor/SOURCES.md`](vendor/SOURCES.md). They're reference material, never loaded as skills. I copy a skill I like into `skills/` and make it my own, and an agent keeps the references up to date and tells me when upstream has ideas worth bringing in.
 
-The workflow is in [`AGENTS.md`](AGENTS.md), so any agent can run it. The [`update-skills`](skills/update-skills/SKILL.md) skill runs it: `/update-skills` pulls every source and proposes upstream changes to my skills, with the reasons I might want each one. Licenses that come with a vendored source stay with that source.
+The rules are in [`AGENTS.md`](AGENTS.md), so any agent follows them. The update itself is the [`update-skills`](skills/update-skills/SKILL.md) skill: `/update-skills` pulls every source and proposes upstream changes to my skills, with the reasons I might want each one. Licenses that come with a vendored source stay with that source.

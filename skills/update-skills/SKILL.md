@@ -8,16 +8,21 @@ disable-model-invocation: true
 
 Bring upstream ideas into my skills without losing my own edits.
 
-The procedure is "Updating references" in `AGENTS.md` at the root of this repository. Read it first and follow it. It has the exact commands and the rules for `vendor/`. This skill adds how to run it and how to present the proposals.
+Run this from the root of my skills repository. The rules in its `AGENTS.md` still apply: never edit `vendor/` by hand, always use `--squash`, and never overwrite my skills with upstream text.
 
 ## 1. Check the starting point
 
-- Run it from the root of this repository.
-- The working tree must be clean. If it isn't, stop and tell me what's uncommitted.
+The working tree must be clean. If it isn't, stop and tell me what's uncommitted.
 
 ## 2. Pull every source
 
-Pull each source in `vendor/SOURCES.md` with `git subtree pull --squash`, as `AGENTS.md` says. If a pull fails, note it and carry on.
+For each row in `vendor/SOURCES.md`:
+
+```bash
+git subtree pull --prefix=vendor/<name> <url> <branch> --squash -m "Update vendor/<name> from upstream"
+```
+
+If a pull fails, note it and carry on with the other sources.
 
 When all pulls are done, tell me in a few lines:
 
@@ -27,22 +32,43 @@ When all pulls are done, tell me in a few lines:
 
 ## 3. Find the changes for each skill
 
-For each `skills/*/SKILL.md` with an upstream comment, diff the upstream skill from its recorded sha to the new one, as `AGENTS.md` says. Look at the whole skill directory, not only `SKILL.md`: new or changed reference files and scripts count.
+Skills without an upstream comment are mine alone. Leave them out.
+
+For each `skills/*/SKILL.md` with an upstream comment, take `<source>`, `<path>` and `<sha>` from it:
+
+```
+<!-- upstream: vendor/<source>/<path> @ <sha> -->
+```
+
+If the skill is at the root of the upstream repository, the comment is `vendor/<source> @ <sha>` and `<path>` is empty. Use `$old:` and `HEAD:vendor/<source>` in the diff below.
+
+1. Find the upstream commit the subtree is at now (`<new-sha>`):
+
+   ```bash
+   git log -1 --grep='^git-subtree-dir: vendor/<source>/*$' --format=%b | sed -n 's/^git-subtree-split: //p'
+   ```
+
+2. Find the local squash commit for `<sha>`, and diff the upstream skill from there to now:
+
+   ```bash
+   old=$(git log -1 --grep='^git-subtree-split: <sha>$' --format=%H)
+   git diff "$old:<path>" "HEAD:vendor/<source>/<path>"
+   ```
+
+   This compares upstream with itself, so my own edits never show up as changes. It covers the whole skill directory, so new or changed reference files and scripts count too.
 
 Sort each skill into one of:
 
-- **Changed**: upstream changed this skill. It goes in the proposal.
-- **Unchanged**: the source moved, but this skill didn't. Record the new sha quietly.
-- **Moved or removed**: the path is gone upstream. Ask me what to do.
-- **Up to date**: the source didn't move. Skip it.
-
-Skills without an upstream comment are mine alone. Leave them out.
+- **Up to date**: `<new-sha>` equals `<sha>`. Skip it.
+- **Unchanged**: the source moved, but the diff is empty. Record `<new-sha>` (step 7) and don't raise it with me.
+- **Moved or removed**: `<path>` no longer exists upstream. Tell me and ask what to do.
+- **Changed**: the diff has content. It goes in the proposal.
 
 ## 4. Propose the updates
 
 Read my current skill before you write anything, so you know what it already does and how I've changed it.
 
-For each changed skill, list the upstream changes as ideas, not diffs. For each idea, give:
+For each changed skill, list the upstream changes as ideas, not diffs. An idea is something like a new step and what it's for, a changed trigger or description, removed or replaced guidance, or a new reference file, script or example. For each idea, give:
 
 - **What changed**: the idea in one or two sentences, in plain words.
 - **Why I might want it**: the problem it solves or what it improves, and how that fits the way my skill works. Be concrete: name the step or situation in my skill it would affect.
@@ -58,15 +84,23 @@ End with a short summary: how many skills had changes, how many ideas in total, 
 
 ## 5. Wait for my answer
 
-Don't change any skill until I answer. If I pick nothing for a skill, its content stays as it is.
+Don't change any skill until I answer.
 
-## 6. Merge, record and commit
+## 6. Merge the ideas I pick
 
-Follow steps 5 to 7 of "Updating references" in `AGENTS.md`:
+For each idea I pick, work it into my skill in my own wording and structure:
 
-- Work each idea I picked into my skill in my wording and structure. Never paste upstream's text or replace whole sections.
+- Add or adjust only what the idea needs. Keep everything else as it is.
+- Write it the way the rest of my skill is written. Never paste upstream's text or replace whole sections.
 - If an idea conflicts with something I wrote, ask me instead of choosing.
-- Update the sha in the upstream comment of every skill you processed, including ones where I declined everything.
-- Commit each skill update with a message that names the skill and the ideas merged in, or says the changes were reviewed and declined.
+- If I pick nothing for a skill, don't change its content.
+
+## 7. Record the new sha
+
+Update `<sha>` in the upstream comment of every skill you processed to `<new-sha>`, even if I declined every change. Otherwise the same changes come back next time.
+
+## 8. Commit
+
+`git subtree pull` commits the pulls itself. Commit each skill update separately, with a message that names the skill and the ideas merged in, or says the changes were reviewed and declined.
 
 Then tell me what was committed.
