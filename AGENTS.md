@@ -24,7 +24,7 @@ A skill in `skills/` that started from a vendored skill records where it came fr
 <!-- upstream: vendor/<source>/<path> @ <sha> -->
 ```
 
-- `<path>` is the skill's directory inside the upstream repository, such as `skills/<name>`, `skills/<category>/<name>` or `pstack/skills/<name>`.
+- `<path>` is the skill's directory inside the upstream repository, such as `skills/<name>`, `skills/<category>/<name>` or `pstack/skills/<name>`. If the skill is at the root of the upstream repository, `<path>` is empty and the comment is `vendor/<source> @ <sha>`; use `$old:` and `HEAD:vendor/<source>` in the diff.
 - `<sha>` is the **upstream** commit the skill was last synced to: the `git-subtree-split` value of the `vendor/<source>` subtree at that time.
 
 Put the comment on the line right after the closing `---` of the YAML frontmatter, not above it. Frontmatter has to start on the first line of `SKILL.md`, or harnesses won't read the skill's name and description.
