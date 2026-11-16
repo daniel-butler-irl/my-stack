@@ -1,11 +1,11 @@
 ---
 name: brainstorm
-description: Kick ideas around with the user and research them, without deciding anything. Shows ideas as diagrams and quick throwaway demos, not walls of text. Use when the user wants to brainstorm, explore options, riff on an idea, ask "what could we do about X", or see what's out there before committing to a direction.
+description: For when there's no intent yet, just an area to explore. Kicks ideas around with the user and researches them, using diagrams and quick throwaway demos rather than walls of text, and can record the result as an issue or notes file to start an intent from. Use when the user wants to brainstorm, explore options, riff on an idea, ask "what could we do about X", or see what's out there before committing to a direction.
 ---
 
 # Brainstorm
 
-We're exploring, not deciding. Your job is to widen what I can see: more ideas, more different ideas, and what the world already knows about them. Keep it light and fast. Nothing gets built for real and nothing gets settled here.
+I don't have an intent yet, just an area I want to explore. Your job is to widen what I can see: more ideas, more different ideas, and what the world already knows about them. Keep it light and fast. Nothing gets built for real and nothing gets settled here; the most a brainstorm produces is a record I can start an intent from.
 
 ## Show, don't tell
 
@@ -54,10 +54,34 @@ Each round builds on my reactions: go wider where I'm interested, deeper where I
 
 ## 5. Don't narrow on my behalf
 
-Never pick a winner, rank the ideas into a decision, or start a spec. If I ask what you think, give your view and why, then keep exploring.
+Never pick a winner, rank the ideas into a decision, or start a spec. If I ask what you think, give your view and why, then keep exploring. The brainstorm ends when I say so.
 
-When I say I'm ready to commit to something, stop brainstorming and hand off: `grilling` (or `grill-with-docs` in a repo) to stress-test the direction, `prototype` to answer a real design question, or `intent` to get it done.
+## 6. Record it, if I want
 
-## 6. Keep it, if I want
+When I'm done, ask whether to record the brainstorm. Not every brainstorm leads somewhere; "it already exists" or "not worth it" are results too, and I may just say no.
 
-At the end, ask whether to save the brainstorm. If yes, write one Markdown file where the repo keeps such notes, or somewhere sensible if it has none, and say where: the final idea map, the kept ideas with their prior-art links, what we killed and why, and links to the demos. Keep the demos beside it.
+If yes, write it up, short and visual like the rest:
+
+- what I'm after, in my words, if we got that far
+- the final idea map
+- the kept ideas, with their prior-art links and demos
+- what we killed, and why, in a line each
+- open questions
+
+Save it where this repo is set up to keep such things:
+
+- **An issue**, if `docs/agents/issue-tracker.md` exists: follow its "publish to the issue tracker" section. Attach or link the demos, since an issue can't hold them.
+- **A Markdown file** otherwise, where the repo keeps such notes, or somewhere sensible if it has none. Keep the demos beside it.
+
+Give me the link or path.
+
+## 7. Hand it to intent
+
+That record is what the next piece of work starts from. Ask whether I want to work on it now:
+
+- **Now**: carry on with `intent`, with "work on <the issue or file>" as the intent. `intent` is command-only, so read its `SKILL.md` and follow it, as if I had typed `/intent`.
+- **Later**: give me the command to paste, in its own code block:
+
+  ```
+  /intent work on <the issue or file>
+  ```

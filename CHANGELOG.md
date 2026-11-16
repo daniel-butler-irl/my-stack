@@ -4,8 +4,8 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
-- brainstorm: new skill for kicking ideas around without deciding anything. It fans out with subagents through different lenses to avoid same-y ideas, researches prior art in the background, and shows everything as an idea map, diagrams and quick throwaway demos instead of walls of text.
-- intent: sends "let's brainstorm" intents to `brainstorm` before sizing anything.
+- brainstorm: new skill for when you have no intent yet, just an area to explore. It fans out with subagents through different lenses to avoid same-y ideas, researches prior art in the background, shows everything as an idea map, diagrams and quick throwaway demos instead of walls of text, and can record the result as an issue or notes file to start `/intent` from.
+- intent: sends "let's brainstorm" requests to `brainstorm` instead of sizing them, and treats a notes file you point it at, like a brainstorm's record, as the intent.
 
 - intent: new skill, the entry point to the workflow. Tell it what you want to achieve, at any size; it plays back what it understood and checks with you (grilling you first if the intent is unclear), then drives the work through whichever skills it needs, leaves every design decision to you, and gives you the exact command to paste for any skill it can't run.
 
