@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Intent
 
-I've told you what I want to achieve. Your job is to achieve it: work out what kind of work it is and how big, then do it, using whichever skills the work needs. Don't hand me a plan or a list of commands to run; carry the work as far as it can go in this session.
+I've told you what I want to achieve. Your job is to achieve it: work out what kind of work it is and how big, then do it, using whichever skills the work needs. Once we agree what I'm after, don't hand me a plan or a list of commands to run; carry the work as far as it can go in this session.
 
 Don't make the work bigger than it is, either. Most intents are small, and a small one should just get done.
 
@@ -25,12 +25,23 @@ Either way, read a skill's `SKILL.md` before you use it. The summaries below are
 Read the intent, then check the facts yourself before you ask me anything:
 
 - The code it touches: how many modules, whether tests and a seam already exist there.
-- Any reference I gave you (issue, ticket, map, spec, branch, PR): fetch it and read it.
+- Any reference I gave you (issue, ticket, map, spec, branch, PR): fetch it and read it, comments included. For an issue or ticket, follow the "fetch the relevant ticket" section of `docs/agents/issue-tracker.md`. When I point at an issue ("fix issue 2", "implement issue 3"), what it says is the intent.
 - The repo's state: current branch, uncommitted changes, and whether `docs/agents/issue-tracker.md` exists.
 
 Finding facts is your job; deciding is mine. Only ask about what the code can't tell you.
 
-## 2. Size it
+## 2. Understand it
+
+Work out what done looks like. Most intents end in one of these:
+
+- **A change**: code, docs or config are different, and checked. Most intents are this.
+- **An answer**: I know something I didn't, and nothing changed.
+- **A report**: something was checked, tested or audited, and I have the findings with evidence.
+- **A decision or plan**: the way forward is settled and written down, and the build comes later.
+
+If you can't say what done looks like, or the intent reads more than one way, it isn't clear yet. Don't guess. Use `grilling` to pin it down with me, and `domain-modeling` alongside it when terms are fuzzy. This is the grilling a **Medium**, **Large** or **Huge** intent would start with anyway, so carry on from it later rather than running it twice.
+
+## 3. Size it
 
 Put the intent in one of these sizes. The question that decides it is **how many open decisions are there, and can one session hold the whole job?**
 
@@ -43,21 +54,23 @@ Put the intent in one of these sizes. The question that decides it is **how many
 
 When it's between two sizes, pick the smaller one. It's cheap to step up later; ceremony on a small job is waste.
 
-If you can't size it from the intent and the code, ask one round of questions in the `grilling` format: numbered, each with your recommended answer, worded so "yes" accepts it. Ask only what changes how you'll do the work: usually one or two questions, not a full grilling.
+If the intent is clear but you can't size it from the code, ask one round of questions in the `grilling` format: numbered, each with your recommended answer, worded so "yes" accepts it. Ask only what changes how you'll do the work.
 
-## 3. Say what you're doing, then do it
+## 4. Check you've understood
 
-Tell me in two or three lines, then start straight away:
+Before you do anything, play it back to me and wait for my answer:
 
-- **Intent:** what you understood, in one sentence.
+- **Intent:** what you understood, in your own words, and what done looks like.
 - **Size:** small, medium, large or huge, and the one fact that decided it.
-- **Doing:** what you're starting now.
+- **How:** how you'll get there, in a line or two, naming the skills you'll use.
 
-Don't wait for me to agree; I'll stop you if it's wrong. The exception is anything hard to undo (deleting data, a migration, pushing to a shared branch, anything outside this repo): ask first.
+End with "Is that right?" If I correct you, play it back again. If the intent holds several separate pieces of work, list them in the order you'd do them, the ones the others depend on first.
 
-If the intent holds several separate pieces of work, say so, then do them one at a time, the ones the others depend on first.
+Once I say yes, carry on without checking in again, except before anything hard to undo (deleting data, a migration, pushing to a shared branch, anything outside this repo).
 
-## 4. Do the work
+## 5. Do the work
+
+The routes below cover the usual intents; they aren't the full list. For anything else, work from what done looks like and use the skills whose descriptions fit.
 
 ### By size
 
@@ -66,12 +79,12 @@ If the intent holds several separate pieces of work, say so, then do them one at
   - Anything else (docs, a README, comments, copy, config that no test covers) has no behaviour to test: make the change, then check it the way that kind of change is checked, such as links resolving, the page rendering, or the repo's linters passing.
   - If it turns out to be bigger than it looked, stop and size it again.
 - **Medium**: settle the decisions, then build it.
-  1. Use `grilling`, and `domain-modeling` too when the intent names or changes domain terms.
+  1. Use `grilling`, and `domain-modeling` too when the intent names or changes domain terms. Skip what you already settled in **Understand it**.
   2. When we've reached a shared understanding, check the size again. If it won't fit in one session after all, carry on with **Large** from `to-spec`.
   3. Build it: with `tdd` at the seams we agreed if it changes what code does, directly if it doesn't.
   4. Use `code-review`. With no issue to review against, give it the outcome we agreed, in a few lines, as the spec. Fix what it finds.
 - **Large**: settle the decisions, plan the build, then build it.
-  1. Use `grilling` and `domain-modeling`.
+  1. Use `grilling` and `domain-modeling`, picking up from anything settled in **Understand it**.
   2. Use `to-spec`, then `to-tickets`. Keep these in the same session as the grilling, so the spec and tickets come from the conversation itself, not a summary of it.
   3. Use `implement-spec` to build the tickets. It runs each one in a fresh subagent, so this session doesn't fill up.
 - **Huge**: chart it, then work the map.
@@ -91,6 +104,7 @@ Some intents are a kind of work, whatever their size. Check these first:
 | --- | --- |
 | Understand something: how the code works, why it does something, where something lives | Answer it from the code, without changing anything. If the answer shows work to do, say so and ask whether to do it. |
 | Fix something broken, throwing, failing or slow, when the cause isn't known | Use `diagnosing-bugs` to find the cause, then fix it at its size. After a hard one, use `retro` to find what would have caught it. |
+| Check, test or audit something and report on it | Do the checking, and write a report: what was covered, what passed, and each finding with its evidence (steps, output, screenshots). See **Reports**. |
 | Answer "how should this look?" or "does this logic feel right?" | Use `prototype`. See **Research and prototypes**. |
 | Find facts from docs, APIs or other sources outside this repo | Use `research`. See **Research and prototypes**. |
 | Note something to do later, not now | Open one issue for it. See **Issues**. |
@@ -101,7 +115,7 @@ Some intents are a kind of work, whatever their size. Check these first:
 | Open a PR | Push the branch and open it, with the body written by `pr`. |
 | Carry on with a wayfinder map | Use `wayfinder` to work its next ticket. One ticket per session. |
 | Build a spec that already has tickets | Use `implement-spec`. |
-| Build one ticket | Use `implement`. |
+| Build one ticket | If it's buildable as written (clear acceptance criteria, nothing left to decide), use `implement`. Tickets from `to-tickets` are. If it's a raw request with open decisions, size it like any other intent. |
 | Move the work to another harness, directory or person | Use `handoff`. |
 | Look back on a session to improve the setup | Use `retro`. |
 | Pull upstream changes into my skill stack | Use `update-skills`. |
@@ -117,6 +131,15 @@ Both answer a question; neither is the work itself. Know which question they're 
   - If it came up while grilling, show me the result and settle the question with me, then carry on.
   - Record the verdict, the question and the answer, where the work will find it: on the issue if there is one; in the spec when the work is **Large**; otherwise in the commit message of the change it led to.
 
+### Reports
+
+A report checks things; it doesn't change them.
+
+- Find how the project runs and how it's already tested before you build anything new. Use its own tools first: its e2e suite, its scripts, its dev server. Drive a browser with the project's e2e tool, or Playwright if it has none.
+- Split a big check by area, and run the areas in parallel subagents.
+- Don't fix what you find. Each finding goes in the report, and at the end you ask me which to open as issues.
+- Save the report as a Markdown file where the repo keeps such notes, with screenshots beside it. Give me the summary and the path.
+
 ### Issues
 
 Issues live on the tracker set up in `docs/agents/issue-tracker.md`. To open one, follow its "publish to the issue tracker" section.
@@ -127,9 +150,9 @@ Issues live on the tracker set up in `docs/agents/issue-tracker.md`. To open one
 
 `to-spec`, `to-tickets`, `wayfinder`, `implement-spec`, `code-review` and opening an issue all use the issue tracker. If `docs/agents/issue-tracker.md` doesn't exist when you reach one of them, use `setup-matt-pocock-skills` first, then carry on.
 
-## 5. Finish
+## 6. Finish
 
-The intent is done when the work is: changed, checked, and committed, with the checks you ran and what they showed. Tell me in a few lines what you did and what's left, if anything.
+The intent is done when what done looks like is true. For a change, that's changed, checked and committed, with the checks you ran and what they showed. Tell me in a few lines what you did and what's left, if anything.
 
 Stop early only when the next step can't happen in this session:
 
