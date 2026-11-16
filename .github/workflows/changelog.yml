@@ -2,9 +2,6 @@ name: Changelog
 
 on:
   pull_request:
-    paths:
-      - "CHANGELOG.md"
-      - "scripts/release.py"
 
 permissions:
   contents: read
@@ -14,5 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: CHANGELOG.md has the right shape
         run: python3 scripts/release.py check
+      - name: Skills match intent and CHANGELOG.md
+        run: python3 scripts/release.py check-skills --base origin/${{ github.base_ref }}
+      - name: Script tests
+        run: python3 -m unittest discover -s tests

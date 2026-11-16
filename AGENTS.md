@@ -10,7 +10,8 @@ This repository is a personal stack of agent skills. These instructions are for 
 - `vendor/SOURCES.md`: the name, URL and branch of each vendored source.
 - `PHILOSOPHY.md`: the owner's stances on how they work, and why. See "Philosophy" below.
 - `CHANGELOG.md`: the stack's version and the notes for each release. See "Releases" below.
-- `scripts/release.py`: checks `CHANGELOG.md` and publishes its releases.
+- `scripts/release.py`: checks `CHANGELOG.md` and publishes its releases. `check-skills --base main` checks that skill changes have a changelog line and that `intent`'s command-only list matches the frontmatter; CI runs it on every pull request.
+- `tests/`: tests for the scripts, run with `python3 -m unittest discover -s tests`.
 
 ## Rules
 
@@ -126,3 +127,13 @@ If the change to `intent` changes how it routes, add an `intent:` line under `##
 ## Updating references
 
 When the owner asks to update the references or check for upstream changes, follow the `update-skills` skill in [`skills/update-skills/SKILL.md`](skills/update-skills/SKILL.md). It pulls every source, finds what changed upstream in each skill, and proposes the changes to the owner before touching anything.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in this repo's GitHub Issues, through the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.

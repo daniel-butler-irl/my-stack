@@ -2,6 +2,12 @@
 
 The version of this skill stack, and what changed in each release. See [`AGENTS.md`](AGENTS.md) for how it's kept up to date and how a release is cut.
 
+## 0.3.0 - 2026-11-16
+
+- five-whys: new skill. Finds the root cause of something that went wrong by asking "why?" until it reaches a cause you can fix, answering each why from evidence before asking you, then proposes countermeasures and offers to open them as issues.
+- intent: sends problems whose cause isn't known to `five-whys` first, and on to `diagnosing-bugs` for any cause that needs reproducing.
+- intent: grilling in the Medium and Large routes is done only when every open decision has your answer and `domain-modeling` has recorded the ones it keeps; outside facts such as best practices go through `research` before the work builds on them.
+
 ## 0.2.0 - 2026-11-16
 
 - record-philosophy: new skill. Records your stances on how you work, with your reasons, in `PHILOSOPHY.md` as you state them, so you don't have to repeat them; old views are kept as superseded.
