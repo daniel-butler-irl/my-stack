@@ -100,20 +100,16 @@ The routes below cover the usual intents; they aren't the full list. For anythin
 
 ### By kind
 
-Some intents are a kind of work, whatever their size. Check these first:
+Some intents are a kind of work, whatever their size. Check these first. Skills you can call yourself, like `prototype`, `research`, `domain-modeling` and `code-review`, aren't listed: use them when their description fits.
 
 | The intent is to... | Do this |
 | --- | --- |
 | Understand something: explain how a service or workflow works, why the code does something, where something lives | Answer it from the code, without changing anything. See **Answers**. |
-| Fix something broken, throwing, failing or slow, when the cause isn't known | Use `diagnosing-bugs`. |
+| Fix something broken, throwing, failing or slow, when the cause isn't known | Use `diagnosing-bugs` before sizing anything. |
 | Check, test or audit something and report on it | Do the checking, and write a report: what was covered, what passed, and each finding with its evidence (steps, output, screenshots). See **Reports**. |
-| Answer "how should this look?" or "does this logic feel right?" | Use `prototype`. |
-| Find facts from docs, APIs or other sources outside this repo | Use `research`. |
 | Note something to do later, not now | Open one issue for it. See **Issues**. |
 | Stress-test a plan or idea, with nothing to build yet | Use `grill-with-docs`, or `grilling` when there's no repo to keep docs in. |
 | Improve a module's design, find a seam, make code easier to test | Use `codebase-design` to design the change, then do it at its size. |
-| Settle terminology, or write a glossary entry or ADR | Use `domain-modeling`. |
-| Review changes | Use `code-review`. |
 | Open a PR | Push the branch and open it, with the body written by `pr`. |
 | Carry on with a wayfinder map | Use `wayfinder` to work its next ticket. |
 | Build a spec that already has tickets | Use `implement-spec`. |
