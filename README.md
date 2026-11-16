@@ -1,2 +1,30 @@
 # my-stack
-Your personalised skill stack
+
+My personal stack of agent skills. It writes down how I actually work so an agent can follow the same workflow.
+
+## What this repository is (and isn't)
+
+This is **not** a skill pack you're meant to install and use as-is. The skills here reflect my habits, my tools and my preferences, and many of them won't fit how you work.
+
+Use it as a **template**: a worked example of how one developer turned their workflow into skills. Read it, take what's useful, and rewrite the rest so it matches yours.
+
+## How to use it
+
+1. **Read through the skills.** Look at what each one covers and how it's written: what it tells the agent to do, when it should trigger, and what it leaves out.
+2. **Fork or copy the repository** into your own account.
+3. **Customize.** Edit each skill to fit your workflow, delete the ones that don't apply, and add your own.
+4. **Make it yours.** Rename the repository if you want, and update this README to describe *your* stack.
+
+The value isn't in the specific skills. It's in the approach: being explicit about how you work, so an agent can work the same way.
+
+## Layout
+
+Each skill lives in its own directory under `skills/`, with a `SKILL.md` file that holds the skill's name, its description (which controls when it triggers) and its instructions:
+
+```
+skills/
+  <skill-name>/
+    SKILL.md
+```
+
+Everything here is plain Markdown. There is no code to build and nothing to install beyond copying the skills to wherever your agent loads them from.
