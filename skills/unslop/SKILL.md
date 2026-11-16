@@ -1,7 +1,6 @@
 ---
 name: unslop
-description: Cut AI tells from any writing.
-disable-model-invocation: true
+description: Cut AI tells from writing people will read. Use when writing or reviewing prose for a person, such as PR bodies, specs, tickets, reports, docs and replies. For skills and agent instruction files, use `writing-for-agents`.
 ---
 <!-- upstream: vendor/cursor-plugins/pstack/skills/unslop @ bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7 -->
 

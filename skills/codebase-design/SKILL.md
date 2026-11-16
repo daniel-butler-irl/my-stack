@@ -95,6 +95,14 @@ Good interfaces make testing natural:
 
 3. **Small surface area.** Fewer methods = fewer tests needed. Fewer params = simpler test setup.
 
+## Who decides
+
+Interfaces are the user's; implementations are the agent's.
+
+- **The user decides** a module's **interface**, where a **seam** goes, the data model, and any public API. Suggest patterns and options freely, with a recommendation, but never settle one of these yourself.
+- **The agent decides** everything behind an agreed interface.
+- An interface or seam that a spec, ticket or ADR already settled is agreed. One that turns up mid-work and nothing settled is not: park that piece of work, carry on with anything that doesn't depend on it, and bring the decision to the user with your recommendation and the alternatives.
+
 ## Relationships
 
 - A **Module** has exactly one **Interface** (the surface it presents to callers and tests).

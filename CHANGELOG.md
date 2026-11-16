@@ -4,11 +4,19 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
+- how: new skill, from pstack. Explains how a subsystem works or where something should live.
+- why: new skill, from pstack. Answers why the code is built a certain way from its commits and PR discussions.
+- intent: interfaces, seams and the data model are yours to decide, and the agent suggests patterns for them unprompted; how the code works behind an agreed interface is the agent's call. Once you agree the playback it works without checking in, parking any design decision nothing settled and bringing them all to you together, and still stopping before anything hard to undo.
+- intent: in the Medium route, `code-review` fixes that would change an interface or seam come to you as suggestions.
+- codebase-design: new "Who decides" section: you decide interfaces, seams, the data model and public APIs; the agent decides what's behind them and parks any undecided one.
+- implement: parks work that needs an interface or seam nothing settled, and brings you the decision.
+- implement-spec: parks a ticket that needs an interface or seam the spec didn't settle, keeps building the rest, and brings you all parked decisions together; review fixes that would change an interface are parked too.
+- prototype: brings you what the prototype showed with a recommendation, and only folds a decision into the real code once you've made it.
 - writing-for-agents: new skill, from Matt Pocock. The style guide for writing skills and agent instruction files, which `retro` already loads.
 - blast-radius: new skill, from pstack. Finds what a change could break outside its diff and proves the one fact its safety rests on by running real code.
-- correct: new skill, from pstack. Finds the mistakes agents keep repeating in a repo and makes each impossible, preferring architecture, types, lints and tests over docs.
-- unslop: new skill, from pstack. Cuts AI tells from any writing.
-- intent: routes "what could this break", repeated corrections and cleaning up AI-sounding writing to `blast-radius`, `correct` and `unslop`.
+- correct: new skill, from pstack. Finds the mistakes agents keep repeating in a repo and makes each impossible, preferring architecture, types, lints and tests over docs. Architecture and type fixes are proposed to you, not made, and its rule table lives in `CODING_STANDARDS.md`.
+- unslop: new skill, from pstack. Cuts AI tells from prose people read; agents can call it themselves when writing PR bodies, specs, reports and docs.
+- intent: routes "what could this break" to `blast-radius`, repeated corrections to `correct`, and questions about how or why the code works to `how` and `why`. The Medium route can end with `blast-radius`.
 - brainstorm: new skill for when you have no intent yet, just an area to explore. It fans out with subagents through different lenses to avoid same-y ideas, researches prior art in the background, shows everything as an idea map, diagrams and quick throwaway demos instead of walls of text, and can record the result as an issue or notes file to start `/intent` from.
 - intent: sends "let's brainstorm" requests to `brainstorm` instead of sizing them, and treats a notes file you point it at, like a brainstorm's record, as the intent.
 
