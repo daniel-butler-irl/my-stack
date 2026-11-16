@@ -6,9 +6,13 @@ Other people's skill repositories, vendored here as git subtrees for reference. 
 
 | Name | URL | Branch |
 | ---- | --- | ------ |
-| pstack | https://github.com/backnotprop/pstack | main |
+| cursor-plugins | https://github.com/cursor/plugins | main |
 | tstack | https://github.com/t3dotgg/tstack | main |
 | mattpocock | https://github.com/mattpocock/skills | main |
+
+Notes:
+
+- `cursor-plugins` is the canonical home of Poteto's pstack, at `pstack/` (skills under `pstack/skills/<name>`). The rest of that repository is other plugins, kept only because subtree can't vendor a single folder.
 
 <!-- Add one row per source, e.g. | example | https://github.com/owner/repo | main |
      Name is the directory under vendor/, so the subtree lives at vendor/<name>/. -->
