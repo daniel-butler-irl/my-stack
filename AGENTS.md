@@ -24,7 +24,7 @@ A skill in `skills/` that started from a vendored skill records where it came fr
 <!-- upstream: vendor/<source>/<path> @ <sha> -->
 ```
 
-- `<path>` is the skill's directory inside the upstream repository, such as `skills/<name>` or `skills/<category>/<name>`.
+- `<path>` is the skill's directory inside the upstream repository, such as `skills/<name>`, `skills/<category>/<name>` or `pstack/skills/<name>`.
 - `<sha>` is the **upstream** commit the skill was last synced to: the `git-subtree-split` value of the `vendor/<source>` subtree at that time.
 
 Put the comment on the line right after the closing `---` of the YAML frontmatter, not above it. Frontmatter has to start on the first line of `SKILL.md`, or harnesses won't read the skill's name and description.
@@ -41,6 +41,11 @@ A skill without this comment has no upstream and is skipped by the update workfl
    ```
 
 3. Add a row for the source to `vendor/SOURCES.md` and commit it.
+
+## Removing a source
+
+1. Check that no skill's upstream comment points at `vendor/<name>`. If one does, ask the owner first.
+2. Run `git rm -r vendor/<name>`, remove its row from `vendor/SOURCES.md`, and commit.
 
 ## Starting a skill from a reference
 
