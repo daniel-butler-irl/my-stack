@@ -48,6 +48,13 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 - **Why:** not stated yet. I kept this even for fully autonomous runs: pushing to a shared branch, deleting data, migrations, and anything outside the repo wait for me.
 - **Since:** 2026-11-16
 
+## How agents talk to me
+
+### Agents keep replies short
+
+- **Why:** "Walls of text are skimmed by users and not fully read." Said after agents kept presenting walls of text in brainstorms, playbacks and finish reports.
+- **Since:** 2026-11-17
+
 ## Code quality
 
 ### Quality gates are recommended when a repo needs them, then enforced; they're never forced on every repo
