@@ -1,0 +1,88 @@
+#!/bin/sh
+# Comment check: reports comments added to the given files (default: every file with
+# uncommitted changes) that aren't on the keep list, on stderr, and exits 2 if any.
+#
+# Kept, matched by pattern: the header block at the top of a file, /** */, /// and //!
+# doc comments, comments holding a URL or an #123 issue link, and lint or formatter
+# suppressions. Only added lines are checked. Files in unknown languages are skipped.
+
+set -f
+if [ $# -eq 0 ]; then
+  IFS='
+'
+  set -- $({ git diff --name-only HEAD; git ls-files --others --exclude-standard; } | sort -u)
+  unset IFS
+fi
+
+report=$(mktemp)
+trap 'rm -f "$report"' EXIT
+
+for file in "$@"; do
+  [ -f "$file" ] || continue
+  case $file in
+    *.py|*.sh|*.bash|*.zsh|*.rb|*.pl|*.yml|*.yaml|*.toml|*.r|*.R|*.ex|*.exs|*.nix|*.tf|Makefile|*/Makefile|Dockerfile|*/Dockerfile) marker='#' ;;
+    *.js|*.jsx|*.ts|*.tsx|*.mjs|*.cjs|*.java|*.go|*.rs|*.c|*.h|*.cc|*.cpp|*.hpp|*.cs|*.swift|*.kt|*.kts|*.scala|*.php|*.dart) marker='//' ;;
+    *.sql|*.lua|*.hs) marker='--' ;;
+    *.clj|*.cljs|*.cljc|*.el|*.lisp) marker=';' ;;
+    *) continue ;;
+  esac
+
+  if git ls-files --error-unmatch "$file" >/dev/null 2>&1; then
+    added=$(git diff -U0 HEAD -- "$file" | awk '/^@@/ {
+      split(substr($3, 2), range, ",")
+      count = (range[2] == "") ? 1 : range[2]
+      for (i = 0; i < count; i++) print range[1] + i
+    }')
+  else
+    added=all
+  fi
+  [ -n "$added" ] || continue
+
+  printf '%s\n' "$added" | awk -v file="$file" -v marker="$marker" '
+    function comment_in(line,    i, c, quote, n) {
+      n = length(line); quote = ""
+      for (i = 1; i <= n; i++) {
+        c = substr(line, i, 1)
+        if (quote != "") {
+          if (c == "\\") i++
+          else if (c == quote) quote = ""
+          continue
+        }
+        if (c == "\"" || c == "\x27" || c == "`") { quote = c; continue }
+        if (i > 1 && substr(line, i - 1, 1) !~ /[ \t]/) continue
+        if (substr(line, i, length(marker)) == marker) return substr(line, i)
+        if (marker == "//" && substr(line, i, 2) == "/*") return substr(line, i)
+      }
+      return ""
+    }
+    function kept(text) {
+      if (text ~ /^(\/\*\*|\/\/\/|\/\/!)/) return 1
+      if (text ~ /https?:\/\// || text ~ /#[0-9]+/) return 1
+      return text ~ /noqa|type: *ignore|pylint:|mypy:|eslint-|@ts-|prettier-ignore|nolint|shellcheck |rubocop:|istanbul ignore|c8 ignore|NOSONAR|^\/\/go:/
+    }
+    { if ($0 == "all") all = 1; else added[$0] = 1 }
+    END {
+      header = 1
+      while ((getline line < file) > 0) {
+        n++
+        trimmed = line
+        sub(/^[ \t]+/, "", trimmed)
+        if (marker == "//" && trimmed ~ /^\*/) continue
+        text = comment_in(line)
+        if (header && (trimmed == "" || trimmed ~ /^#!/ || index(trimmed, text) == 1 && text != "")) continue
+        header = 0
+        if (text == "" || kept(text) || !(all || (n in added))) continue
+        printf "%s:%d: %s\n", file, n, trimmed
+      }
+    }' >> "$report"
+done
+
+if [ -s "$report" ]; then
+  {
+    echo "Comments outside the keep list. Remove each one, or name the keep-list item it falls under"
+    echo "(legal header, public API doc, behaviour forced by something external, issue or RFC link):"
+    cat "$report"
+  } >&2
+  exit 2
+fi
+exit 0

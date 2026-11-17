@@ -87,6 +87,32 @@ class PreTool(unittest.TestCase):
             self.assertEqual(run_guard("pre-tool", event).returncode, 2)
 
 
+class PostTool(unittest.TestCase):
+    def test_cases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp).resolve()
+            make_repo(repo, "feature")
+            check = repo / "skills" / "gates" / "template"
+            check.mkdir(parents=True)
+            (check / "check-comments").write_text(
+                '#!/bin/sh\ncase $1 in *bad*) echo "$1:1: # flagged" >&2; exit 2 ;; esac\n'
+            )
+            cases = [
+                ("edit adds a stray comment", "Edit", str(repo / "bad.py"), 2),
+                ("clean edit", "Write", str(repo / "good.py"), 0),
+                ("relative path", "Edit", "bad.py", 2),
+                ("not an edit", "Read", str(repo / "bad.py"), 0),
+                ("file outside the repo", "Edit", "/tmp/elsewhere/bad.py", 0),
+            ]
+            for name, tool, path, expected in cases:
+                with self.subTest(name):
+                    event = {"tool_name": tool, "tool_input": {"file_path": path}, "cwd": str(repo)}
+                    result = run_guard("post-tool", event)
+                    self.assertEqual(result.returncode, expected, result.stderr)
+                    if expected == 2:
+                        self.assertIn("bad.py:1: # flagged", result.stderr)
+
+
 class Stop(unittest.TestCase):
     def test_cases(self):
         for name, release_exit, expected in [

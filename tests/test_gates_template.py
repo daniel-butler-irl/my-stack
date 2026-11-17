@@ -172,6 +172,77 @@ class Leftovers(unittest.TestCase):
                 self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
 
 
+class CommentCheck(unittest.TestCase):
+    COMMITTED = {
+        "app.py": "#!/usr/bin/env python3\n# Copyright 2026 Owner\n\nimport os\n\n# an old comment\nx = 1\n",
+        "app.ts": "export const x = 1;\n",
+        "query.sql": "select 1;\n",
+        "README.md": "# Title\n",
+    }
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name).resolve()
+        git(self.root, "init", "-q", "-b", "main")
+        git(self.root, "config", "user.email", "t@example.com")
+        git(self.root, "config", "user.name", "t")
+        for name, text in self.COMMITTED.items():
+            (self.root / name).write_text(text)
+        git(self.root, "add", ".")
+        git(self.root, "commit", "-q", "-m", "main")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def check(self, *paths: str) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            ["sh", str(TEMPLATE / "check-comments"), *paths], cwd=self.root, capture_output=True, text=True
+        )
+
+    def test_added_lines(self):
+        py, ts = self.COMMITTED["app.py"], self.COMMITTED["app.ts"]
+        cases = [
+            ("python full-line comment", "app.py", py + "# explain the next line\ny = 2\n", 2),
+            ("python trailing comment", "app.py", py + "y = 2  # two\n", 2),
+            ("python lint suppression", "app.py", py + "import sys  # noqa: F401\n", 0),
+            ("python comment with a URL", "app.py", py + "# see https://example.com/spec\n", 0),
+            ("python comment with an issue link", "app.py", py + "# works around #123\n", 0),
+            ("python hash inside a string", "app.py", py + "s = 'a # b'\nt = \"it's # here\"\n", 0),
+            ("python docstring", "app.py", py + 'def f():\n    """Public contract."""\n', 0),
+            ("old comment left alone", "app.py", py + "z = 3\n", 0),
+            ("ts line comment", "app.ts", ts + "// explain\n", 2),
+            ("ts block comment", "app.ts", ts + "/* explain */\n", 2),
+            ("ts doc comment", "app.ts", ts + "/** Public contract. */\nexport function f() {}\n", 0),
+            ("ts triple-slash", "app.ts", ts + "/// <reference types=\"node\" />\n", 0),
+            ("ts url in a string", "app.ts", ts + 'const u = "http://x.test//y";\n', 0),
+            ("ts eslint suppression", "app.ts", ts + "// eslint-disable-next-line no-console\n", 0),
+            ("sql comment", "query.sql", "select 1;\n-- explain\n", 2),
+            ("markdown is not checked", "README.md", "# Title\n<!-- note -->\n", 0),
+        ]
+        for name, path, text, expected in cases:
+            with self.subTest(name):
+                git(self.root, "checkout", "-q", "--", ".")
+                (self.root / path).write_text(text)
+                result = self.check(path)
+                self.assertEqual(result.returncode, expected, result.stderr)
+                if expected == 2:
+                    self.assertIn(f"{path}:", result.stderr)
+
+    def test_new_file_header_is_kept_but_body_comments_are_not(self):
+        (self.root / "new.py").write_text("# SPDX-License-Identifier: MIT\n\nx = 1\n# body comment\n")
+        result = self.check("new.py")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("new.py:4:", result.stderr)
+        self.assertNotIn("SPDX", result.stderr)
+
+    def test_no_arguments_checks_every_uncommitted_file(self):
+        (self.root / "app.ts").write_text(self.COMMITTED["app.ts"] + "// explain\n")
+        self.assertEqual(self.check().returncode, 2)
+
+    def test_missing_file_passes(self):
+        self.assertEqual(self.check("gone.py").returncode, 0)
+
+
 class UncleBobAdapters(unittest.TestCase):
     """The crap, dry and mutation adapters, run against stand-in tools that write the real snapshot shapes."""
 

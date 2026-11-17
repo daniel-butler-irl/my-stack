@@ -2,6 +2,7 @@
 """Agent hook guard for this repo: reads a hook event as JSON on stdin, exits 2 to block.
 
   guard.py pre-tool   block edits under vendor/, --no-verify, and pushes to main
+  guard.py post-tool  report comments an edit added outside the keep list
   guard.py stop       block finishing while `release.py check-skills --base main` fails
 """
 
@@ -96,6 +97,25 @@ def pre_tool(event: dict) -> str | None:
     return None
 
 
+def post_tool(event: dict) -> str | None:
+    cwd = Path(event.get("cwd") or ".").resolve()
+    tool_input = event.get("tool_input") or {}
+    path = tool_input.get("file_path") or tool_input.get("notebook_path")
+    root = repo_root(cwd)
+    if event.get("tool_name") not in EDIT_TOOLS or not path or root is None:
+        return None
+    target = (cwd / path).resolve()
+    if not target.is_relative_to(root):
+        return None
+    result = subprocess.run(
+        ["sh", "skills/gates/template/check-comments", str(target.relative_to(root))],
+        cwd=root,
+        capture_output=True,
+        text=True,
+    )
+    return result.stderr if result.returncode == 2 else None
+
+
 def stop(event: dict) -> str | None:
     root = repo_root(Path(event.get("cwd") or ".").resolve())
     if root is None:
@@ -112,7 +132,7 @@ def stop(event: dict) -> str | None:
 
 
 def main() -> int:
-    modes = {"pre-tool": pre_tool, "stop": stop}
+    modes = {"pre-tool": pre_tool, "post-tool": post_tool, "stop": stop}
     if len(sys.argv) != 2 or sys.argv[1] not in modes:
         print(__doc__, file=sys.stderr)
         return 1
