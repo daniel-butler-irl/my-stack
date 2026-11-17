@@ -1,6 +1,4 @@
 #!/bin/sh
-# Quality gates. Runs each adapter in gates.d/ and exits 2 when any gate blocks.
-#
 #   gates [--changed] [--only gate,gate] [--base ref]
 #
 #   --changed  only files changed since the merge-base with --base, plus untracked files
@@ -8,7 +6,7 @@
 #   --base     the branch the ratchet compares against; default $GATES_BASE or main
 #
 # An adapter takes file paths as arguments and prints one "key<TAB>score" line per
-# finding, higher being worse. A key that existed at the merge-base can't score higher
+# finding, higher being worse, and gets its threshold as GATES_THRESHOLD. A key that existed at the merge-base can't score higher
 # than it did there. A new key must score under its gate's threshold, set as
 # "gate=n" words in GATES_THRESHOLDS, which override the defaults below.
 # Exit codes: 0 nothing blocks, 1 usage error, 2 a gate blocks.
@@ -64,9 +62,9 @@ trap cleanup EXIT
 trap 'exit 1' INT TERM
 
 if [ "$changed" = 1 ]; then
-  { git diff --name-only --diff-filter=ACMR "$merge_base"; git ls-files --others --exclude-standard; } | sort -u
+  { git -c core.quotepath=off diff --name-only --diff-filter=ACMR "$merge_base"; git -c core.quotepath=off ls-files --others --exclude-standard; } | sort -u
 else
-  git ls-files
+  git -c core.quotepath=off ls-files
 fi | grep -v -e "^$self/gates\$" -e "^$self/gates\.d/" | while IFS= read -r file; do
   [ -f "$file" ] && printf '%s\n' "$file"
 done > "$tmp/files"
@@ -92,7 +90,7 @@ base_files() {
 score() {
   gate=$1 dir=$2 out=$3
   shift 3
-  (cd "$dir" && GATES_BASE=$merge_base "$adapters/$gate" "$@") > "$out" 2> "$tmp/stderr"
+  (cd "$dir" && GATES_BASE=$merge_base GATES_THRESHOLD=$(threshold "$gate") "$adapters/$gate" "$@") > "$out" 2> "$tmp/stderr"
 }
 
 threshold() {

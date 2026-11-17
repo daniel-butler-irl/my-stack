@@ -1,7 +1,6 @@
 #!/bin/sh
-# Mutation gate, from unclebob/mutator, which needs crapper checked out next to it.
 # Prints "namespace/form<TAB>survivors" for each function in the files it's given.
-# Set MUTATOR to mutator's path if it isn't on PATH. Slow: run it in CI.
+# Set MUTATOR to mutator's path if it isn't on PATH.
 
 set -f
 sources=""

@@ -27,8 +27,6 @@ def executable(path: Path, text: str) -> None:
 
 
 class GateRepo:
-    """A throwaway repo whose main branch has one committed file, with the template installed."""
-
     def __init__(self, root: Path, main_text: str = "score parse 5\n"):
         self.root = root
         git(root, "init", "-q", "-b", "main")
@@ -86,6 +84,11 @@ class Ratchet(unittest.TestCase):
         result = self.repo.run("--changed")
         self.assertEqual(result.returncode, 2, result.stdout)
         self.assertIn("fresh", result.stdout)
+
+    def test_non_ascii_file_name_is_checked(self):
+        (self.repo.root / "\u00e9t\u00e9.txt").write_text("score fresh 12\n")
+        result = self.repo.run("--changed")
+        self.assertEqual(result.returncode, 2, result.stdout)
 
     def test_nothing_changed_passes(self):
         result = self.repo.run("--changed")
@@ -164,6 +167,8 @@ class Leftovers(unittest.TestCase):
             ("debug print", old + "console.log('here')\n", 2),
             ("python breakpoint", old + "breakpoint()\n", 2),
             ("temporary comment", old + "// testing\n", 2),
+            ("word that contains HACK", old + "hacker = 'HACKER'\n", 0),
+            ("added line starting with ++", old + "++i  # FIXME\n", 2),
         ]
         for name, text, expected in cases:
             with self.subTest(name):
@@ -178,6 +183,7 @@ class CommentCheck(unittest.TestCase):
         "app.ts": "export const x = 1;\n",
         "query.sql": "select 1;\n",
         "README.md": "# Title\n",
+        "t.c": "int x;\n",
     }
 
     def setUp(self):
@@ -206,7 +212,10 @@ class CommentCheck(unittest.TestCase):
             ("python trailing comment", "app.py", py + "y = 2  # two\n", 2),
             ("python lint suppression", "app.py", py + "import sys  # noqa: F401\n", 0),
             ("python comment with a URL", "app.py", py + "# see https://example.com/spec\n", 0),
-            ("python comment with an issue link", "app.py", py + "# works around #123\n", 0),
+            ("python comment with an issue link", "app.py", py + "# works around https://github.com/o/r/issues/123\n", 0),
+            ("python comment with a bare number", "app.py", py + "# step #2\n", 2),
+            ("hash inside a multi-line docstring", "app.py", py + 'def f():\n    """Contract.\n\n    see # here\n    """\n', 0),
+            ("c line starting with a pointer", "t.c", "int x;\n*p = 1; // hi\n", 2),
             ("python hash inside a string", "app.py", py + "s = 'a # b'\nt = \"it's # here\"\n", 0),
             ("python docstring", "app.py", py + 'def f():\n    """Public contract."""\n', 0),
             ("old comment left alone", "app.py", py + "z = 3\n", 0),
@@ -235,6 +244,21 @@ class CommentCheck(unittest.TestCase):
         self.assertIn("new.py:4:", result.stderr)
         self.assertNotIn("SPDX", result.stderr)
 
+    def test_new_file_leading_comment_that_is_not_legal_is_flagged(self):
+        (self.root / "helper.py").write_text("# helper module for parsing\n\nx = 1\n")
+        self.assertEqual(self.check("helper.py").returncode, 2)
+
+    def test_repo_without_commits_checks_whole_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            git(root, "init", "-q")
+            (root / "new.py").write_text("x = 1\n# stray\n")
+            result = subprocess.run(
+                ["sh", str(TEMPLATE / "check-comments"), "new.py"], cwd=root, capture_output=True, text=True
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertNotIn("fatal", result.stderr)
+
     def test_no_arguments_checks_every_uncommitted_file(self):
         (self.root / "app.ts").write_text(self.COMMITTED["app.ts"] + "// explain\n")
         self.assertEqual(self.check().returncode, 2)
@@ -244,8 +268,6 @@ class CommentCheck(unittest.TestCase):
 
 
 class UncleBobAdapters(unittest.TestCase):
-    """The crap, dry and mutation adapters, run against stand-in tools that write the real snapshot shapes."""
-
     TOOLS = {
         "crapper": """#!/bin/sh
 mkdir -p .metrics
@@ -256,6 +278,7 @@ EOF
 """,
         "dryer": """#!/bin/sh
 mkdir -p .metrics
+echo "$@" > .metrics/dryer-args
 cat > .metrics/dry.edn <<'EOF'
 {:candidates
  [{:score 0.890909090909
@@ -305,6 +328,19 @@ exit 3
                     )
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertEqual(result.stdout, output)
+
+    def test_dry_passes_the_gate_threshold_to_dryer(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bin_dir = Path(tmp) / "bin"
+            bin_dir.mkdir()
+            executable(bin_dir / "dryer", self.TOOLS["dryer"])
+            subprocess.run(
+                ["sh", str(TEMPLATE / "gates.d" / "dry"), "src/a.py"],
+                cwd=tmp,
+                capture_output=True,
+                env={**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "GATES_THRESHOLD": "0.7"},
+            )
+            self.assertIn("--threshold 0.7", (Path(tmp) / ".metrics" / "dryer-args").read_text())
 
 
 if __name__ == "__main__":

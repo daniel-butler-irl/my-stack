@@ -1,6 +1,6 @@
 #!/bin/sh
-# Duplication gate, from unclebob/dryer. Prints "left file ~ right file<TAB>similarity"
-# for each candidate pair at or above 0.8. Set DRYER to dryer's path if it isn't on PATH.
+# Prints "left file ~ right file<TAB>similarity" for each candidate pair at or above
+# GATES_THRESHOLD. Set DRYER to dryer's path if it isn't on PATH.
 
 set -f
 sources=""
@@ -14,7 +14,7 @@ done
 
 IFS='
 '
-${DRYER:-dryer} --threshold 0.8 $sources >&2 || exit $?
+${DRYER:-dryer} --threshold "${GATES_THRESHOLD:-0.8}" $sources >&2 || exit $?
 
 awk '{ s = s $0 " " }
   END {

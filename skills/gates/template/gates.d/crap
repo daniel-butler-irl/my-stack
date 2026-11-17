@@ -1,5 +1,5 @@
 #!/bin/sh
-# CRAP gate, from unclebob/crapper. Prints "namespace/function<TAB>crap" for each
+# Prints "namespace/function<TAB>crap" for each
 # function in the files it's given. Set CRAPPER to crapper's path if it isn't on PATH.
 
 set -f
