@@ -1,0 +1,3 @@
+interface:
+  display_name: "Gates"
+  short_description: "Recommend and enforce quality gates"

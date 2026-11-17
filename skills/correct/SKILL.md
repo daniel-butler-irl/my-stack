@@ -3,7 +3,7 @@ name: correct
 description: "Find the mistakes agents keep repeating in this repo and make each one impossible. Try architecture first, then types, then a lint whose error names the fix, then a test, and write docs last. Prove each check fails on a real past mistake. Repeat this each time the user corrects you. Use for /correct."
 disable-model-invocation: true
 ---
-<!-- upstream: vendor/cursor-plugins/pstack/skills/correct @ bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7 -->
+<!-- upstream: vendor/cursor-plugins/pstack/skills/correct @ e1cc03121a0e71129a4fb730d7c5528a0a3e43c8 -->
 
 # Correct
 
@@ -23,6 +23,8 @@ Architecture and types are design decisions, and those are the user's. For a cla
 2. **Enforce it with types so the bad state can't be written.** If bad code still compiles, add a lint or CI check whose error names the file, type, or function to use instead. If the pattern is already common, fail only when a change adds more.
 3. **Test the behavior.** Fix or delete any test that still passes when the behavior it checks breaks, or that fails when only the internals change.
 4. **Write docs or agent rules last, only for judgment calls.** Nothing fails when an agent skips them.
+
+When a class is about how the agent works (editing a path it shouldn't, skipping hooks, leaving debug code or comments), or a check for it should run on every edit, commit or pull request, offer it as a gate. Use the `gates` skill: it recommends the gate with this class as its signal (G1), and sets it up once the user approves.
 
 ## Fix and prove
 

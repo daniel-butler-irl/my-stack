@@ -64,6 +64,8 @@ When designing an interface, ask:
 - **The deletion test.** Imagine deleting the module. If complexity vanishes, it was a pass-through. If complexity reappears across N callers, it was earning its keep.
 - **The interface is the test surface.** Callers and tests cross the same seam. If you want to test *past* the interface, the module is probably the wrong shape.
 - **One adapter means a hypothetical seam. Two adapters means a real one.** Don't introduce a seam unless something actually varies across it.
+- **Make illegal states unrepresentable.** Suggest a data model where invalid combinations can't be written, rather than checks that catch them.
+- **Parse outside data once, at the seam where it comes in.** Inside, trust the type.
 
 ## Designing for testability
 

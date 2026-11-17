@@ -2,6 +2,35 @@
 
 The version of this skill stack, and what changed in each release. See [`AGENTS.md`](AGENTS.md) for how it's kept up to date and how a release is cut.
 
+## 0.4.2 - 2026-11-17
+
+- update-skills: diffs each skill from the upstream sha in its upstream comment, so the diff still works after a subtree pull was squash-merged.
+
+## 0.4.1 - 2026-11-17
+
+- unslop: each rule is now a one-line instruction with no category headings or worked examples, the word lists in rules 7 and 26 are shorter, rule 22 bans any praise or agreement opener, and rule 24 allows one hedge at most.
+
+## 0.4.0 - 2026-11-17
+
+- implement: once the tests pass and before `code-review`, runs a Right step (subtract what the new code left dead, run `scripts/gates --changed` if the repo has it, refactor with the tests green), and commits the Work and the Right step separately; the subtraction before the work now covers only what the spec makes dead.
+- implement-spec: each implementer subagent runs `implement`'s Right step after `tdd` and commits each phase separately.
+- intent: checks the tree is clean, the tests are green and the branch is right before starting; labels the size routes Work, Right and Practice, with the Right step for Medium and Large but not Small; and routes refactors to `codebase-design` with one commit per phase.
+- gates: new skill. Recommends quality gates (CRAP, duplication, mutation, leftovers, comment and behaviour checks) only when a repo shows a signal for them, and sets up each one you approve: a `scripts/gates` ratchet against `main` from its template, a pre-commit hook, a CI job and agent hooks for the harness it runs in.
+- intent: routes adding, checking or removing quality gates and agent hooks to `gates`.
+- intent: keeps each playback field to one or two lines, linking the issue instead of restating it, and finishes in five lines at most.
+- brainstorm: each round is the idea map, at most one other diagram or demo, numbered one-line ideas and at most three lines of prose; side questions get three lines at most.
+- correct: offers a mistake class about how the agent works, or one that needs checking on every edit, commit or pull request, as a gate through `gates`.
+- code-review: suggests a gate through `gates` when a smell or standard it flags was flagged in earlier reviews too.
+- implement: removes what the change makes dead or redundant before adding anything, and scripts repeated edits after doing the first one by hand.
+- to-tickets: work that repeats one mechanical edit across many places starts with a lever ticket, a script or codemod proven on one hand-done instance.
+- diagnosing-bugs: after two fixes resting on the same premise fail, writes the premise down and tests it before trying a third.
+- code-review: the smell baseline adds Magic Number, Unwanted Comment, Redundant Test, Missing Error Handling and Stale Docs, plus Not Idempotent and Shared Mutable State when the diff writes state.
+- codebase-design: new principles to suggest: make illegal states unrepresentable, and parse outside data once at the seam where it comes in. Design It Twice always includes a design that treats a new requirement as if it had been there from the start.
+- grill-with-docs: asks for the data shape before any logic is decided.
+- tdd: writes comments only from the keep list (legal headers, public API docs, behaviour forced by something external, issue or RFC links), and leaves out any it's unsure of.
+- implement: writes comments only from the same keep list.
+- code-review: adds a third axis, Comments: a separate sub-agent that didn't write the code reports every added comment outside the keep list, flags comments explaining our own odd code as refactors, and suggests encoding constraint comments with `correct`.
+
 ## 0.3.0 - 2026-11-16
 
 - five-whys: new skill. Finds the root cause of something that went wrong by asking "why?" until it reaches a cause you can fix, answering each why from evidence before asking you, then proposes countermeasures and offers to open them as issues.
