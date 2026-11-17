@@ -85,7 +85,7 @@ The routes below cover the usual intents; they aren't the full list. For anythin
 
 ### By size
 
-The routes run in three phases. **Work** makes it work. **Right** makes it right: `implement`'s Right step, then the review. **Practice** commits each phase separately, as `implement` says.
+The routes label each step with its phase: Work, Right or Practice.
 
 - **Small**: do it now. No spec, no tickets, and no Right step: Work, then Practice.
   - If it changes what code does, use `tdd`.
@@ -95,14 +95,14 @@ The routes run in three phases. **Work** makes it work. **Right** makes it right
   1. *Work:* use `grill-with-docs`. Skip what you already settled in **Understand it**. It's done when every open decision from the playback has my answer, and `domain-modeling` has recorded the ones it keeps as glossary entries or ADRs.
   2. *Work:* when we've reached a shared understanding, check the size again. If it won't fit in one session after all, carry on with **Large** from `to-spec`.
   3. *Work:* build it, with `tdd` if it changes what code does, directly if it doesn't.
-  4. *Right:* run `implement`'s Right step on what you built.
+  4. *Right:* if it changed what code does, run `implement`'s Right step on it.
   5. *Right:* use `code-review`. With no issue to review against, give it the outcome we agreed, in a few lines, as the spec. Fix what it finds, except a fix that would change an interface or seam: bring that to me as a suggestion.
   6. *Right:* if the diff reaches beyond what you can see, or I said I don't trust it, use `blast-radius`.
-  7. *Practice:* commit each phase separately.
+  7. *Practice:* commit each phase separately, as `implement` does.
 - **Large**: settle the decisions, plan the build, then build it.
   1. *Work:* use `grill-with-docs`, picking up from anything settled in **Understand it**. It's done as in **Medium**.
   2. *Work:* use `to-spec`, then `to-tickets`. Keep these in the same session as the grilling, so the spec and tickets come from the conversation itself, not a summary of it.
-  3. *Work, Right and Practice:* use `implement-spec` to build the tickets. Each implementer runs the Right step and commits by phase.
+  3. *Work, Right and Practice:* use `implement-spec` to build the tickets.
 - **Huge**: chart it, then work the map.
   1. Use `wayfinder` to chart the map. This session ends there: each ticket after it gets its own session, started with `/intent <map>`.
   2. When the map is clear, the work carries on as **Large** from `to-spec`.

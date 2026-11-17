@@ -19,12 +19,14 @@ Write comments only from the keep list: legal or license headers, doc comments t
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
-Once the tests pass, and before the review, run the Right step:
+Once the tests pass, commit the work in `feat:` or `fix:` commits. Then, before the review, run the Right step:
 
 1. Subtract what the new code left dead or redundant.
 2. Run the repo's gates with `scripts/gates --changed`. If the repo has no `scripts/gates`, skip this.
 3. Refactor with the tests still green.
 
-Then call the Skill tool with "code-review" to review the work.
+Commit the Right step in `refactor:` or `chore:` commits, with the tests unchanged since the work's commits, so a reviewer can see it kept the behaviour the same.
 
-Commit your work to the current branch, one commit per phase. The work goes in `feat:` or `fix:` commits, and the Right step follows in `refactor:` or `chore:` commits, with the tests unchanged between them, so a reviewer can see the Right step kept the behaviour the same.
+Then call the Skill tool with "code-review" to review the work, and commit its fixes.
+
+Commit everything to the current branch.
