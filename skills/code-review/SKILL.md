@@ -107,6 +107,8 @@ Present the three reports under `## Standards`, `## Spec` and `## Comments` head
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
+Then check whether any smell or standard flagged here was flagged before: search recent commit messages and pull request review comments for it (`gh pr list --state merged --limit 20` then `gh pr view <n> --comments`, or the tracker doc's equivalent). If one keeps coming back, add a line suggesting a gate for it through the `gates` skill, with the earlier reviews as the signal (G3). Suggest only; `gates` asks the user before setting anything up.
+
 ## Why separate axes
 
 A change can pass one axis and fail another:
