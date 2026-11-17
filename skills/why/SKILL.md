@@ -3,7 +3,7 @@ name: why
 description: "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Returns a cited read on decisions and tradeoffs. Use how for runtime behavior."
 disable-model-invocation: true
 ---
-<!-- upstream: vendor/cursor-plugins/pstack/skills/why @ bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7 -->
+<!-- upstream: vendor/cursor-plugins/pstack/skills/why @ e1cc03121a0e71129a4fb730d7c5528a0a3e43c8 -->
 
 # Why
 
