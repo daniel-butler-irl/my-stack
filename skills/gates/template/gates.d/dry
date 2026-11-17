@@ -1,0 +1,28 @@
+#!/bin/sh
+# Duplication gate, from unclebob/dryer. Prints "left file ~ right file<TAB>similarity"
+# for each candidate pair at or above 0.8. Set DRYER to dryer's path if it isn't on PATH.
+
+set -f
+sources=""
+for file in "$@"; do
+  case $file in
+    *.clj|*.cljs|*.cljc|*.java|*.go|*.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs|*.rs|*.py) sources="$sources
+$file" ;;
+  esac
+done
+[ -n "$sources" ] || exit 0
+
+IFS='
+'
+${DRYER:-dryer} --threshold 0.8 $sources >&2 || exit $?
+
+awk '{ s = s $0 " " }
+  END {
+    while (match(s, /:score [0-9.]+/)) {
+      score = substr(s, RSTART + 7, RLENGTH - 7)
+      s = substr(s, RSTART + RLENGTH)
+      match(s, /:left \{:file "[^"]*"/); left = substr(s, RSTART + 14, RLENGTH - 15)
+      match(s, /:right \{:file "[^"]*"/); right = substr(s, RSTART + 15, RLENGTH - 16)
+      printf "%s ~ %s\t%s\n", left, right, score
+    }
+  }' .metrics/dry.edn

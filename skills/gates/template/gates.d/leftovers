@@ -1,0 +1,24 @@
+#!/bin/sh
+# Leftovers gate: lines added since $GATES_BASE that look like debug or temporary code.
+# Prints "file: line<TAB>1" for each. A TODO, FIXME, HACK or XXX that names an issue,
+# as in TODO(#42) or TODO(https://...), counts as tracked and passes.
+
+base=${GATES_BASE:-main}
+leftover='(TODO|FIXME|HACK|XXX)|console\.(log|debug)\(|^[[:space:]]*debugger;?[[:space:]]*$|breakpoint\(\)|pdb\.set_trace|binding\.pry|dbg!\(|(//|#)[[:space:]]*(testing|debug|temporary|temp|old code)[[:space:]]*$'
+tracked='(TODO|FIXME|HACK|XXX)\((#[0-9]+|https?://[^)]*)\)'
+
+added() {
+  if git cat-file -e "$base:$1" 2>/dev/null; then
+    git diff -U0 "$base" -- "$1" | sed -n -e '/^+++/d' -e 's/^+//p'
+  else
+    cat "$1"
+  fi
+}
+
+for file in "$@"; do
+  added "$file" | grep -E "$leftover" | grep -Ev "$tracked" | while IFS= read -r line; do
+    line=$(printf '%s' "$line" | tr '\t' ' ' | sed -e 's/^ *//' -e 's/ *$//')
+    printf '%s: %s\t1\n' "$file" "$line"
+  done
+done
+exit 0

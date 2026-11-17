@@ -1,0 +1,240 @@
+import os
+import shutil
+import stat
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+TEMPLATE = Path(__file__).resolve().parent.parent / "skills" / "gates" / "template"
+
+SCORES_ADAPTER = """#!/bin/sh
+for f in "$@"; do
+  grep -h '^score ' "$f" 2>/dev/null | while read -r _ key value; do
+    printf '%s\\t%s\\n' "$key" "$value"
+  done
+done
+"""
+
+
+def git(cwd: Path, *args: str) -> str:
+    return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout
+
+
+def executable(path: Path, text: str) -> None:
+    path.write_text(text)
+    path.chmod(path.stat().st_mode | stat.S_IXUSR)
+
+
+class GateRepo:
+    """A throwaway repo whose main branch has one committed file, with the template installed."""
+
+    def __init__(self, root: Path, main_text: str = "score parse 5\n"):
+        self.root = root
+        git(root, "init", "-q", "-b", "main")
+        git(root, "config", "user.email", "t@example.com")
+        git(root, "config", "user.name", "t")
+        (root / "app.txt").write_text(main_text)
+        git(root, "add", ".")
+        git(root, "commit", "-q", "-m", "main")
+        git(root, "checkout", "-q", "-b", "feature")
+        scripts = root / "scripts"
+        scripts.mkdir()
+        shutil.copy(TEMPLATE / "gates", scripts / "gates")
+        (scripts / "gates").chmod(0o755)
+        (scripts / "gates.d").mkdir()
+
+    def adapter(self, name: str, text: str = SCORES_ADAPTER) -> None:
+        executable(self.root / "scripts" / "gates.d" / name, text)
+
+    def run(self, *args: str, env: dict | None = None) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            ["sh", "scripts/gates", *args],
+            cwd=self.root,
+            capture_output=True,
+            text=True,
+            env={**os.environ, **(env or {})},
+        )
+
+
+class Ratchet(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.repo = GateRepo(Path(self.tmp.name).resolve())
+        self.repo.adapter("crap")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_cases(self):
+        cases = [
+            ("score got better", "score parse 3\n", 0, "better"),
+            ("score stayed the same", "score parse 5\n# touched\n", 0, "same"),
+            ("score got worse", "score parse 7\n", 2, "worse"),
+            ("new function under the threshold", "score parse 5\nscore apply 9\n", 0, "under 10"),
+            ("new function at the threshold", "score parse 5\nscore apply 10\n", 2, "over 10"),
+        ]
+        for name, text, expected, word in cases:
+            with self.subTest(name):
+                (self.repo.root / "app.txt").write_text(text)
+                result = self.repo.run("--changed")
+                self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+                self.assertIn(word, result.stdout)
+
+    def test_untracked_new_file_is_checked(self):
+        (self.repo.root / "new.txt").write_text("score fresh 12\n")
+        result = self.repo.run("--changed")
+        self.assertEqual(result.returncode, 2, result.stdout)
+        self.assertIn("fresh", result.stdout)
+
+    def test_nothing_changed_passes(self):
+        result = self.repo.run("--changed")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("nothing changed", result.stdout)
+
+    def test_committed_change_on_branch_is_checked(self):
+        (self.repo.root / "app.txt").write_text("score parse 8\n")
+        git(self.repo.root, "commit", "-qam", "worse")
+        self.assertEqual(self.repo.run("--changed").returncode, 2)
+
+    def test_threshold_override(self):
+        (self.repo.root / "app.txt").write_text("score parse 5\nscore apply 9\n")
+        result = self.repo.run("--changed", env={"GATES_THRESHOLDS": "crap=8"})
+        self.assertEqual(result.returncode, 2, result.stdout)
+
+    def test_existing_score_over_the_threshold_only_ratchets(self):
+        (self.repo.root / "app.txt").write_text("score parse 5\n# touched\n")
+        result = self.repo.run("--changed", env={"GATES_THRESHOLDS": "crap=4"})
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_worktree_is_cleaned_up(self):
+        (self.repo.root / "app.txt").write_text("score parse 3\n")
+        self.repo.run("--changed")
+        self.assertEqual(git(self.repo.root, "worktree", "list").count("\n"), 1)
+
+
+class Selection(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.repo = GateRepo(Path(self.tmp.name).resolve())
+        self.repo.adapter("crap")
+        self.repo.adapter("mutation")
+        (self.repo.root / "app.txt").write_text("score parse 5\nscore apply 3\n")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_only_runs_the_named_gates(self):
+        result = self.repo.run("--changed", "--only", "crap")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertNotIn("mutation", result.stdout)
+
+    def test_all_gates_run_by_default(self):
+        result = self.repo.run("--changed")
+        self.assertEqual(result.returncode, 2, result.stdout)
+        self.assertIn("mutation", result.stdout)
+
+    def test_unknown_gate_is_a_usage_error(self):
+        self.assertEqual(self.repo.run("--only", "nope").returncode, 1)
+
+    def test_adapter_that_crashes_blocks(self):
+        self.repo.adapter("crap", "#!/bin/sh\necho boom >&2\nexit 3\n")
+        result = self.repo.run("--changed", "--only", "crap")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("failed to run", result.stdout)
+
+
+class Leftovers(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.repo = GateRepo(Path(self.tmp.name).resolve(), "x = 1  # TODO old, untracked\n")
+        shutil.copy(TEMPLATE / "gates.d" / "leftovers", self.repo.root / "scripts" / "gates.d" / "leftovers")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_cases(self):
+        old = "x = 1  # TODO old, untracked\n"
+        cases = [
+            ("clean addition", old + "y = 2\n", 0),
+            ("old leftover left alone", old, 0),
+            ("new untracked TODO", old + "# TODO fix later\n", 2),
+            ("new FIXME", old + "// FIXME\n", 2),
+            ("TODO tracked in an issue", old + "# TODO(#42) tracked\n", 0),
+            ("debug print", old + "console.log('here')\n", 2),
+            ("python breakpoint", old + "breakpoint()\n", 2),
+            ("temporary comment", old + "// testing\n", 2),
+        ]
+        for name, text, expected in cases:
+            with self.subTest(name):
+                (self.repo.root / "app.txt").write_text(text)
+                result = self.repo.run("--changed")
+                self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+
+
+class UncleBobAdapters(unittest.TestCase):
+    """The crap, dry and mutation adapters, run against stand-in tools that write the real snapshot shapes."""
+
+    TOOLS = {
+        "crapper": """#!/bin/sh
+mkdir -p .metrics
+cat > .metrics/crap.edn <<'EOF'
+{:entries [{:name "place" :namespace "demo.Board" :complexity 3 :coverage 75.0 :crap 3.1}
+           {:name "hide" :namespace "demo.Board" :complexity 1 :coverage nil :crap nil}]}
+EOF
+""",
+        "dryer": """#!/bin/sh
+mkdir -p .metrics
+cat > .metrics/dry.edn <<'EOF'
+{:candidates
+ [{:score 0.890909090909
+   :language "python"
+   :left {:file "src/invoice.py", :start-line 3, :end-line 13}
+   :right {:file "src/receipt.py", :start-line 3, :end-line 14}}]}
+EOF
+""",
+        "mutator": """#!/bin/sh
+mkdir -p .metrics/mutate
+cat > .metrics/mutate/demo.board.Board.edn <<'EOF'
+{:version 1
+ :source "src/a.py"
+ :namespace "demo.board.Board"
+ :outcomes {"[\\"src/a.py\\",\\"demo.board.Board\\",\\"defn/place\\",10,11,\\">\\",\\">=\\"]" :survived}
+ :forms [{:id "defn/place" :kind "defn" :killed 1 :survived 2 :sites 3}
+         {:id "defn-/_hide" :kind "defn-" :killed 0 :survived 0 :sites 1}]}
+EOF
+cat > .metrics/mutate/old.edn <<'EOF'
+{:version 1 :source "src/other.py" :namespace "old" :forms [{:id "defn/stale" :survived 4}]}
+EOF
+exit 3
+""",
+    }
+
+    def test_adapters_turn_snapshots_into_scores(self):
+        expected = {
+            "crap": "demo.Board/place\t3.1\n",
+            "dry": "src/invoice.py ~ src/receipt.py\t0.890909090909\n",
+            "mutation": "demo.board.Board/defn/place\t2\ndemo.board.Board/defn-/_hide\t0\n",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            bin_dir = Path(tmp) / "bin"
+            bin_dir.mkdir()
+            for tool, text in self.TOOLS.items():
+                executable(bin_dir / tool, text)
+            for gate, output in expected.items():
+                with self.subTest(gate):
+                    work = Path(tmp) / gate
+                    work.mkdir()
+                    result = subprocess.run(
+                        ["sh", str(TEMPLATE / "gates.d" / gate), "src/a.py"],
+                        cwd=work,
+                        capture_output=True,
+                        text=True,
+                        env={**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}"},
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout, output)
+
+
+if __name__ == "__main__":
+    unittest.main()
