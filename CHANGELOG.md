@@ -9,6 +9,8 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - intent: checks the tree is clean, the tests are green and the branch is right before starting; labels the size routes Work, Right and Practice, with the Right step for Medium and Large but not Small; and routes refactors to `codebase-design` with one commit per phase.
 - gates: new skill. Recommends quality gates (CRAP, duplication, mutation, leftovers, comment and behaviour checks) only when a repo shows a signal for them, and sets up each one you approve: a `scripts/gates` ratchet against `main` from its template, a pre-commit hook, a CI job and agent hooks for the harness it runs in.
 - intent: routes adding, checking or removing quality gates and agent hooks to `gates`.
+- intent: keeps each playback field to one or two lines, linking the issue instead of restating it, and finishes in five lines at most.
+- brainstorm: each round is the idea map, at most one other diagram or demo, numbered one-line ideas and at most three lines of prose; side questions get three lines at most.
 - correct: offers a mistake class about how the agent works, or one that needs checking on every edit, commit or pull request, as a gate through `gates`.
 - code-review: suggests a gate through `gates` when a smell or standard it flags was flagged in earlier reviews too.
 - implement: removes what the change makes dead or redundant before adding anything, and scripts repeated edits after doing the first one by hand.

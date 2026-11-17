@@ -68,7 +68,7 @@ If the intent is clear but you can't size it from the code, ask one round of que
 
 ## 4. Check you've understood
 
-Before you do anything, play it back to me and wait for my answer:
+Before you do anything, play it back to me and wait for my answer. Keep each field to one or two lines, and link the issue or spec for the detail instead of restating it:
 
 - **Intent:** what you understood, in your own words, and what done looks like.
 - **Size:** small, medium, large or huge, and the one fact that decided it.
@@ -164,7 +164,7 @@ Issues live on the tracker set up in `docs/agents/issue-tracker.md`. To open one
 
 ## 6. Finish
 
-The intent is done when what done looks like is true. For a change, that's changed, checked and committed, with the checks you ran and what they showed. Tell me in a few lines what you did and what's left, if anything.
+The intent is done when what done looks like is true. For a change, that's changed, checked and committed, with the checks you ran and what they showed. Tell me in five lines at most: what changed, the checks and what they showed, and what's left, if anything. The commits, PR or report hold the detail.
 
 Stop early only when the next step can't happen in this session:
 
