@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Agent hook guard for this repo: reads a hook event as JSON on stdin, exits 2 to block.
+"""Reads a hook event as JSON on stdin and exits 2 to block.
 
   guard.py pre-tool   block edits under vendor/, --no-verify, and pushes to main
   guard.py post-tool  report comments an edit added outside the keep list
-  guard.py stop       block finishing while `release.py check-skills --base main` fails
+  guard.py stop       block the first attempt to finish while `release.py check-skills --base main` fails
 """
 
 import json
@@ -14,7 +14,9 @@ import sys
 from pathlib import Path
 
 EDIT_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
-SEPARATORS = {"&&", "||", ";", "|", "&"}
+SEPARATORS = {"&&", "||", ";", "|", "&", ";;", "|&", "(", ")"}
+GLOBAL_OPTIONS_WITH_VALUE = {"-C", "-c", "--git-dir", "--work-tree", "--namespace"}
+COMMIT_FLAGS_WITH_VALUE = set("mFcCt")
 HEREDOC = re.compile(r"<<-?\s*['\"]?(\w+)['\"]?")
 
 
@@ -50,34 +52,54 @@ def without_heredocs(command: str) -> str:
 
 def git_commands(command: str) -> list[list[str]]:
     command = without_heredocs(command)
+    lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
+    lexer.whitespace_split = True
     try:
-        tokens = shlex.split(command, posix=True)
+        tokens = list(lexer)
     except ValueError:
         tokens = command.split()
     commands, current = [], []
     for token in tokens + [";"]:
         if token in SEPARATORS:
             if len(current) > 1 and current[0] == "git":
-                commands.append(current[1:])
+                commands.append(without_global_options(current[1:]))
             current = []
         else:
             current.append(token)
-    return commands
+    return [args for args in commands if args]
+
+
+def without_global_options(args: list[str]) -> list[str]:
+    while args and args[0].startswith("-"):
+        args = args[2:] if args[0] in GLOBAL_OPTIONS_WITH_VALUE else args[1:]
+    return args
+
+
+def skips_commit_hooks(args: list[str]) -> bool:
+    for arg in args[1:]:
+        if not re.fullmatch(r"-[A-Za-z]+", arg):
+            continue
+        for flag in arg[1:]:
+            if flag == "n":
+                return True
+            if flag in COMMIT_FLAGS_WITH_VALUE:
+                break
+    return False
 
 
 def pushes_to_main(args: list[str], cwd: Path) -> bool:
     positional = [a for a in args[1:] if not a.startswith("-")]
     refspecs = positional[1:]
-    if not refspecs:
-        return git(cwd, "symbolic-ref", "--short", "HEAD") == "main"
-    destinations = [spec.lstrip("+").rsplit(":", 1)[-1] for spec in refspecs]
+    destinations = [spec.lstrip("+").rsplit(":", 1)[-1] for spec in refspecs] or ["HEAD"]
+    if any(dest in {"HEAD", "@"} for dest in destinations):
+        destinations.append(git(cwd, "symbolic-ref", "--short", "HEAD"))
     return any(dest in {"main", "refs/heads/main"} for dest in destinations)
 
 
 def bash_block_reason(command: str, cwd: Path) -> str | None:
     for args in git_commands(command):
         verb = args[0]
-        if "--no-verify" in args or (verb == "commit" and "-n" in args):
+        if "--no-verify" in args or (verb == "commit" and skips_commit_hooks(args)):
             return "Hooks can't be skipped here: fix what the hook reports instead of using --no-verify."
         if verb == "push" and pushes_to_main(args, cwd):
             return "Pushing to main waits for the owner: push a branch and open a pull request."
@@ -118,7 +140,7 @@ def post_tool(event: dict) -> str | None:
 
 def stop(event: dict) -> str | None:
     root = repo_root(Path(event.get("cwd") or ".").resolve())
-    if root is None:
+    if root is None or event.get("stop_hook_active"):
         return None
     result = subprocess.run(
         [sys.executable, "scripts/release.py", "check-skills", "--base", "main"],

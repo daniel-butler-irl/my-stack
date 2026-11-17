@@ -63,6 +63,13 @@ class PreTool(unittest.TestCase):
             ("push to main", self.bash("git push origin main"), 2),
             ("push a branch onto main", self.bash("git push -u origin HEAD:main"), 2),
             ("push to refs/heads/main", self.bash("git push origin feature:refs/heads/main"), 2),
+            ("push to main then another command", self.bash("git push origin main; echo hi"), 2),
+            ("push to main with no spaces around &&", self.bash("git commit -m x&&git push origin main"), 2),
+            ("push to main in the background", self.bash("git push origin main&"), 2),
+            ("push to main with -C", self.bash("git -C . push origin main"), 2),
+            ("combined short flags with n", self.bash("git commit -nm x"), 2),
+            ("combined short flags, n is the message", self.bash("git commit -mn"), 0),
+            ("message mentions the flag", self.bash("git commit -m 'fix --no-verify docs'"), 0),
             ("push to another branch", self.bash("git push -u origin feature"), 0),
             ("push a branch called main-fix", self.bash("git push origin main-fix"), 0),
             ("bare push from a feature branch", self.bash("git push"), 0),
@@ -79,12 +86,14 @@ class PreTool(unittest.TestCase):
                 if expected == 2:
                     self.assertTrue(result.stderr.strip())
 
-    def test_bare_push_from_main_is_blocked(self):
+    def test_push_from_main_without_naming_it_is_blocked(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp).resolve()
             make_repo(repo, "main")
-            event = {"tool_name": "Bash", "tool_input": {"command": "git push"}, "cwd": str(repo)}
-            self.assertEqual(run_guard("pre-tool", event).returncode, 2)
+            for command in ["git push", "git push origin HEAD", "git push -u origin @"]:
+                with self.subTest(command):
+                    event = {"tool_name": "Bash", "tool_input": {"command": command}, "cwd": str(repo)}
+                    self.assertEqual(run_guard("pre-tool", event).returncode, 2)
 
 
 class PostTool(unittest.TestCase):
@@ -126,6 +135,13 @@ class Stop(unittest.TestCase):
                 self.assertEqual(result.returncode, expected, result.stderr)
                 if expected == 2:
                     self.assertIn("check-skills says 1", result.stderr)
+
+    def test_second_stop_attempt_is_allowed_so_the_hook_cannot_loop(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp).resolve()
+            make_repo(repo, "feature", 1)
+            result = run_guard("stop", {"cwd": str(repo), "stop_hook_active": True})
+            self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_outside_a_git_repo_allows_stop(self):
         with tempfile.TemporaryDirectory() as tmp:
