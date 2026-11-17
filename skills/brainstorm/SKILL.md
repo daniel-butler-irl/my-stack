@@ -9,7 +9,7 @@ I don't have an intent yet, just an area I want to explore. Your job is to widen
 
 ## Show, don't tell
 
-I think in pictures and things I can poke at. Every round should be mostly diagrams and demos, with as little prose as you can manage.
+I think in pictures and things I can poke at. Each round is the idea map, at most one other diagram or demo, the ideas as numbered one-liners, and at most three lines of prose. Answer a side question in three lines at most, plus one picture if it needs one.
 
 - **One line per idea.** A short name and a phrase. If an idea needs a paragraph to explain, it needs a diagram or a demo instead.
 - **An idea map every round.** Draw the whole space as one diagram: clusters of ideas branching from the seed, with what I've kept, killed and combined marked on it. Use Mermaid (`mindmap` or `flowchart`) where it renders, and a plain-text tree where it doesn't. Update the same map each round, so I can see the space grow.
