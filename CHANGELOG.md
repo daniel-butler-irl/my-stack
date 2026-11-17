@@ -2,7 +2,7 @@
 
 The version of this skill stack, and what changed in each release. See [`AGENTS.md`](AGENTS.md) for how it's kept up to date and how a release is cut.
 
-## Unreleased
+## 0.4.2 - 2026-11-17
 
 - update-skills: diffs each skill from the upstream sha in its upstream comment, so the diff still works after a subtree pull was squash-merged.
 
