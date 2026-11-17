@@ -4,6 +4,9 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
+- implement: once the tests pass and before `code-review`, runs a Right step (subtract what the new code left dead, run `scripts/gates --changed` if the repo has it, refactor with the tests green), and commits the Work and the Right step separately; the subtraction before the work now covers only what the spec makes dead.
+- implement-spec: each implementer subagent runs `implement`'s Right step after `tdd` and commits each phase separately.
+- intent: checks the tree is clean, the tests are green and the branch is right before starting; labels the size routes Work, Right and Practice, with the Right step for Medium and Large but not Small; and routes refactors to `codebase-design` with one commit per phase.
 - gates: new skill. Recommends quality gates (CRAP, duplication, mutation, leftovers, comment and behaviour checks) only when a repo shows a signal for them, and sets up each one you approve: a `scripts/gates` ratchet against `main` from its template, a pre-commit hook, a CI job and agent hooks for the harness it runs in.
 - intent: routes adding, checking or removing quality gates and agent hooks to `gates`.
 - correct: offers a mistake class about how the agent works, or one that needs checking on every edit, commit or pull request, as a gate through `gates`.

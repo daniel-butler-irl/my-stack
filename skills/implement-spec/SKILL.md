@@ -30,6 +30,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
    - calls the Skill tool with `tdd` to build the ticket;
+   - once the tests pass, commits the work and runs the Right step from the `implement` skill, committing each phase as it says, but leaves `code-review` to step 7;
    - merges the integration branch tip into its own branch before reporting done
 
    If a ticket needs an **interface** or **seam** that the spec and tickets didn't settle, the implementer stops that ticket and reports it as parked, with its recommendation and the alternatives. It doesn't pick one itself (see the "Who decides" section of `codebase-design`).

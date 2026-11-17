@@ -38,6 +38,7 @@ Read the intent, then check the facts yourself before you ask me anything:
 - The code it touches: how many modules, whether tests and a seam already exist there. If the repo is empty or new, there's nothing to size from yet, and every design decision is still open.
 - Any reference I gave you (issue, ticket, map, spec, branch, PR): fetch it and read it, comments included. For an issue or ticket, follow the "fetch the relevant ticket" section of `docs/agents/issue-tracker.md`. When I point at an issue ("fix issue 2", "implement issue 3") or a notes file, such as a brainstorm's, what it says is the intent.
 - The repo's state: current branch, uncommitted changes, and whether `docs/agents/issue-tracker.md` exists.
+- Preflight, before any work starts: the tree is clean, the tests are green and you're on the right branch. If one isn't, say so in the playback.
 
 ## 2. Understand it
 
@@ -84,20 +85,24 @@ The routes below cover the usual intents; they aren't the full list. For anythin
 
 ### By size
 
-- **Small**: do it now. No spec, no tickets.
+The routes label each step with its phase: Work, Right or Practice.
+
+- **Small**: do it now. No spec, no tickets, and no Right step: Work, then Practice.
   - If it changes what code does, use `tdd`.
   - Anything else (docs, a README, comments, copy, config that no test covers) has no behaviour to test: make the change, then check it the way that kind of change is checked, such as links resolving, the page rendering, or the repo's linters passing.
   - If it turns out to be bigger than it looked, stop and size it again.
 - **Medium**: settle the decisions, then build it.
-  1. Use `grill-with-docs`. Skip what you already settled in **Understand it**. It's done when every open decision from the playback has my answer, and `domain-modeling` has recorded the ones it keeps as glossary entries or ADRs.
-  2. When we've reached a shared understanding, check the size again. If it won't fit in one session after all, carry on with **Large** from `to-spec`.
-  3. Build it: with `tdd` if it changes what code does, directly if it doesn't.
-  4. Use `code-review`. With no issue to review against, give it the outcome we agreed, in a few lines, as the spec. Fix what it finds, except a fix that would change an interface or seam: bring that to me as a suggestion.
-  5. If the diff reaches beyond what you can see, or I said I don't trust it, use `blast-radius`.
+  1. *Work:* use `grill-with-docs`. Skip what you already settled in **Understand it**. It's done when every open decision from the playback has my answer, and `domain-modeling` has recorded the ones it keeps as glossary entries or ADRs.
+  2. *Work:* when we've reached a shared understanding, check the size again. If it won't fit in one session after all, carry on with **Large** from `to-spec`.
+  3. *Work:* build it, with `tdd` if it changes what code does, directly if it doesn't.
+  4. *Right:* if it changed what code does, run `implement`'s Right step on it.
+  5. *Right:* use `code-review`. With no issue to review against, give it the outcome we agreed, in a few lines, as the spec. Fix what it finds, except a fix that would change an interface or seam: bring that to me as a suggestion.
+  6. *Right:* if the diff reaches beyond what you can see, or I said I don't trust it, use `blast-radius`.
+  7. *Practice:* commit each phase separately, as `implement` does.
 - **Large**: settle the decisions, plan the build, then build it.
-  1. Use `grill-with-docs`, picking up from anything settled in **Understand it**. It's done as in **Medium**.
-  2. Use `to-spec`, then `to-tickets`. Keep these in the same session as the grilling, so the spec and tickets come from the conversation itself, not a summary of it.
-  3. Use `implement-spec` to build the tickets.
+  1. *Work:* use `grill-with-docs`, picking up from anything settled in **Understand it**. It's done as in **Medium**.
+  2. *Work:* use `to-spec`, then `to-tickets`. Keep these in the same session as the grilling, so the spec and tickets come from the conversation itself, not a summary of it.
+  3. *Work, Right and Practice:* use `implement-spec` to build the tickets.
 - **Huge**: chart it, then work the map.
   1. Use `wayfinder` to chart the map. This session ends there: each ticket after it gets its own session, started with `/intent <map>`.
   2. When the map is clear, the work carries on as **Large** from `to-spec`.
@@ -115,6 +120,7 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 | Kick ideas around, explore options or see what's out there: there's no intent yet, just an area | Use `brainstorm` instead of sizing. If I want to carry on from what it records, that record is the intent. |
 | Stress-test a plan or idea, with nothing to build yet | Use `grill-with-docs`, or `grilling` when there's no repo to keep docs in. |
 | Improve a module's design, find a seam, make code easier to test | Use `codebase-design` to design the change, then do it at its size. |
+| Restructure code without changing what it does: a refactor | Use `codebase-design` to design the change, then do it at its size, with one commit per phase. |
 | Find out what a change could break outside its diff, or check a small diff I don't trust | Use `blast-radius`. |
 | Stop agents repeating a mistake I keep correcting in this repo | Use `correct`. |
 | Add, check or remove quality gates or agent hooks (CRAP, duplication, mutation, leftovers, comments, behaviour guards) | Use `gates`. It recommends first and sets up only what I approve, so it doesn't need sizing. |

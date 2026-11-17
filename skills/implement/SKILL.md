@@ -9,7 +9,7 @@ Implement the work described by the user in the spec or tickets.
 
 If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
-Subtract before you add: remove what this change makes dead or redundant, such as code it leaves unreachable, wrappers with one caller, and guards inside a seam that the spec doesn't ask for. Commit the removal first.
+Subtract before you add: remove what the spec already makes dead or redundant, such as code it leaves unreachable, wrappers with one caller, and guards inside a seam that the spec doesn't ask for. Commit the removal first.
 
 When the work is the same edit in many places, build the lever: do the first one by hand, then write a script or codemod for the rest, and check that it reproduces your hand-done one.
 
@@ -19,6 +19,14 @@ Write comments only from the keep list: legal or license headers, doc comments t
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
-Once done, call the Skill tool with "code-review" to review the work.
+Once the tests pass, commit the work in `feat:` or `fix:` commits. Then, before the review, run the Right step:
 
-Commit your work to the current branch.
+1. Subtract what the new code left dead or redundant.
+2. Run the repo's gates with `scripts/gates --changed`. If the repo has no `scripts/gates`, skip this.
+3. Refactor with the tests still green.
+
+Commit the Right step in `refactor:` or `chore:` commits, with the tests unchanged since the work's commits, so a reviewer can see it kept the behaviour the same.
+
+Then call the Skill tool with "code-review" to review the work, and commit its fixes.
+
+Commit everything to the current branch.
