@@ -2,7 +2,7 @@
 
 The version of this skill stack, and what changed in each release. See [`AGENTS.md`](AGENTS.md) for how it's kept up to date and how a release is cut.
 
-## Unreleased
+## 0.4.0 - 2026-11-17
 
 - implement: once the tests pass and before `code-review`, runs a Right step (subtract what the new code left dead, run `scripts/gates --changed` if the repo has it, refactor with the tests green), and commits the Work and the Right step separately; the subtraction before the work now covers only what the spec makes dead.
 - implement-spec: each implementer subagent runs `implement`'s Right step after `tdd` and commits each phase separately.
