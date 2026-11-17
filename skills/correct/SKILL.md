@@ -24,6 +24,8 @@ Architecture and types are design decisions, and those are the user's. For a cla
 3. **Test the behavior.** Fix or delete any test that still passes when the behavior it checks breaks, or that fails when only the internals change.
 4. **Write docs or agent rules last, only for judgment calls.** Nothing fails when an agent skips them.
 
+When a class is about how the agent works (editing a path it shouldn't, skipping hooks, leaving debug code or comments), or a check for it should run on every edit, commit or pull request, offer it as a gate. Use the `gates` skill: it recommends the gate with this class as its signal (G1), and sets it up once the user approves.
+
 ## Fix and prove
 
 Then fix the most frequent classes now, one commit each, once the user has agreed any architecture or type change. Prove each new check fails on a real past mistake. Run the same command locally and in CI. Exceptions go on the offending line with a reason, an expiry date, and a human's approval.

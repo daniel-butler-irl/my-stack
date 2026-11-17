@@ -1,0 +1,26 @@
+#!/bin/sh
+# Prints "namespace/function<TAB>crap" for each
+# function in the files it's given. Set CRAPPER to crapper's path if it isn't on PATH.
+
+set -f
+sources=""
+for file in "$@"; do
+  case $file in
+    *.clj|*.cljs|*.cljc|*.java|*.go|*.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs|*.rs|*.py) sources="$sources
+$file" ;;
+  esac
+done
+[ -n "$sources" ] || exit 0
+
+IFS='
+'
+${CRAPPER:-crapper} $sources >&2 || exit $?
+
+awk 'BEGIN { RS = "{" }
+  {
+    name = ""; ns = ""; crap = ""
+    if (match($0, /:name "[^"]*"/)) name = substr($0, RSTART + 7, RLENGTH - 8)
+    if (match($0, /:namespace "[^"]*"/)) ns = substr($0, RSTART + 12, RLENGTH - 13)
+    if (match($0, /:crap [0-9.]+/)) crap = substr($0, RSTART + 6, RLENGTH - 6)
+    if (name != "" && crap != "") printf "%s/%s\t%s\n", ns, name, crap
+  }' .metrics/crap.edn

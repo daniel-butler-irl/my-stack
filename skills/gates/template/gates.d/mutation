@@ -1,0 +1,39 @@
+#!/bin/sh
+# Prints "namespace/form<TAB>survivors" for each function in the files it's given.
+# Set MUTATOR to mutator's path if it isn't on PATH.
+
+set -f
+sources=""
+for file in "$@"; do
+  case $file in
+    *.clj|*.cljs|*.cljc|*.java|*.go|*.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs|*.rs|*.py) sources="$sources
+$file" ;;
+  esac
+done
+[ -n "$sources" ] || exit 0
+
+IFS='
+'
+${MUTATOR:-mutator} $sources >&2
+status=$?
+unset IFS
+[ "$status" -eq 0 ] || [ "$status" -eq 3 ] || exit "$status"
+
+set +f
+for snapshot in .metrics/mutate/*.edn; do
+  [ -f "$snapshot" ] || continue
+  printf '%s\n' "$sources" | awk -v snapshot="$snapshot" '
+    NF { wanted[$0] = 1 }
+    END {
+      while ((getline line < snapshot) > 0) s = s line " "
+      if (!match(s, /:source "[^"]*"/) || !(substr(s, RSTART + 9, RLENGTH - 10) in wanted)) exit
+      match(s, /:namespace "[^"]*"/); ns = substr(s, RSTART + 12, RLENGTH - 13)
+      sub(/.*:forms/, "", s)
+      while (match(s, /:id "[^"]*"/)) {
+        id = substr(s, RSTART + 5, RLENGTH - 6)
+        s = substr(s, RSTART + RLENGTH)
+        match(s, /:survived [0-9]+/)
+        printf "%s/%s\t%s\n", ns, id, substr(s, RSTART + 10, RLENGTH - 10)
+      }
+    }'
+done
