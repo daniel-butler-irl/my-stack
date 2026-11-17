@@ -5,6 +5,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 ## Unreleased
 
 - gates: new skill. Recommends quality gates (CRAP, duplication, mutation, leftovers, comment and behaviour checks) only when a repo shows a signal for them, and sets up each one you approve: a `scripts/gates` ratchet against `main` from its template, a pre-commit hook, a CI job and agent hooks for the harness it runs in.
+- intent: routes adding, checking or removing quality gates and agent hooks to `gates`.
 - implement: removes what the change makes dead or redundant before adding anything, and scripts repeated edits after doing the first one by hand.
 - to-tickets: work that repeats one mechanical edit across many places starts with a lever ticket, a script or codemod proven on one hand-done instance.
 - diagnosing-bugs: after two fixes resting on the same premise fail, writes the premise down and tests it before trying a third.

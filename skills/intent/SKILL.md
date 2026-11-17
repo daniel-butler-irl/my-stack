@@ -117,6 +117,7 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 | Improve a module's design, find a seam, make code easier to test | Use `codebase-design` to design the change, then do it at its size. |
 | Find out what a change could break outside its diff, or check a small diff I don't trust | Use `blast-radius`. |
 | Stop agents repeating a mistake I keep correcting in this repo | Use `correct`. |
+| Add, check or remove quality gates or agent hooks (CRAP, duplication, mutation, leftovers, comments, behaviour guards) | Use `gates`. It recommends first and sets up only what I approve, so it doesn't need sizing. |
 | Open a PR | Push the branch and open it, with the body written by `pr`. |
 | Carry on with a wayfinder map | Use `wayfinder` to work its next ticket. |
 | Build a spec that already has tickets | Use `implement-spec`. |
