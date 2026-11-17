@@ -2,6 +2,10 @@
 
 The version of this skill stack, and what changed in each release. See [`AGENTS.md`](AGENTS.md) for how it's kept up to date and how a release is cut.
 
+## Unreleased
+
+- update-skills: diffs each skill from the upstream sha in its upstream comment, so the diff still works after a subtree pull was squash-merged.
+
 ## 0.4.1 - 2026-11-17
 
 - unslop: each rule is now a one-line instruction with no category headings or worked examples, the word lists in rules 7 and 26 are shorter, rule 22 bans any praise or agreement opener, and rule 24 allows one hedge at most.

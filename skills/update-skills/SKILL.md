@@ -40,7 +40,7 @@ For each `skills/*/SKILL.md` with an upstream comment, take `<source>`, `<path>`
 <!-- upstream: vendor/<source>/<path> @ <sha> -->
 ```
 
-If the skill is at the root of the upstream repository, the comment is `vendor/<source> @ <sha>` and `<path>` is empty. Use `$old:` and `HEAD:vendor/<source>` in the diff below.
+If the skill is at the root of the upstream repository, the comment is `vendor/<source> @ <sha>` and `<path>` is empty. Use `<sha>:` and `HEAD:vendor/<source>` in the diff below.
 
 1. Find the upstream commit the subtree is at now (`<new-sha>`):
 
@@ -48,14 +48,13 @@ If the skill is at the root of the upstream repository, the comment is `vendor/<
    git log -1 --grep='^git-subtree-dir: vendor/<source>/*$' --format=%b | sed -n 's/^git-subtree-split: //p'
    ```
 
-2. Find the local squash commit for `<sha>`, and diff the upstream skill from there to now:
+2. Diff the upstream skill from `<sha>` to now:
 
    ```bash
-   old=$(git log -1 --grep='^git-subtree-split: <sha>$' --format=%H)
-   git diff "$old:<path>" "HEAD:vendor/<source>/<path>"
+   git diff "<sha>:<path>" "HEAD:vendor/<source>/<path>"
    ```
 
-   This compares upstream with itself, so my own edits never show up as changes. It covers the whole skill directory, so new or changed reference files and scripts count too.
+   `<sha>` is an upstream commit, and the pull in step 2 fetched it. This compares upstream with itself, so my own edits never show up as changes. It covers the whole skill directory, so new or changed reference files and scripts count too. If git can't find `<sha>`, upstream rewrote its history: tell me instead of guessing.
 
 Sort each skill into one of:
 
