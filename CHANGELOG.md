@@ -2,7 +2,7 @@
 
 The version of this skill stack, and what changed in each release. See [`AGENTS.md`](AGENTS.md) for how it's kept up to date and how a release is cut.
 
-## Unreleased
+## 0.4.1 - 2026-11-17
 
 - unslop: each rule is now a one-line instruction with no category headings or worked examples, the word lists in rules 7 and 26 are shorter, rule 22 bans any praise or agreement opener, and rule 24 allows one hedge at most.
 
