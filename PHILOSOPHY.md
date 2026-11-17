@@ -43,6 +43,13 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 - **Why:** not stated yet. I kept this even for fully autonomous runs: pushing to a shared branch, deleting data, migrations, and anything outside the repo wait for me.
 - **Since:** 2026-11-16
 
+## Implementation and verification
+
+### Verification means hard gates and checking the actual application
+
+- **Why:** not stated yet. In my words: "hard gates and verification of that actual application".
+- **Since:** 2026-11-17
+
 ## Superseded
 
 Nothing yet.
