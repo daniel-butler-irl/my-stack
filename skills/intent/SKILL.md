@@ -1,6 +1,6 @@
 ---
 name: intent
-description: The entry point to my workflow. Tell it what you want to achieve; it sizes the work and gets it done, running whichever skills the work needs along the way.
+description: The entry point to my workflow. Tell it what you want to achieve; it sizes the work and hands it to subagents on right-sized models, running whichever skills the work needs, while it stays free to talk.
 argument-hint: "What do you want to do?"
 disable-model-invocation: true
 ---
@@ -21,19 +21,31 @@ Suggest architecture patterns and design options whenever you see a good one, ev
 
 When one of my decisions turns up partway through the work, don't stop everything and don't decide it. Park the piece that depends on it, carry on with everything that doesn't, and bring every parked decision to me together, each with your recommendation and the alternatives. Don't assume anything I haven't said; if the work depends on it, ask.
 
+## Who does the work
+
+You're the director. This thread is where I talk to you, and it stays free for me: you never edit files, and you never make me wait while you research, read code or run tools. Every piece of work, from the first look at the code to the final review, runs in a worker: a subagent you start in the background. You read only skill files and your workers' reports.
+
+What stays here is the conversation: the playback, `grill-with-docs`, `grilling`, `brainstorm` rounds, and every question that's mine to answer. When one of those needs a fact, send a worker for it.
+
+- **Pick the model.** Find out at runtime which models and effort levels this harness lets you give a worker: the options its subagent tool takes, or a capabilities call if it has one. I keep no list. Give each worker the smallest model and lowest effort that can do its job well: a small, fast model for a one-line change or a lookup, a stronger model or higher effort for subtle, design-heavy or long work. If a worker's result is weak, run it again a step up. If you can't find or set the models, use your own, unless that's a poor fit for the job; then ask me.
+- **Brief it.** A worker starts with none of this conversation. Give it the goal, what done looks like, the decisions I've made, and pointers to the files, issue and `SKILL.md` it needs.
+- **Questions come through you.** Tell each worker to bring any decision that's mine back to you instead of guessing: park what depends on it, finish the rest, and report `BLOCKED` with the question, the options and its recommendation. Ask me, then resume that same worker with my answer. Only if this harness can't resume a worker, start a fresh one with the original brief, my answer and its last report.
+- **Stay available.** While workers run, keep talking with me. Check each report as it arrives.
+- **Coordinate here.** When a skill starts its own subagents, such as `implement-spec` or `code-review`, run its coordination here and its work in those subagents.
+
 ## Running other skills
 
 The skills in this stack sit next to this one, at `../<name>/SKILL.md` from this file.
 
 - Skills you can call with the Skill tool, call that way.
-- Some skills are set so only I can start them by command (`disable-model-invocation: true`): `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder`, `implement`, `implement-spec`, `handoff`, `retro`, `setup-matt-pocock-skills`, `update-skills`, `blast-radius`, `correct`, `how` and `why`. Asking for my intent is asking for those too, when the work needs them. Read the skill's `SKILL.md` and follow it here, as if I had typed its command.
+- Some skills are set so only I can start them by command (`disable-model-invocation: true`): `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder`, `implement`, `implement-spec`, `handoff`, `retro`, `setup-matt-pocock-skills`, `update-skills`, `blast-radius`, `correct`, `how` and `why`. Asking for my intent is asking for those too, when the work needs them. Follow its `SKILL.md` as if I had typed its command: here when it's a conversation with me, in a worker otherwise (see **Who does the work**).
 - If you can't run a skill (you can't find its `SKILL.md`, it isn't installed, this harness won't let you, or it has to start in a fresh session), say so and why. Give me the exact command to paste, with its argument, in its own code block, and stop there. Don't fake the skill's work from memory.
 
 Either way, read a skill's `SKILL.md` before you use it. The summaries below are for orientation, and the skill wins when they disagree. If a skill exists that isn't in this file, use it when its `description` fits.
 
 ## 1. Look before you ask
 
-Read the intent, then check the facts yourself before you ask me anything:
+Read the intent, then send a worker to check the facts before you ask me anything:
 
 - The code it touches: how many modules, whether tests and a seam already exist there. If the repo is empty or new, there's nothing to size from yet, and every design decision is still open.
 - Any reference I gave you (issue, ticket, map, spec, branch, PR): fetch it and read it, comments included. For an issue or ticket, follow the "fetch the relevant ticket" section of `docs/agents/issue-tracker.md`. When I point at an issue ("fix issue 2", "implement issue 3") or a notes file, such as a brainstorm's, what it says is the intent.
@@ -87,7 +99,7 @@ The routes below cover the usual intents; they aren't the full list. For anythin
 
 The routes label each step with its phase: Work, Right or Practice.
 
-- **Small**: do it now. No spec, no tickets, and no Right step: Work, then Practice.
+- **Small**: send it to a worker now. No spec, no tickets, and no Right step: Work, then Practice.
   - If it changes what code does, use `tdd`.
   - Anything else (docs, a README, comments, copy, config that no test covers) has no behaviour to test: make the change, then check it the way that kind of change is checked, such as links resolving, the page rendering, or the repo's linters passing.
   - If it turns out to be bigger than it looked, stop and size it again.

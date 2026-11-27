@@ -19,6 +19,23 @@ Use it as a **template**: a worked example of how one developer turned their wor
 
 The value isn't in the specific skills. It's in the approach: being explicit about how you work, so an agent can work the same way.
 
+## Install
+
+Install with [`npx skills`](https://github.com/vercel-labs/skills). It asks which skills and which agents (Claude Code, Codex, Cursor and others) to install to:
+
+```bash
+npx skills add daniel-butler-irl/my-stack              # into this project
+npx skills add daniel-butler-irl/my-stack -g           # for your user, in every project
+npx skills add daniel-butler-irl/my-stack@v0.5.0       # a specific release
+npx skills add daniel-butler-irl/my-stack -s intent    # one skill
+npx skills add daniel-butler-irl/my-stack --all        # every skill, every agent, no prompts
+npx skills add daniel-butler-irl/my-stack -l           # list the skills without installing
+```
+
+Update later with `npx skills update`. In a project with a `skills-lock.json`, `npx skills install` restores the skills it records.
+
+Install the whole stack rather than single skills: `intent` hands work to the other skills, so it needs them installed beside it. Once they're installed, start with `/intent <what you want>`.
+
 ## The skills
 
 Start with [`/intent`](skills/intent/SKILL.md). Tell it what you want; it sizes the work and runs the other skills as the work needs them. Agents suggest designs and I make the decisions; once those are made, the agent works on its own. [`PHILOSOPHY.md`](PHILOSOPHY.md) has the reasons.
@@ -75,16 +92,11 @@ vendor/
   <source>/        # someone else's skill repository, for reference only
 ```
 
-The skills are plain Markdown. There is nothing to build: copy the skills to wherever your agent loads them from, or install them with [`npx skills`](https://github.com/vercel-labs/skills).
+The skills are plain Markdown. There is nothing to build: copy the skills to wherever your agent loads them from, or install them as in [Install](#install).
 
 ## Releases
 
-The stack has one version for all the skills. [`CHANGELOG.md`](CHANGELOG.md) holds it, with the notes for each release, and changes collect under `## Unreleased` until I cut a release by giving them a version number. When that lands on `main`, the `Release` workflow tags it `v<version>` and publishes a GitHub release.
-
-```bash
-npx skills add daniel-butler-irl/my-stack           # latest on main
-npx skills add daniel-butler-irl/my-stack@v1.0.0    # a specific release
-```
+The stack has one version for all the skills. [`CHANGELOG.md`](CHANGELOG.md) holds it, with the notes for each release, and changes collect under `## Unreleased` until I cut a release by giving them a version number. When that lands on `main`, the `Release` workflow tags it `v<version>` and publishes a GitHub release. To install a release, see [Install](#install).
 
 ## Reference skills
 

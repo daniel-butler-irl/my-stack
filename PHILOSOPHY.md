@@ -48,6 +48,28 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 - **Why:** not stated yet. I kept this even for fully autonomous runs: pushing to a shared branch, deleting data, migrations, and anything outside the repo wait for me.
 - **Since:** 2026-11-16
 
+## How agents run the work
+
+### The main thread never edits files and never makes me wait; all work runs in subagents
+
+- **Why:** To keep the main context window from getting polluted. "The user should never be waiting on the main thread to do research or run tools." The thread I start in stays available for me to talk to.
+- **Since:** 2026-11-27
+
+### Each subagent gets the cheapest model and effort that can do its job, chosen by the main thread from what it finds available
+
+- **Why:** To "size the task for the right size model so we're not wasting money." "The main thread should know what models are available to it. I don't want to maintain a list." Even a one-line change goes to a subagent: one on "something like haiku for a one line change should not take long or is not much of a ceremony."
+- **Since:** 2026-11-27
+
+### Subagents' questions come to me through the main thread, and my answer goes back to the same subagent
+
+- **Why:** The main thread is my one place to talk to the agents. The same worker gets the answer because it "already has the context and is just waiting on guidance. We do not want a fresh worker starting fresh to complete a task."
+- **Since:** 2026-11-27
+
+### Conversations with me stay in the main thread
+
+- **Why:** "The main thread is a single point of contact for the user so they do not need the cognitive load of switching between lots of agents." This covers the playback, grilling and design questions.
+- **Since:** 2026-11-27
+
 ## How agents talk to me
 
 ### Agents keep replies short
@@ -66,6 +88,13 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 
 - **Why:** Agents litter code with comments, and those comments send later agents off in the wrong direction. "I want to ensure that we have something that stops the agents writing comments in the code." I chose pstack's keep list (legal headers, public API docs, behaviour forced by something external, issue or RFC links) over allowing any why-comment.
 - **Since:** 2026-11-16
+
+## Implementation and verification
+
+### Verification means hard gates and checking the actual application
+
+- **Why:** not stated yet. In my words: "hard gates and verification of that actual application".
+- **Since:** 2026-11-17
 
 ## Superseded
 
