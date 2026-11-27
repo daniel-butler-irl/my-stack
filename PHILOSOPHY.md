@@ -77,6 +77,11 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 - **Why:** "Walls of text are skimmed by users and not fully read." Said after agents kept presenting walls of text in brainstorms, playbacks and finish reports.
 - **Since:** 2026-11-17
 
+### Agents show me what they mean with pictures, not walls of text
+
+- **Why:** "I don't like when the agents present the user with a wall of text and I think that's what ShowMe is going to be trying to solve. It's trying to give a visual representation of what the agent is trying to get across as humans are able to visualize better than they can read walls of text. this keeps the chat engaging. and helps prevent rubber stamping from fatigue." I chose to borrow from Dex Horthy's show-me skill rather than add it: "I don't think we need to implement ShowMe. I do think though when talking to the user we should adopt some of the practices from ShowMe."
+- **Since:** 2026-11-27
+
 ## Code quality
 
 ### Quality gates are recommended when a repo needs them, then enforced; they're never forced on every repo
