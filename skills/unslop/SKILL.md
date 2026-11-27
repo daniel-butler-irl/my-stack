@@ -16,7 +16,7 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 8. Write "is" or "has", not "serves as", "stands as", "boasts" or "features".
 9. Don't write "not just X, but Y". Say the point.
 10. Use the natural number of items, not a forced three.
-11. Give each thing one name and keep using it.
+11. Give each thing one name and keep using it. Use its real name: the code identifier, the reader's own words or a short description, not a label you made up. Write "it", "this" or "that" only when what it points to is obvious.
 12. Write "from X to Y" only when X and Y are on a real scale.
 13. Don't use em dashes, en dashes, hyphens as dashes, or parentheses in their place. Use a period or a comma.
 14. Use a colon only before a list or an example, never to join two halves of a sentence.
