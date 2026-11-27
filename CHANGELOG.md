@@ -13,6 +13,8 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - intent: routes refactors to `refactor`, with `codebase-design` for the target shape.
 - benchmark-checklist: new skill. Vets a measured performance number (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report it or act on it; the agent can run it on its own.
 - perf: new skill. Makes code faster or leaner with every change tied to a measurement, either as a one-off fix (baseline, the performance mantras cheapest first, fix, post-fix measurement) or as a hillclimb (frozen harness, a stop predicate with a target and a minimum number of attempts, one change per attempt kept or reverted, and a decision log kept out of commits).
+- intent: routes something slow, or a sustained metric improvement, to `perf`, and vets any measured number with `benchmark-checklist` before reporting or acting on it.
+- diagnosing-bugs: for a performance regression, vets every number with `benchmark-checklist` and chooses the fix with `perf`.
 
 ## 0.5.0 - 2026-11-27
 

@@ -128,7 +128,9 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 | The intent is to... | Do this |
 | --- | --- |
 | Understand something: explain how a service or workflow works, why the code does something, where something lives | Answer it without changing anything. Use `how` for how it works or where something should live, and `why` for why it was built this way. See **Answers**. |
-| Fix something broken, throwing, failing or slow, or find out why something went wrong, when the cause isn't known | Use `five-whys` before sizing anything, then `diagnosing-bugs` for any cause it needs reproduced. |
+| Fix something broken, throwing or failing, or find out why something went wrong, when the cause isn't known | Use `five-whys` before sizing anything, then `diagnosing-bugs` for any cause it needs reproduced. |
+| Make something slow faster or leaner, or push a metric toward a target over many attempts | Use `perf`: its one-off fix for something slow, its hillclimb for a sustained improvement. |
+| Report or act on a measured number: a speedup, a regression, a benchmark, a choice between options | Vet it with `benchmark-checklist` first. |
 | Check, test or audit something and report on it | Do the checking, and write a report: what was covered, what passed, and each finding with its evidence (steps, output, screenshots). See **Reports**. |
 | Note something to do later, not now | Open one issue for it. See **Issues**. |
 | Kick ideas around, explore options or see what's out there: there's no intent yet, just an area | Use `brainstorm` instead of sizing. If I want to carry on from what it records, that record is the intent. |
