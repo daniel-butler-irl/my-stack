@@ -61,6 +61,8 @@ Work out what done looks like. Intents usually end in one of these:
 - **A report**: something was checked, tested or audited, and I have the findings with evidence.
 - **A decision or plan**: the way forward is settled and written down, and the build comes later.
 
+State done as a check someone can run or see before the work starts: the tests green, the repro passing, the page rendering. Hold the work to it, and never loosen the check to call the work finished.
+
 If you can't say what done looks like, or the intent reads more than one way, it isn't clear yet. Don't guess. Use `grill-with-docs` to pin it down with me. This is the grilling a **Medium**, **Large** or **Huge** intent would start with anyway, so carry on from it later rather than running it twice.
 
 ## 3. Size it
