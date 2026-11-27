@@ -4,7 +4,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
-- diagnosing-bugs: commits the failing regression test before the fix, leaves out "might help" changes with no evidence behind them, and reverts what each refuted hypothesis motivated.
+- diagnosing-bugs: commits the failing regression test before the fix (or, where the team squashes, lands them together with the failing-then-passing run in the PR's Evidence section), leaves out "might help" changes with no evidence behind them, and reverts what each refuted hypothesis motivated.
 - five-whys: when two or more fixes sharing one premise have failed, writes the premise down and tests it before proposing another fix.
 - intent: states what done looks like as a check you can run or see before the work starts, and never loosens it to call the work finished.
 - implement: verifies against the real artifact rather than a self-report or "it compiles", and gives each check a verdict of VERIFIED, NOT VERIFIED or INCONCLUSIVE, where INCONCLUSIVE is never a pass. When the repo has a `verify-<app>` skill and the change reaches a feature in its map, proves that feature in the real app with it.
@@ -26,6 +26,12 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - intent: runs `babysit-pr` on a PR straight after opening it, routes reviving or rebasing an old PR to `modernize`, and fixes review findings by `code-review`'s new fix loop.
 - intent: leads every reply to you (playback, parked decisions, answers, reports, finish) with the smallest picture that makes the point, picked from `pr`'s Summary menu, with a table for options and an HTML page shown in the harness's preview for UI or anything too dense for a text diagram.
 - grilling: shows a question's choices as pictures or a table when they differ in shape, so `grill-with-docs` does too.
+- intent: briefs the first worker with research questions about how things work today, and keeps the change you want out of that brief so the research stays objective.
+- to-tickets: splits each ticket's acceptance criteria into automated verification and manual verification in the real app, and the agent building the ticket runs both.
+- to-spec: reviews the spec once before publishing it, to make it shorter and more visual.
+- wayfinder: reviews each map body and resolution comment once before posting it, to make it shorter and more visual.
+- implement-spec: when the ticket, spec, ADRs and glossary, research notes and original request disagree, the more specific one wins, and the disagreement is named in the report rather than picked silently.
+- unslop: rule 11 now asks for each thing's real name rather than an invented label, and "it", "this" or "that" only when what they point to is obvious.
 
 ## 0.5.0 - 2026-11-27
 

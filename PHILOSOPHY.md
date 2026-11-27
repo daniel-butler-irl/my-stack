@@ -26,6 +26,11 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 - **Why:** "I trust uncle bob he is an industry veteran and I don't weigh his contributions on stars or repo age." Said when choosing Uncle Bob's crapper, dryer and mutator over older, better-known tools.
 - **Since:** 2026-11-16
 
+### This stack is my toolbox as a senior engineer
+
+- **Why:** "The personal skill repo is my toolbox that I bring into enterprise environments, like a trades person that has their own custom tools and brings them on site. I believe developers now need these toolboxes that they bring and modify and hone over time in their working environments. That's why it's a personal skills repo. but it is for enterprise development work." "We don't need to say this is a stack for enterprise work. This is my toolbox. as a senior engineer."
+- **Since:** 2026-11-27
+
 ## Agents and design decisions
 
 ### Agents suggest architecture; I make the final decision

@@ -56,6 +56,8 @@ Read the intent, then send a worker to check the facts before you ask me anythin
 - The repo's state: current branch, uncommitted changes, and whether `docs/agents/issue-tracker.md` exists.
 - Preflight, before any work starts: the tree is clean, the tests are green and you're on the right branch. If one isn't, say so in the playback.
 
+This worker's brief is the exception to **Brief it**. Write its research questions first: what exists, where it lives and how it works today, each with a starting point. Give it those questions and the sources, and keep the change I want in your own note for later briefs, so its research reports what's there rather than what fits the change.
+
 ## 2. Understand it
 
 Work out what done looks like. Intents usually end in one of these:
