@@ -17,6 +17,8 @@ Start every subagent with a fresh context window.
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
+When those documents disagree, the more specific one wins: the ticket, then the spec, then ADRs and `GLOSSARY.md`, then research notes, then the original request. Follow the winner and name the disagreement in the report rather than picking silently. If following it would change an **interface** or **seam**, park the ticket as in step 4.
+
 **Implementer subagents** should be run in the background where possible for maximum concurrency.
 
 ## Steps
