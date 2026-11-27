@@ -35,7 +35,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
    If a ticket needs an **interface** or **seam** that the spec and tickets didn't settle, the implementer stops that ticket and reports it as parked, with its recommendation and the alternatives. It doesn't pick one itself (see the "Who decides" section of `codebase-design`).
 
-5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.
+5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**. The merger runs the full test suite on the integration branch after the merge, and no ticket starts from that branch until it's green.
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 

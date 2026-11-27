@@ -8,6 +8,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - five-whys: when two or more fixes sharing one premise have failed, writes the premise down and tests it before proposing another fix.
 - intent: states what done looks like as a check you can run or see before the work starts, and never loosens it to call the work finished.
 - implement: verifies against the real artifact rather than a self-report or "it compiles", and gives each check a verdict of VERIFIED, NOT VERIFIED or INCONCLUSIVE, where INCONCLUSIVE is never a pass.
+- implement-spec: the merger runs the full test suite on the integration branch after each merge, and no ticket starts from it until it's green.
 
 ## 0.5.0 - 2026-11-27
 
