@@ -33,6 +33,10 @@ What stays here is the conversation: the playback, `grill-with-docs`, `grilling`
 - **Stay available.** While workers run, keep talking with me. Check each report as it arrives.
 - **Coordinate here.** When a skill starts its own subagents, such as `implement-spec` or `code-review`, run its coordination here and its work in those subagents.
 
+## Show, don't tell
+
+Lead every reply to me (the playback, parked decisions, answers, reports, the finish) with the smallest picture that makes its point, beside a line or two of text. Pick one or two views from the menu in `pr`'s **Summary** section (`../pr/SKILL.md`): pseudocode, a call tree, a file tree, Mermaid, or a diff of one of those. Lay options side by side in a table. For UI, or a point too dense for a text diagram, write one focused HTML page and show it with the harness's preview, or give me its path. The line limits in this file count text, not the picture.
+
 ## Running other skills
 
 The skills in this stack sit next to this one, at `../<name>/SKILL.md` from this file.
@@ -160,7 +164,7 @@ An answer explains things; it doesn't change them.
 - Make sure you know what I'm asking about. "The workflow for service y" could mean what the service does step by step, or how it's built, run and deployed. If it could mean either, ask in the playback.
 - Trace it through the code end to end; don't answer from file names or docs alone. Check docs and comments against the code, and say where they disagree.
 - Split a big trace by area, and run the areas in parallel subagents.
-- Use the project's own terms from `GLOSSARY.md`. Show flows with the smallest picture that makes them clear: a call tree, a sequence diagram, a state list. Point to the code with `file:line` so I can follow it.
+- Use the project's own terms from `GLOSSARY.md`. Show flows as in **Show, don't tell**. Point to the code with `file:line` so I can follow it.
 - Say what you couldn't confirm, and what you only inferred.
 - Answer in the conversation. If it's worth keeping, ask whether to save it as a doc in the repo. If the answer shows work to do, say so and ask whether to do it.
 

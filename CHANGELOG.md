@@ -24,6 +24,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - pr: now covers opening the PR too: checks whether the branch already has one, writes a title that says why the change matters rather than the mechanism, checks for secrets, and opens it ready for review rather than as a draft so review bots run.
 - handoff: the document now tells the agent that picks it up to treat it as context, not proof, and to recheck it against the code at the current head.
 - intent: runs `babysit-pr` on a PR straight after opening it, routes reviving or rebasing an old PR to `modernize`, and fixes review findings by `code-review`'s new fix loop.
+- intent: leads every reply to you (playback, parked decisions, answers, reports, finish) with the smallest picture that makes the point, picked from `pr`'s Summary menu, with a table for options and an HTML page shown in the harness's preview for UI or anything too dense for a text diagram.
 
 ## 0.5.0 - 2026-11-27
 
