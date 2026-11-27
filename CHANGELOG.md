@@ -2,6 +2,23 @@
 
 The version of this skill stack, and what changed in each release. See [`AGENTS.md`](AGENTS.md) for how it's kept up to date and how a release is cut.
 
+## Unreleased
+
+- diagnosing-bugs: commits the failing regression test before the fix, leaves out "might help" changes with no evidence behind them, and reverts what each refuted hypothesis motivated.
+- five-whys: when two or more fixes sharing one premise have failed, writes the premise down and tests it before proposing another fix.
+- intent: states what done looks like as a check you can run or see before the work starts, and never loosens it to call the work finished.
+- implement: verifies against the real artifact rather than a self-report or "it compiles", and gives each check a verdict of VERIFIED, NOT VERIFIED or INCONCLUSIVE, where INCONCLUSIVE is never a pass. When the repo has a `verify-<app>` skill and the change reaches a feature in its map, proves that feature in the real app with it.
+- implement-spec: the merger runs the full test suite on the integration branch after each merge, and no ticket starts from it until it's green.
+- refactor: new skill. Restructures code without changing what it does: pins the behaviour first, brings you the target shape before moving code when it changes an interface or seam, subtracts before adding, migrates every caller and deletes the old API in the same wave, proves the behaviour unchanged on the real program, and reverts anything that doesn't make the code easier to read.
+- intent: routes refactors to `refactor`, with `codebase-design` for the target shape.
+- benchmark-checklist: new skill. Vets a measured performance number (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report it or act on it; the agent can run it on its own.
+- perf: new skill. Makes code faster or leaner with every change tied to a measurement, either as a one-off fix (baseline, the performance mantras cheapest first, fix, post-fix measurement) or as a hillclimb (frozen harness, a stop predicate with a target and a minimum number of attempts, one change per attempt kept or reverted, and a decision log kept out of commits).
+- intent: routes something slow, or a sustained metric improvement, to `perf`, and vets any measured number with `benchmark-checklist` before reporting or acting on it.
+- diagnosing-bugs: for a performance regression, vets every number with `benchmark-checklist` and chooses the fix with `perf`.
+- create-verification-skill: new skill. Generates a project-local `verify-<app>` skill that launches and drives the repo's real app, captures evidence and seeds a feature map, then runs it once to prove it works.
+- maintain-verification-skill: new skill. Checks every feature in a `verify-<app>` skill's map against the source and the live app, and ships at most one PR of proven corrections.
+- intent: routes proving work in the real app, when the repo has no scripted way to drive it, to `create-verification-skill`, and a drifted feature map to `maintain-verification-skill`; reports and Medium work's Right step use the repo's `verify-<app>` skill when it has one.
+
 ## 0.5.0 - 2026-11-27
 
 - intent: runs as a director. The main thread talks with you and never edits files or makes you wait on research or tools. Every piece of work goes to a background subagent on the smallest model and effort it finds available that can do the job. A subagent's questions come to you through the main thread, and your answer goes back to the same subagent.
