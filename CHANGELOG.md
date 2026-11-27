@@ -17,6 +17,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - diagnosing-bugs: for a performance regression, vets every number with `benchmark-checklist` and chooses the fix with `perf`.
 - create-verification-skill: new skill. Generates a project-local `verify-<app>` skill that launches and drives the repo's real app, captures evidence and seeds a feature map, then runs it once to prove it works.
 - maintain-verification-skill: new skill. Checks every feature in a `verify-<app>` skill's map against the source and the live app, and ships at most one PR of proven corrections.
+- intent: routes proving work in the real app, when the repo has no scripted way to drive it, to `create-verification-skill`, and a drifted feature map to `maintain-verification-skill`; reports and Medium work's Right step use the repo's `verify-<app>` skill when it has one.
 
 ## 0.5.0 - 2026-11-27
 

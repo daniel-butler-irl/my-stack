@@ -110,9 +110,10 @@ The routes label each step with its phase: Work, Right or Practice.
   2. *Work:* when we've reached a shared understanding, check the size again. If it won't fit in one session after all, carry on with **Large** from `to-spec`.
   3. *Work:* build it, with `tdd` if it changes what code does, directly if it doesn't.
   4. *Right:* if it changed what code does, run `implement`'s Right step on it.
-  5. *Right:* use `code-review`. With no issue to review against, give it the outcome we agreed, in a few lines, as the spec. Fix what it finds, except a fix that would change an interface or seam: bring that to me as a suggestion.
-  6. *Right:* if the diff reaches beyond what you can see, or I said I don't trust it, use `blast-radius`.
-  7. *Practice:* commit each phase separately, as `implement` does.
+  5. *Right:* if the repo has a `verify-<app>` skill and the change reaches a feature in its map, use it to prove that feature in the real app.
+  6. *Right:* use `code-review`. With no issue to review against, give it the outcome we agreed, in a few lines, as the spec. Fix what it finds, except a fix that would change an interface or seam: bring that to me as a suggestion.
+  7. *Right:* if the diff reaches beyond what you can see, or I said I don't trust it, use `blast-radius`.
+  8. *Practice:* commit each phase separately, as `implement` does.
 - **Large**: settle the decisions, plan the build, then build it.
   1. *Work:* use `grill-with-docs`, picking up from anything settled in **Understand it**. It's done as in **Medium**.
   2. *Work:* use `to-spec`, then `to-tickets`. Keep these in the same session as the grilling, so the spec and tickets come from the conversation itself, not a summary of it.
@@ -132,6 +133,8 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 | Make something slow faster or leaner, or push a metric toward a target over many attempts | Use `perf`: its one-off fix for something slow, its hillclimb for a sustained improvement. |
 | Report or act on a measured number: a speedup, a regression, a benchmark, a choice between options | Vet it with `benchmark-checklist` first. |
 | Check, test or audit something and report on it | Do the checking, and write a report: what was covered, what passed, and each finding with its evidence (steps, output, screenshots). See **Reports**. |
+| Prove a report or a change in the real app, when the repo has no scripted way to launch and drive it | Use `create-verification-skill` first. |
+| Bring a repo's `verify-<app>` skill back in line with the app, when its feature map has drifted | Use `maintain-verification-skill`. |
 | Note something to do later, not now | Open one issue for it. See **Issues**. |
 | Kick ideas around, explore options or see what's out there: there's no intent yet, just an area | Use `brainstorm` instead of sizing. If I want to carry on from what it records, that record is the intent. |
 | Stress-test a plan or idea, with nothing to build yet | Use `grill-with-docs`, or `grilling` when there's no repo to keep docs in. |
@@ -163,7 +166,7 @@ An answer explains things; it doesn't change them.
 
 A report checks things; it doesn't change them.
 
-- Find how the project runs and how it's already tested before you build anything new. Use its own tools first: its e2e suite, its scripts, its dev server. Drive a browser with the project's e2e tool, or Playwright if it has none.
+- Find how the project runs and how it's already tested before you build anything new. Use its own tools first: its `verify-<app>` skill if it has one, then its e2e suite, its scripts, its dev server. Drive a browser with the project's e2e tool, or Playwright if it has none.
 - Split a big check by area, and run the areas in parallel subagents.
 - Don't fix what you find. Each finding goes in the report, and at the end you ask me which to open as issues.
 - Save the report as a Markdown file where the repo keeps such notes, with screenshots beside it. Give me the summary and the path.
