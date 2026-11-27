@@ -25,6 +25,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - handoff: the document now tells the agent that picks it up to treat it as context, not proof, and to recheck it against the code at the current head.
 - intent: runs `babysit-pr` on a PR straight after opening it, routes reviving or rebasing an old PR to `modernize`, and fixes review findings by `code-review`'s new fix loop.
 - intent: leads every reply to you (playback, parked decisions, answers, reports, finish) with the smallest picture that makes the point, picked from `pr`'s Summary menu, with a table for options and an HTML page shown in the harness's preview for UI or anything too dense for a text diagram.
+- grilling: shows a question's choices as pictures or a table when they differ in shape, so `grill-with-docs` does too.
 
 ## 0.5.0 - 2026-11-27
 
