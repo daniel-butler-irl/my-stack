@@ -11,6 +11,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - implement-spec: the merger runs the full test suite on the integration branch after each merge, and no ticket starts from it until it's green.
 - refactor: new skill. Restructures code without changing what it does: pins the behaviour first, brings you the target shape before moving code when it changes an interface or seam, subtracts before adding, migrates every caller and deletes the old API in the same wave, proves the behaviour unchanged on the real program, and reverts anything that doesn't make the code easier to read.
 - intent: routes refactors to `refactor`, with `codebase-design` for the target shape.
+- benchmark-checklist: new skill. Vets a measured performance number (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report it or act on it; the agent can run it on its own.
 
 ## 0.5.0 - 2026-11-27
 
