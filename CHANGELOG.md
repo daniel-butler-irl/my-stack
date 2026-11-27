@@ -20,6 +20,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - intent: routes proving work in the real app, when the repo has no scripted way to drive it, to `create-verification-skill`, and a drifted feature map to `maintain-verification-skill`; reports and Medium work's Right step use the repo's `verify-<app>` skill when it has one.
 - skill-eval: new skill. Tests whether a change to a skill or prompt changes agent behaviour: blinded candidates run the current and the changed skill on the same organic prompt, a judge from another model family scores both sets blind, and it recommends whether to promote the change.
 - intent: routes testing whether a skill or prompt change changes agent behaviour, before releasing it, to `skill-eval`.
+- code-review: labels each Standards and Spec finding blocker, should or nit, treats a reviewer that times out or returns nothing as not passed, and adds a fix loop: fix blockers and shoulds, decline nits with a reason as follow-ups, prefer fixes that delete or narrow code, and stop after 3 rounds (5 for security, auth, data loss or concurrency), with later rounds reviewing only changed code and open findings.
 
 ## 0.5.0 - 2026-11-27
 

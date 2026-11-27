@@ -1,0 +1,2732 @@
+{
+  "meta": {
+    "version": 1,
+    "nodeCount": 103,
+    "edgeCount": 202,
+    "languages": [
+      "python"
+    ],
+    "scopes": [
+      {
+        "prefix": "",
+        "label": "",
+        "markers": []
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "scripts/guard.py",
+      "name": "guard.py",
+      "kind": "file",
+      "path": "scripts/guard.py",
+      "span": "L1-L176",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "4e85427f002e63dd047165e5821ee655b43f2e2d64c62a0e37a007aa0a164f4e",
+      "chars": 6028,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/guard.py#bash_block_reason",
+      "name": "bash_block_reason",
+      "kind": "function",
+      "path": "scripts/guard.py",
+      "span": "L99-L106",
+      "signature": "def bash_block_reason(command: str, cwd: Path) -> str | None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "a04ff61ba9b88773b54fb408e7fca23ec8826a7b1919cfdc1b4a12e85309f5e0",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/guard.py#git",
+      "name": "git",
+      "kind": "function",
+      "path": "scripts/guard.py",
+      "span": "L23-L25",
+      "signature": "def git(cwd: Path, *args: str) -> str | None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "96339f9b3e51b11eeef453a04584a181d64caf1f64c4b69b0c159a2a61eff9ed",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/guard.py#git_commands",
+      "name": "git_commands",
+      "kind": "function",
+      "path": "scripts/guard.py",
+      "span": "L53-L69",
+      "signature": "def git_commands(command: str) -> list[list[str]]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "23c52ed23a9d9ca860dc23f6c01dc61ccefcda9549ee6daa1543c464fe5aa3c4",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/guard.py#main",
+      "name": "main",
+      "kind": "function",
+      "path": "scripts/guard.py",
+      "span": "L156-L171",
+      "signature": "def main() -> int",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "39cf6ad262e61eb1216881bb5d97c0e5fd33d33747972ee65e7ddd894cecfe3b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/guard.py#post_tool",
+      "name": "post_tool",
+      "kind": "function",
+      "path": "scripts/guard.py",
+      "span": "L122-L138",
+      "signature": "def post_tool(event: dict) -> str | None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "5596b275ed014d9af8799c6469a745748120a741b5c6660ae4eb95a5781905a0",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/guard.py#pre_tool",
+      "name": "pre_tool",
+      "kind": "function",
+      "path": "scripts/guard.py",
+      "span": "L109-L119",
+      "signature": "def pre_tool(event: dict) -> str | None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "52066871f534fc773b48bf2bb65520262dd89345cd343008ec606f059b9113ef",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/guard.py#pushes_to_main",
+      "name": "pushes_to_main",
+      "kind": "function",
+      "path": "scripts/guard.py",
+      "span": "L90-L96",
+      "signature": "def pushes_to_main(args: list[str], cwd: Path) -> bool",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "5acca776cd71d043e38f84ac7512e4465e9cf83a8c71d774969fd31fe1d2831f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/guard.py#repo_root",
+      "name": "repo_root",
+      "kind": "function",
+      "path": "scripts/guard.py",
+      "span": "L28-L30",
+      "signature": "def repo_root(cwd: Path) -> Path | None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "99cfd52e26deda036dfe288328e872c46e2d29b63d926aa52774164a7d5f89fc",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/guard.py#skips_commit_hooks",
+      "name": "skips_commit_hooks",
+      "kind": "function",
+      "path": "scripts/guard.py",
+      "span": "L78-L87",
+      "signature": "def skips_commit_hooks(args: list[str]) -> bool",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "4814106fdcd2ddfda527ce73420b9221723a411ad2bb630ada34a7e83e283423",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/guard.py#stop",
+      "name": "stop",
+      "kind": "function",
+      "path": "scripts/guard.py",
+      "span": "L141-L153",
+      "signature": "def stop(event: dict) -> str | None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "a3011ad268b73687ccccbb55a634eb86781978bc2663b5a03fa6b0fc045d72c0",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/guard.py#under_vendor",
+      "name": "under_vendor",
+      "kind": "function",
+      "path": "scripts/guard.py",
+      "span": "L33-L36",
+      "signature": "def under_vendor(path: str, cwd: Path) -> bool",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "6833429b88c9c6871cd94ded79cc9011622e71646825b52a22263ba6897f8810",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/guard.py#without_global_options",
+      "name": "without_global_options",
+      "kind": "function",
+      "path": "scripts/guard.py",
+      "span": "L72-L75",
+      "signature": "def without_global_options(args: list[str]) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "b1ccf4da67e3ac52adeb62cdf8124624335b667fbd1e1bac88e3ed8a70d0e1dc",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/guard.py#without_heredocs",
+      "name": "without_heredocs",
+      "kind": "function",
+      "path": "scripts/guard.py",
+      "span": "L39-L50",
+      "signature": "def without_heredocs(command: str) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "cc7d03504b90680ad71dd331114e7e7a1547bdd3c2e7465f0b8674bd735d0fb9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/release.py",
+      "name": "release.py",
+      "kind": "file",
+      "path": "scripts/release.py",
+      "span": "L1-L233",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "00c9dd3646291beaf96dff0e56bb928656030a8a0a9e050f97c24a5b0f85945f",
+      "chars": 8378,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/release.py#cmd_check",
+      "name": "cmd_check",
+      "kind": "function",
+      "path": "scripts/release.py",
+      "span": "L114-L118",
+      "signature": "def cmd_check(_: argparse.Namespace) -> int",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "a16af906236ab9b139e9c62ddf4ba9a5e109ed2b22ac20351fb618670d42abcd",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/release.py#cmd_check_skills",
+      "name": "cmd_check_skills",
+      "kind": "function",
+      "path": "scripts/release.py",
+      "span": "L169-L182",
+      "signature": "def cmd_check_skills(args: argparse.Namespace) -> int",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "1832cd9d8b35740a9f9b5283da9dc23ea59534f358f8ac6a4591c6967179f5bc",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/release.py#cmd_release",
+      "name": "cmd_release",
+      "kind": "function",
+      "path": "scripts/release.py",
+      "span": "L185-L214",
+      "signature": "def cmd_release(args: argparse.Namespace) -> int",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "1a80e3f46e246c8578fc83c5d9725b42cae706dcb94d3249921c5a620645fef0",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/release.py#command_only_skills",
+      "name": "command_only_skills",
+      "kind": "function",
+      "path": "scripts/release.py",
+      "span": "L128-L134",
+      "signature": "def command_only_skills(skills_dir: Path) -> set[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ef36cdcb22d005f4a154281b61ba220364fc0c96119f186e00745c28167466bb",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/release.py#frontmatter",
+      "name": "frontmatter",
+      "kind": "function",
+      "path": "scripts/release.py",
+      "span": "L121-L125",
+      "signature": "def frontmatter(text: str) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "1028aa3c1cdba4fe80d5aca1ac4bdd8e579cb3d44fca1aea46fe6778bb285639",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/release.py#git",
+      "name": "git",
+      "kind": "function",
+      "path": "scripts/release.py",
+      "span": "L108-L111",
+      "signature": "def git(*args: str) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "cf500cb6ce5fd310622f510a7c6fe75be12b0cbba1d7098e3c49344ecf311ca2",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/release.py#intent_command_only",
+      "name": "intent_command_only",
+      "kind": "function",
+      "path": "scripts/release.py",
+      "span": "L137-L143",
+      "signature": "def intent_command_only(text: str) -> set[str] | None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c8c708d9937a7c59d2ceaad769b3283407c981596a05a1401e9db6f77137eb5b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/release.py#load",
+      "name": "load",
+      "kind": "function",
+      "path": "scripts/release.py",
+      "span": "L97-L105",
+      "signature": "def load() -> list[tuple[str, str, str]]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "d11c0f68bcc27c3571fcd416b46768dabb3e85b27cecb7de8ef142a170e88ca9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/release.py#main",
+      "name": "main",
+      "kind": "function",
+      "path": "scripts/release.py",
+      "span": "L217-L228",
+      "signature": "def main() -> int",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "fc6a03e05baa25836998dd984c97abb104b7ee17cc1faea2f05bf001ad21bdfa",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/release.py#needs_changelog",
+      "name": "needs_changelog",
+      "kind": "function",
+      "path": "scripts/release.py",
+      "span": "L157-L166",
+      "signature": "def needs_changelog(changed: list[str], skills_diff: str) -> bool",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "2e4db46c3aac7d3a311341313350641eeeff52b1cbfbcf35d8f31faaa3a60601",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/release.py#releases",
+      "name": "releases",
+      "kind": "function",
+      "path": "scripts/release.py",
+      "span": "L69-L94",
+      "signature": "def releases(text: str) -> tuple[list[tuple[str, str, str]], list[str]]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "1d847b2f7316c5fa812e501ce23873fcb1003dcc6d1c6b14b6a9ef4258d2c996",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/release.py#sections",
+      "name": "sections",
+      "kind": "function",
+      "path": "scripts/release.py",
+      "span": "L57-L66",
+      "signature": "def sections(text: str) -> list[tuple[str, str]]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "343ce86b150fca89171222f466a37bde64c96377edbcf45aef17fedd3a205d99",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "scripts/release.py#skill_list_errors",
+      "name": "skill_list_errors",
+      "kind": "function",
+      "path": "scripts/release.py",
+      "span": "L146-L154",
+      "signature": "def skill_list_errors(actual: set[str], listed: set[str] | None) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "6841340af730441f5d3bf92e4caf66511901fcb08e157e83ab7a3204d1c3d087",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_gates_template.py",
+      "name": "test_gates_template.py",
+      "kind": "file",
+      "path": "tests/test_gates_template.py",
+      "span": "L1-L348",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "42dc40b4a1791207edeb7cbacdf4e0511dd0360229f8c8ee43db4beb19ffa9a3",
+      "chars": 14865,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_gates_template.py#CommentCheck",
+      "name": "CommentCheck",
+      "kind": "class",
+      "path": "tests/test_gates_template.py",
+      "span": "L180-L267",
+      "signature": "class CommentCheck(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "7741b0de395eefcdcbbab5f4ed665ca8413cfcf97a7b28d8234237c5567e0c86",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_gates_template.py#CommentCheck.check",
+      "name": "check",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L203-L206",
+      "signature": "def check(self, *paths: str) -> subprocess.CompletedProcess",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c0f5fa2ee35c17bf5611ef6c6e76bb63565956458b3064517afbc0e0fa256803",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "CommentCheck"
+    },
+    {
+      "id": "tests/test_gates_template.py#CommentCheck.setUp",
+      "name": "setUp",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L189-L198",
+      "signature": "def setUp(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "462d1fe1b591c4099d09bd1938914b03e898607295565cf8b3551578f337ff6a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "CommentCheck"
+    },
+    {
+      "id": "tests/test_gates_template.py#CommentCheck.tearDown",
+      "name": "tearDown",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L200-L201",
+      "signature": "def tearDown(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ec4cd728e623a13c48dcc4618492fc45fb1d67c9b745c1d35aa0220a329ba42f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "CommentCheck"
+    },
+    {
+      "id": "tests/test_gates_template.py#CommentCheck.test_added_lines",
+      "name": "test_added_lines",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L208-L238",
+      "signature": "def test_added_lines(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3cb290bd48449c4c6633d80f6f9c08f50aec8a8cf90ba5445dd244152a2f73a9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "CommentCheck"
+    },
+    {
+      "id": "tests/test_gates_template.py#CommentCheck.test_missing_file_passes",
+      "name": "test_missing_file_passes",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L266-L267",
+      "signature": "def test_missing_file_passes(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "f9c978b45bb51b40e879d238de8158db76d0a7bb4a025751d332e7f0738a6ab0",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "CommentCheck"
+    },
+    {
+      "id": "tests/test_gates_template.py#CommentCheck.test_new_file_header_is_kept_but_body_comments_are_not",
+      "name": "test_new_file_header_is_kept_but_body_comments_are_not",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L240-L245",
+      "signature": "def test_new_file_header_is_kept_but_body_comments_are_not(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "8b149fbb8fb293c63b4411fe986471b6d3fc57f9638a0d7aca8583c405fcc2b5",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "CommentCheck"
+    },
+    {
+      "id": "tests/test_gates_template.py#CommentCheck.test_new_file_leading_comment_that_is_not_legal_is_flagged",
+      "name": "test_new_file_leading_comment_that_is_not_legal_is_flagged",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L247-L249",
+      "signature": "def test_new_file_leading_comment_that_is_not_legal_is_flagged(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "d5dd050c2246fa3a8155087162add0e25daf2cbfa1b7dccde8a78afd96539afd",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "CommentCheck"
+    },
+    {
+      "id": "tests/test_gates_template.py#CommentCheck.test_no_arguments_checks_every_uncommitted_file",
+      "name": "test_no_arguments_checks_every_uncommitted_file",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L262-L264",
+      "signature": "def test_no_arguments_checks_every_uncommitted_file(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "9119e8c414afb53e0c30102c435c6a1ff64a9144ec5ea43d7556d38704470741",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "CommentCheck"
+    },
+    {
+      "id": "tests/test_gates_template.py#CommentCheck.test_repo_without_commits_checks_whole_files",
+      "name": "test_repo_without_commits_checks_whole_files",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L251-L260",
+      "signature": "def test_repo_without_commits_checks_whole_files(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "6fd993514be9176cc5fd8924474a258298c8dfecd25f6d47fe3bd0484f5c8291",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "CommentCheck"
+    },
+    {
+      "id": "tests/test_gates_template.py#executable",
+      "name": "executable",
+      "kind": "function",
+      "path": "tests/test_gates_template.py",
+      "span": "L24-L26",
+      "signature": "def executable(path: Path, text: str) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "93e74fcf4b78744eafae69dd335d8d6bcc96104fa7aed9469fce052fd3a0147c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_gates_template.py#GateRepo",
+      "name": "GateRepo",
+      "kind": "class",
+      "path": "tests/test_gates_template.py",
+      "span": "L29-L55",
+      "signature": "class GateRepo",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "b7e743abbd65f4f49978cc0134af7f4b6adb8d805918d3a60d0754001526b127",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_gates_template.py#GateRepo.__init__",
+      "name": "__init__",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L30-L43",
+      "signature": "def __init__(self, root: Path, main_text: str = \"score parse 5\\n\")",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "8216d75ff7b97bc6e78f3ed271101460ef131722cc05c689a9c52de08d201f2c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "GateRepo"
+    },
+    {
+      "id": "tests/test_gates_template.py#GateRepo.adapter",
+      "name": "adapter",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L45-L46",
+      "signature": "def adapter(self, name: str, text: str = SCORES_ADAPTER) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "eed0418433aea4e4ef798611d46d3d0a039bc41a5b13f37c0055e13740c3739b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "GateRepo"
+    },
+    {
+      "id": "tests/test_gates_template.py#GateRepo.run",
+      "name": "run",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L48-L55",
+      "signature": "def run(self, *args: str, env: dict | None = None) -> subprocess.CompletedProcess",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ea68fe204961f622229e7e523b5fa1016966ed9ff5a94cddc1d0d21abd77c796",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "GateRepo"
+    },
+    {
+      "id": "tests/test_gates_template.py#git",
+      "name": "git",
+      "kind": "function",
+      "path": "tests/test_gates_template.py",
+      "span": "L20-L21",
+      "signature": "def git(cwd: Path, *args: str) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c4a9eabdc4d1fe345486006fc05048c4d5a46e4bcfb35cbf24d98a18ae2f96c2",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_gates_template.py#Leftovers",
+      "name": "Leftovers",
+      "kind": "class",
+      "path": "tests/test_gates_template.py",
+      "span": "L150-L177",
+      "signature": "class Leftovers(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "b9d8d1454939f9fb48a0ae40d8e6db4eb0bf4852e714f5868e9c51c5909f36b0",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_gates_template.py#Leftovers.setUp",
+      "name": "setUp",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L151-L154",
+      "signature": "def setUp(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "98215e875f485300dd6eb26b53f1e985ef0be37402030071f16238c01a3a0f81",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Leftovers"
+    },
+    {
+      "id": "tests/test_gates_template.py#Leftovers.tearDown",
+      "name": "tearDown",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L156-L157",
+      "signature": "def tearDown(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ec4cd728e623a13c48dcc4618492fc45fb1d67c9b745c1d35aa0220a329ba42f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Leftovers"
+    },
+    {
+      "id": "tests/test_gates_template.py#Leftovers.test_cases",
+      "name": "test_cases",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L159-L177",
+      "signature": "def test_cases(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "551e3cc75e924790d2cf2062175dfa9ea8826032a23d507eb98fcb9f4ad481ac",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Leftovers"
+    },
+    {
+      "id": "tests/test_gates_template.py#Ratchet",
+      "name": "Ratchet",
+      "kind": "class",
+      "path": "tests/test_gates_template.py",
+      "span": "L58-L116",
+      "signature": "class Ratchet(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "0275178b55402329364a0f996af29fc874bd86d63e0795ae1cc25c08752776a1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_gates_template.py#Ratchet.setUp",
+      "name": "setUp",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L59-L62",
+      "signature": "def setUp(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "550edc52831cdb16b1c85056a36710fa65308e76fb68a8357defee2d523118cd",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Ratchet"
+    },
+    {
+      "id": "tests/test_gates_template.py#Ratchet.tearDown",
+      "name": "tearDown",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L64-L65",
+      "signature": "def tearDown(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ec4cd728e623a13c48dcc4618492fc45fb1d67c9b745c1d35aa0220a329ba42f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Ratchet"
+    },
+    {
+      "id": "tests/test_gates_template.py#Ratchet.test_cases",
+      "name": "test_cases",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L67-L80",
+      "signature": "def test_cases(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "57b83ee2f39e46671b2bf6172822da3d780393f728ac543b8146bad20f64d9f7",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Ratchet"
+    },
+    {
+      "id": "tests/test_gates_template.py#Ratchet.test_committed_change_on_branch_is_checked",
+      "name": "test_committed_change_on_branch_is_checked",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L98-L101",
+      "signature": "def test_committed_change_on_branch_is_checked(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "7658eab57f6ba237d9558aa7ecc2e1e58023c4764930819a5dc88953fc0526e5",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Ratchet"
+    },
+    {
+      "id": "tests/test_gates_template.py#Ratchet.test_existing_score_over_the_threshold_only_ratchets",
+      "name": "test_existing_score_over_the_threshold_only_ratchets",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L108-L111",
+      "signature": "def test_existing_score_over_the_threshold_only_ratchets(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ff061fa16390e9ead0d2cf6662c7e4213c4bbe90f7f7c15b3d11b2f583e02d03",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Ratchet"
+    },
+    {
+      "id": "tests/test_gates_template.py#Ratchet.test_non_ascii_file_name_is_checked",
+      "name": "test_non_ascii_file_name_is_checked",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L88-L91",
+      "signature": "def test_non_ascii_file_name_is_checked(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "92f5bf8e7cd4112fed0b95fe25b30e99f4dda5b1662ecba5118fe3a43667e7ff",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Ratchet"
+    },
+    {
+      "id": "tests/test_gates_template.py#Ratchet.test_nothing_changed_passes",
+      "name": "test_nothing_changed_passes",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L93-L96",
+      "signature": "def test_nothing_changed_passes(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "8b864e1ba5aa0a1ac590c6ac95d5c53e15908c3a1ae25f0cc7e2e57cba4ee965",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Ratchet"
+    },
+    {
+      "id": "tests/test_gates_template.py#Ratchet.test_threshold_override",
+      "name": "test_threshold_override",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L103-L106",
+      "signature": "def test_threshold_override(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "4ea15aff8e1e595f8742eada424d21f9c40759b3ca007d8c2613aedf0aadbef4",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Ratchet"
+    },
+    {
+      "id": "tests/test_gates_template.py#Ratchet.test_untracked_new_file_is_checked",
+      "name": "test_untracked_new_file_is_checked",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L82-L86",
+      "signature": "def test_untracked_new_file_is_checked(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3a8ea0602505b2b1183034744248f318df32f113e54dd2ff78a32033ff23643f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Ratchet"
+    },
+    {
+      "id": "tests/test_gates_template.py#Ratchet.test_worktree_is_cleaned_up",
+      "name": "test_worktree_is_cleaned_up",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L113-L116",
+      "signature": "def test_worktree_is_cleaned_up(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ff573f88d8e6bc343b21a723172c7f97e3f3b65ce17443bf3609c064ccaa5969",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Ratchet"
+    },
+    {
+      "id": "tests/test_gates_template.py#Selection",
+      "name": "Selection",
+      "kind": "class",
+      "path": "tests/test_gates_template.py",
+      "span": "L119-L147",
+      "signature": "class Selection(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "55296fecf37a87228d4b97722691d522c30f7ccf6cd12c3da367f07c85f63a22",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_gates_template.py#Selection.setUp",
+      "name": "setUp",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L120-L125",
+      "signature": "def setUp(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3d616deb58cd4692be2b29d4977cc6393b60861e2f571a8c599738ad9559d230",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Selection"
+    },
+    {
+      "id": "tests/test_gates_template.py#Selection.tearDown",
+      "name": "tearDown",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L127-L128",
+      "signature": "def tearDown(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ec4cd728e623a13c48dcc4618492fc45fb1d67c9b745c1d35aa0220a329ba42f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Selection"
+    },
+    {
+      "id": "tests/test_gates_template.py#Selection.test_adapter_that_crashes_blocks",
+      "name": "test_adapter_that_crashes_blocks",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L143-L147",
+      "signature": "def test_adapter_that_crashes_blocks(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c4e62ceeaa00331df82ee77ae540ecc3701dd250501ab7ce49440bb0d479157a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Selection"
+    },
+    {
+      "id": "tests/test_gates_template.py#Selection.test_all_gates_run_by_default",
+      "name": "test_all_gates_run_by_default",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L135-L138",
+      "signature": "def test_all_gates_run_by_default(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "9b46cb5dbba58fda718d187bb3bff231cb08bc6f2e16a2cc4407f921f10f4454",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Selection"
+    },
+    {
+      "id": "tests/test_gates_template.py#Selection.test_only_runs_the_named_gates",
+      "name": "test_only_runs_the_named_gates",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L130-L133",
+      "signature": "def test_only_runs_the_named_gates(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "8937c877a222f0d0eb2f980197460d682962a74c64ccdedcd845a6e767bbf46f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Selection"
+    },
+    {
+      "id": "tests/test_gates_template.py#Selection.test_unknown_gate_is_a_usage_error",
+      "name": "test_unknown_gate_is_a_usage_error",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L140-L141",
+      "signature": "def test_unknown_gate_is_a_usage_error(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "e5f5fc55f6df46fc1e89026f98df08f84a5d48dbe0af42a913c58366445b309e",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Selection"
+    },
+    {
+      "id": "tests/test_gates_template.py#UncleBobAdapters",
+      "name": "UncleBobAdapters",
+      "kind": "class",
+      "path": "tests/test_gates_template.py",
+      "span": "L270-L343",
+      "signature": "class UncleBobAdapters(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "78d47a0f31c376bc3bcc2317ce3ece7220c0785e9fc1de613f06f9a0993e319b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_gates_template.py#UncleBobAdapters.test_adapters_turn_snapshots_into_scores",
+      "name": "test_adapters_turn_snapshots_into_scores",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L307-L330",
+      "signature": "def test_adapters_turn_snapshots_into_scores(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "bee48cfcf9969c81707a9db541f7201b9aea421105eb7800fdef8839aeffddc8",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "UncleBobAdapters"
+    },
+    {
+      "id": "tests/test_gates_template.py#UncleBobAdapters.test_dry_passes_the_gate_threshold_to_dryer",
+      "name": "test_dry_passes_the_gate_threshold_to_dryer",
+      "kind": "method",
+      "path": "tests/test_gates_template.py",
+      "span": "L332-L343",
+      "signature": "def test_dry_passes_the_gate_threshold_to_dryer(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "6d512eb996034aa9a704fdd28f4cc2ed578c445664fed126b7b35ae6c39b69a3",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "UncleBobAdapters"
+    },
+    {
+      "id": "tests/test_guard.py",
+      "name": "test_guard.py",
+      "kind": "file",
+      "path": "tests/test_guard.py",
+      "span": "L1-L153",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "f93f0ee60a806487d7c937cc2b8b682f5dce5cf5fc57fc0e1f1068a3569700f8",
+      "chars": 7422,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_guard.py#git",
+      "name": "git",
+      "kind": "function",
+      "path": "tests/test_guard.py",
+      "span": "L11-L12",
+      "signature": "def git(cwd: Path, *args: str) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "06e1c939098b9fc7542aa72304a0e7318f81bfd2f46fd59dfeead089c2a8f7ae",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_guard.py#make_repo",
+      "name": "make_repo",
+      "kind": "function",
+      "path": "tests/test_guard.py",
+      "span": "L15-L20",
+      "signature": "def make_repo(root: Path, branch: str, release_exit: int = 0) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "96bdc1eb06c26422908ee2493fc77b0e7444222bea042c2720fa9ddc05afbbce",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_guard.py#PostTool",
+      "name": "PostTool",
+      "kind": "class",
+      "path": "tests/test_guard.py",
+      "span": "L99-L122",
+      "signature": "class PostTool(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "dd7341d4f6c0b3ec905205fd11aa6e8a148cab5af175e1deb63678d1571a4186",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_guard.py#PostTool.test_cases",
+      "name": "test_cases",
+      "kind": "method",
+      "path": "tests/test_guard.py",
+      "span": "L100-L122",
+      "signature": "def test_cases(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "f953b5952dbc6e946fd21c0397f9bac440cca464026d09a86364150e4d05ec66",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "PostTool"
+    },
+    {
+      "id": "tests/test_guard.py#PreTool",
+      "name": "PreTool",
+      "kind": "class",
+      "path": "tests/test_guard.py",
+      "span": "L30-L96",
+      "signature": "class PreTool(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "e404142f9da2b62e310264dc63e9fc445da481b1f5c67c11f6792f6d4cd2b836",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_guard.py#PreTool.bash",
+      "name": "bash",
+      "kind": "method",
+      "path": "tests/test_guard.py",
+      "span": "L42-L43",
+      "signature": "def bash(self, command: str) -> dict",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "9bc8b0473c0ddbd3187d14185eda0dfa287acec4ae3c7fd8b7de389b830e1ca2",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "PreTool"
+    },
+    {
+      "id": "tests/test_guard.py#PreTool.edit",
+      "name": "edit",
+      "kind": "method",
+      "path": "tests/test_guard.py",
+      "span": "L39-L40",
+      "signature": "def edit(self, tool: str, path: str, key: str = \"file_path\") -> dict",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "205c8f46eb6001bb503bcb1de362f78be9f4b7d845df48ff2ab019484c34c742",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "PreTool"
+    },
+    {
+      "id": "tests/test_guard.py#PreTool.setUp",
+      "name": "setUp",
+      "kind": "method",
+      "path": "tests/test_guard.py",
+      "span": "L31-L34",
+      "signature": "def setUp(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "1f0756c72c8301061e61d1c6aaf61175373d7881dfc78290c86b6368dc4f7492",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "PreTool"
+    },
+    {
+      "id": "tests/test_guard.py#PreTool.tearDown",
+      "name": "tearDown",
+      "kind": "method",
+      "path": "tests/test_guard.py",
+      "span": "L36-L37",
+      "signature": "def tearDown(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ec4cd728e623a13c48dcc4618492fc45fb1d67c9b745c1d35aa0220a329ba42f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "PreTool"
+    },
+    {
+      "id": "tests/test_guard.py#PreTool.test_cases",
+      "name": "test_cases",
+      "kind": "method",
+      "path": "tests/test_guard.py",
+      "span": "L45-L87",
+      "signature": "def test_cases(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "433ac207678b68f21f118cd842c7e2849920638c8085408ab611a06cc1435153",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "PreTool"
+    },
+    {
+      "id": "tests/test_guard.py#PreTool.test_push_from_main_without_naming_it_is_blocked",
+      "name": "test_push_from_main_without_naming_it_is_blocked",
+      "kind": "method",
+      "path": "tests/test_guard.py",
+      "span": "L89-L96",
+      "signature": "def test_push_from_main_without_naming_it_is_blocked(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "0d79e2ebfd0bd3e9ab525b0b1f511cb498bef0409e434c43910c843a840d303f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "PreTool"
+    },
+    {
+      "id": "tests/test_guard.py#run_guard",
+      "name": "run_guard",
+      "kind": "function",
+      "path": "tests/test_guard.py",
+      "span": "L23-L27",
+      "signature": "def run_guard(mode: str, event: object) -> subprocess.CompletedProcess",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "49838488d0a6f4baf36389a4b90f5c15b9cf28560dadf599849d2438604d8e67",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_guard.py#Stop",
+      "name": "Stop",
+      "kind": "class",
+      "path": "tests/test_guard.py",
+      "span": "L125-L148",
+      "signature": "class Stop(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "b5c5b938c41ab90e56e2b865717fd5a57f6ff7ce0eb848bd480bfac468f3b079",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_guard.py#Stop.test_cases",
+      "name": "test_cases",
+      "kind": "method",
+      "path": "tests/test_guard.py",
+      "span": "L126-L137",
+      "signature": "def test_cases(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "4061528b3bcc2f6927e91a74bc92deff374649f0d2c419d395c109098ee75a21",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Stop"
+    },
+    {
+      "id": "tests/test_guard.py#Stop.test_outside_a_git_repo_allows_stop",
+      "name": "test_outside_a_git_repo_allows_stop",
+      "kind": "method",
+      "path": "tests/test_guard.py",
+      "span": "L146-L148",
+      "signature": "def test_outside_a_git_repo_allows_stop(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c9bcbb195c61809270e66551e405373e53341c419a193f2dc1ebff3fd01463ea",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Stop"
+    },
+    {
+      "id": "tests/test_guard.py#Stop.test_second_stop_attempt_is_allowed_so_the_hook_cannot_loop",
+      "name": "test_second_stop_attempt_is_allowed_so_the_hook_cannot_loop",
+      "kind": "method",
+      "path": "tests/test_guard.py",
+      "span": "L139-L144",
+      "signature": "def test_second_stop_attempt_is_allowed_so_the_hook_cannot_loop(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3050ae6abdc9fdac4ee9e51937b878e212b68f3e45cb0f7adb394a3009e96610",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Stop"
+    },
+    {
+      "id": "tests/test_release.py",
+      "name": "test_release.py",
+      "kind": "file",
+      "path": "tests/test_release.py",
+      "span": "L1-L93",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "62d4ed0645f6a9c8ae28849abe63f71e64effcf5d5cd1ef7f9afe1b323258785",
+      "chars": 3627,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_release.py#CommandOnlySkills",
+      "name": "CommandOnlySkills",
+      "kind": "class",
+      "path": "tests/test_release.py",
+      "span": "L22-L35",
+      "signature": "class CommandOnlySkills(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "42c9598cb3eccd1c52e61ce048022b321e60a185d613a1407dcbf50c72e4e976",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_release.py#CommandOnlySkills.test_empty_directory_has_none",
+      "name": "test_empty_directory_has_none",
+      "kind": "method",
+      "path": "tests/test_release.py",
+      "span": "L33-L35",
+      "signature": "def test_empty_directory_has_none(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "76ac28de7bad7a18a6cc4e3a8caa062a6f5311a212ebf124a9feb638510760ea",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "CommandOnlySkills"
+    },
+    {
+      "id": "tests/test_release.py#CommandOnlySkills.test_finds_only_skills_with_the_flag_in_frontmatter",
+      "name": "test_finds_only_skills_with_the_flag_in_frontmatter",
+      "kind": "method",
+      "path": "tests/test_release.py",
+      "span": "L23-L31",
+      "signature": "def test_finds_only_skills_with_the_flag_in_frontmatter(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "b2afa228fbcacc29ab5d93ddfab7e55041faeff50e4239a245ea4a2b9d5ac094",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "CommandOnlySkills"
+    },
+    {
+      "id": "tests/test_release.py#IntentCommandOnly",
+      "name": "IntentCommandOnly",
+      "kind": "class",
+      "path": "tests/test_release.py",
+      "span": "L38-L44",
+      "signature": "class IntentCommandOnly(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "5630ab28336cda13c5af9bd60c7a17586bd2068cb894c043adef627655a75027",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_release.py#IntentCommandOnly.test_missing_list_is_none",
+      "name": "test_missing_list_is_none",
+      "kind": "method",
+      "path": "tests/test_release.py",
+      "span": "L43-L44",
+      "signature": "def test_missing_list_is_none(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "875e747dc0207f845f027f56509a69448cc1519d640f4e90ff9c2245241cda52",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "IntentCommandOnly"
+    },
+    {
+      "id": "tests/test_release.py#IntentCommandOnly.test_reads_the_names_after_the_flag",
+      "name": "test_reads_the_names_after_the_flag",
+      "kind": "method",
+      "path": "tests/test_release.py",
+      "span": "L39-L41",
+      "signature": "def test_reads_the_names_after_the_flag(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "7b4618bddb9012931ca8745bdb2578a3adc363c7fb97f8108d5ff633dc97d6d7",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "IntentCommandOnly"
+    },
+    {
+      "id": "tests/test_release.py#NeedsChangelog",
+      "name": "NeedsChangelog",
+      "kind": "class",
+      "path": "tests/test_release.py",
+      "span": "L61-L79",
+      "signature": "class NeedsChangelog(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "a646c24493e44a01a2c3992bdf0c2e7601344e81ba7ea044d0e2990ade8df0c7",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_release.py#NeedsChangelog.test_cases",
+      "name": "test_cases",
+      "kind": "method",
+      "path": "tests/test_release.py",
+      "span": "L69-L79",
+      "signature": "def test_cases(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "d33b7ada11da3efb458c3689256e71e1f221e609e7fc8c5d0bfb2bb6a1bec8cb",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "NeedsChangelog"
+    },
+    {
+      "id": "tests/test_release.py#RepoIsConsistent",
+      "name": "RepoIsConsistent",
+      "kind": "class",
+      "path": "tests/test_release.py",
+      "span": "L82-L88",
+      "signature": "class RepoIsConsistent(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "9ec17fb45124296c5ba17a32a02066d4e6835daee6f9bfa62385f51b5c15a5d5",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_release.py#RepoIsConsistent.test_intent_matches_the_skills_in_this_repo",
+      "name": "test_intent_matches_the_skills_in_this_repo",
+      "kind": "method",
+      "path": "tests/test_release.py",
+      "span": "L83-L88",
+      "signature": "def test_intent_matches_the_skills_in_this_repo(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "5359df44c4dd06c881d29878e4e7ce37849fc3d06b4c05e136d6181cd554f6f1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "RepoIsConsistent"
+    },
+    {
+      "id": "tests/test_release.py#SkillListErrors",
+      "name": "SkillListErrors",
+      "kind": "class",
+      "path": "tests/test_release.py",
+      "span": "L47-L58",
+      "signature": "class SkillListErrors(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "7728a593434aac040912a2c9960794f3786270406c4336092281c848029814e4",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_release.py#SkillListErrors.test_matching_lists_have_no_errors",
+      "name": "test_matching_lists_have_no_errors",
+      "kind": "method",
+      "path": "tests/test_release.py",
+      "span": "L54-L55",
+      "signature": "def test_matching_lists_have_no_errors(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "269b3b6aa53509b4d722096a063f53b3acfd1f433a6d618ecc6960fffd5ce44c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "SkillListErrors"
+    },
+    {
+      "id": "tests/test_release.py#SkillListErrors.test_missing_intent_list_is_an_error",
+      "name": "test_missing_intent_list_is_an_error",
+      "kind": "method",
+      "path": "tests/test_release.py",
+      "span": "L57-L58",
+      "signature": "def test_missing_intent_list_is_an_error(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "83bf6863174c594502a5dd4e4bb53c259b53ca8d8f3baa7f358ff91da01ec535",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "SkillListErrors"
+    },
+    {
+      "id": "tests/test_release.py#SkillListErrors.test_reports_both_directions_of_drift",
+      "name": "test_reports_both_directions_of_drift",
+      "kind": "method",
+      "path": "tests/test_release.py",
+      "span": "L48-L52",
+      "signature": "def test_reports_both_directions_of_drift(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "61191bd5d869555e54d9fd62e1e04e54be64d8c903e2753b0f87726c48d7a4b5",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "SkillListErrors"
+    },
+    {
+      "id": "tests/test_release.py#write_skill",
+      "name": "write_skill",
+      "kind": "function",
+      "path": "tests/test_release.py",
+      "span": "L17-L19",
+      "signature": "def write_skill(root: Path, name: str, frontmatter: str) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "27cdc3e40112200de18d9db194b29fc94b1f941e542778f2df38b7bb311a1df2",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "scripts/guard.py",
+      "target": "scripts/guard.py#main",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "scripts/guard.py#bash_block_reason",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "scripts/guard.py#git",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "scripts/guard.py#git_commands",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "scripts/guard.py#main",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "scripts/guard.py#post_tool",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "scripts/guard.py#pre_tool",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "scripts/guard.py#pushes_to_main",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "scripts/guard.py#repo_root",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "scripts/guard.py#skips_commit_hooks",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "scripts/guard.py#stop",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "scripts/guard.py#under_vendor",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "scripts/guard.py#without_global_options",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "scripts/guard.py#without_heredocs",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "json",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "re",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "shlex",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "subprocess",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py",
+      "target": "sys",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py#bash_block_reason",
+      "target": "scripts/guard.py#git_commands",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py#bash_block_reason",
+      "target": "scripts/guard.py#pushes_to_main",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py#bash_block_reason",
+      "target": "scripts/guard.py#skips_commit_hooks",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py#git_commands",
+      "target": "scripts/guard.py#without_global_options",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py#git_commands",
+      "target": "scripts/guard.py#without_heredocs",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py#post_tool",
+      "target": "scripts/guard.py#repo_root",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py#pre_tool",
+      "target": "scripts/guard.py#bash_block_reason",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py#pre_tool",
+      "target": "scripts/guard.py#under_vendor",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py#pushes_to_main",
+      "target": "scripts/guard.py#git",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py#repo_root",
+      "target": "scripts/guard.py#git",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py#stop",
+      "target": "scripts/guard.py#repo_root",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/guard.py#under_vendor",
+      "target": "scripts/guard.py#repo_root",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "scripts/release.py#main",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "scripts/release.py#cmd_check",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "scripts/release.py#cmd_check_skills",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "scripts/release.py#cmd_release",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "scripts/release.py#command_only_skills",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "scripts/release.py#frontmatter",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "scripts/release.py#git",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "scripts/release.py#intent_command_only",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "scripts/release.py#load",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "scripts/release.py#main",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "scripts/release.py#needs_changelog",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "scripts/release.py#releases",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "scripts/release.py#sections",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "scripts/release.py#skill_list_errors",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "argparse",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "datetime",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "re",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "subprocess",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "sys",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py",
+      "target": "tempfile",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py#cmd_check",
+      "target": "scripts/release.py#load",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py#cmd_check_skills",
+      "target": "scripts/release.py#command_only_skills",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py#cmd_check_skills",
+      "target": "scripts/release.py#git",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py#cmd_check_skills",
+      "target": "scripts/release.py#intent_command_only",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py#cmd_check_skills",
+      "target": "scripts/release.py#needs_changelog",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py#cmd_check_skills",
+      "target": "scripts/release.py#skill_list_errors",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py#cmd_release",
+      "target": "scripts/release.py#git",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py#cmd_release",
+      "target": "scripts/release.py#load",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py#command_only_skills",
+      "target": "scripts/release.py#frontmatter",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py#load",
+      "target": "scripts/release.py#releases",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "scripts/release.py#releases",
+      "target": "scripts/release.py#sections",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py",
+      "target": "tests/test_gates_template.py#CommentCheck",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py",
+      "target": "tests/test_gates_template.py#executable",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py",
+      "target": "tests/test_gates_template.py#GateRepo",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py",
+      "target": "tests/test_gates_template.py#git",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py",
+      "target": "tests/test_gates_template.py#Leftovers",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py",
+      "target": "tests/test_gates_template.py#Ratchet",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py",
+      "target": "tests/test_gates_template.py#Selection",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py",
+      "target": "tests/test_gates_template.py#UncleBobAdapters",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py",
+      "target": "os",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py",
+      "target": "shutil",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py",
+      "target": "stat",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py",
+      "target": "subprocess",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py",
+      "target": "tempfile",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py",
+      "target": "unittest",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#CommentCheck",
+      "target": "tests/test_gates_template.py#CommentCheck.check",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#CommentCheck",
+      "target": "tests/test_gates_template.py#CommentCheck.setUp",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#CommentCheck",
+      "target": "tests/test_gates_template.py#CommentCheck.tearDown",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#CommentCheck",
+      "target": "tests/test_gates_template.py#CommentCheck.test_added_lines",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#CommentCheck",
+      "target": "tests/test_gates_template.py#CommentCheck.test_missing_file_passes",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#CommentCheck",
+      "target": "tests/test_gates_template.py#CommentCheck.test_new_file_header_is_kept_but_body_comments_are_not",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#CommentCheck",
+      "target": "tests/test_gates_template.py#CommentCheck.test_new_file_leading_comment_that_is_not_legal_is_flagged",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#CommentCheck",
+      "target": "tests/test_gates_template.py#CommentCheck.test_no_arguments_checks_every_uncommitted_file",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#CommentCheck",
+      "target": "tests/test_gates_template.py#CommentCheck.test_repo_without_commits_checks_whole_files",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#CommentCheck.setUp",
+      "target": "tests/test_gates_template.py#git",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#CommentCheck.test_added_lines",
+      "target": "tests/test_gates_template.py#CommentCheck.check",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#CommentCheck.test_added_lines",
+      "target": "tests/test_gates_template.py#git",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#CommentCheck.test_missing_file_passes",
+      "target": "tests/test_gates_template.py#CommentCheck.check",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#CommentCheck.test_new_file_header_is_kept_but_body_comments_are_not",
+      "target": "tests/test_gates_template.py#CommentCheck.check",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#CommentCheck.test_new_file_leading_comment_that_is_not_legal_is_flagged",
+      "target": "tests/test_gates_template.py#CommentCheck.check",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#CommentCheck.test_no_arguments_checks_every_uncommitted_file",
+      "target": "tests/test_gates_template.py#CommentCheck.check",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#CommentCheck.test_repo_without_commits_checks_whole_files",
+      "target": "tests/test_gates_template.py#git",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#GateRepo",
+      "target": "tests/test_gates_template.py#GateRepo.__init__",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#GateRepo",
+      "target": "tests/test_gates_template.py#GateRepo.adapter",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#GateRepo",
+      "target": "tests/test_gates_template.py#GateRepo.run",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#GateRepo.__init__",
+      "target": "tests/test_gates_template.py#git",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#GateRepo.adapter",
+      "target": "tests/test_gates_template.py#executable",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Leftovers",
+      "target": "tests/test_gates_template.py#Leftovers.setUp",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Leftovers",
+      "target": "tests/test_gates_template.py#Leftovers.tearDown",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Leftovers",
+      "target": "tests/test_gates_template.py#Leftovers.test_cases",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Leftovers.setUp",
+      "target": "tests/test_gates_template.py#GateRepo",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Leftovers.test_cases",
+      "target": "tests/test_gates_template.py#GateRepo.run",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet",
+      "target": "tests/test_gates_template.py#Ratchet.setUp",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet",
+      "target": "tests/test_gates_template.py#Ratchet.tearDown",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet",
+      "target": "tests/test_gates_template.py#Ratchet.test_cases",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet",
+      "target": "tests/test_gates_template.py#Ratchet.test_committed_change_on_branch_is_checked",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet",
+      "target": "tests/test_gates_template.py#Ratchet.test_existing_score_over_the_threshold_only_ratchets",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet",
+      "target": "tests/test_gates_template.py#Ratchet.test_non_ascii_file_name_is_checked",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet",
+      "target": "tests/test_gates_template.py#Ratchet.test_nothing_changed_passes",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet",
+      "target": "tests/test_gates_template.py#Ratchet.test_threshold_override",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet",
+      "target": "tests/test_gates_template.py#Ratchet.test_untracked_new_file_is_checked",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet",
+      "target": "tests/test_gates_template.py#Ratchet.test_worktree_is_cleaned_up",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet.setUp",
+      "target": "tests/test_gates_template.py#GateRepo",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet.setUp",
+      "target": "tests/test_gates_template.py#GateRepo.adapter",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet.test_cases",
+      "target": "tests/test_gates_template.py#GateRepo.run",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet.test_committed_change_on_branch_is_checked",
+      "target": "tests/test_gates_template.py#GateRepo.run",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet.test_committed_change_on_branch_is_checked",
+      "target": "tests/test_gates_template.py#git",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet.test_existing_score_over_the_threshold_only_ratchets",
+      "target": "tests/test_gates_template.py#GateRepo.run",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet.test_non_ascii_file_name_is_checked",
+      "target": "tests/test_gates_template.py#GateRepo.run",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet.test_nothing_changed_passes",
+      "target": "tests/test_gates_template.py#GateRepo.run",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet.test_threshold_override",
+      "target": "tests/test_gates_template.py#GateRepo.run",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet.test_untracked_new_file_is_checked",
+      "target": "tests/test_gates_template.py#GateRepo.run",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet.test_worktree_is_cleaned_up",
+      "target": "tests/test_gates_template.py#GateRepo.run",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Ratchet.test_worktree_is_cleaned_up",
+      "target": "tests/test_gates_template.py#git",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Selection",
+      "target": "tests/test_gates_template.py#Selection.setUp",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Selection",
+      "target": "tests/test_gates_template.py#Selection.tearDown",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Selection",
+      "target": "tests/test_gates_template.py#Selection.test_adapter_that_crashes_blocks",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Selection",
+      "target": "tests/test_gates_template.py#Selection.test_all_gates_run_by_default",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Selection",
+      "target": "tests/test_gates_template.py#Selection.test_only_runs_the_named_gates",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Selection",
+      "target": "tests/test_gates_template.py#Selection.test_unknown_gate_is_a_usage_error",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Selection.setUp",
+      "target": "tests/test_gates_template.py#GateRepo",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Selection.setUp",
+      "target": "tests/test_gates_template.py#GateRepo.adapter",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Selection.test_adapter_that_crashes_blocks",
+      "target": "tests/test_gates_template.py#GateRepo.adapter",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Selection.test_adapter_that_crashes_blocks",
+      "target": "tests/test_gates_template.py#GateRepo.run",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Selection.test_all_gates_run_by_default",
+      "target": "tests/test_gates_template.py#GateRepo.run",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Selection.test_only_runs_the_named_gates",
+      "target": "tests/test_gates_template.py#GateRepo.run",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#Selection.test_unknown_gate_is_a_usage_error",
+      "target": "tests/test_gates_template.py#GateRepo.run",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#UncleBobAdapters",
+      "target": "tests/test_gates_template.py#UncleBobAdapters.test_adapters_turn_snapshots_into_scores",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#UncleBobAdapters",
+      "target": "tests/test_gates_template.py#UncleBobAdapters.test_dry_passes_the_gate_threshold_to_dryer",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#UncleBobAdapters.test_adapters_turn_snapshots_into_scores",
+      "target": "tests/test_gates_template.py#executable",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_gates_template.py#UncleBobAdapters.test_dry_passes_the_gate_threshold_to_dryer",
+      "target": "tests/test_gates_template.py#executable",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py",
+      "target": "tests/test_guard.py#git",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py",
+      "target": "tests/test_guard.py#make_repo",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py",
+      "target": "tests/test_guard.py#PostTool",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py",
+      "target": "tests/test_guard.py#PreTool",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py",
+      "target": "tests/test_guard.py#run_guard",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py",
+      "target": "tests/test_guard.py#Stop",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py",
+      "target": "json",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py",
+      "target": "subprocess",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py",
+      "target": "sys",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py",
+      "target": "tempfile",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py",
+      "target": "unittest",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#make_repo",
+      "target": "tests/test_guard.py#git",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#PostTool",
+      "target": "tests/test_guard.py#PostTool.test_cases",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#PostTool.test_cases",
+      "target": "tests/test_guard.py#make_repo",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#PostTool.test_cases",
+      "target": "tests/test_guard.py#run_guard",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#PreTool",
+      "target": "tests/test_guard.py#PreTool.bash",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#PreTool",
+      "target": "tests/test_guard.py#PreTool.edit",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#PreTool",
+      "target": "tests/test_guard.py#PreTool.setUp",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#PreTool",
+      "target": "tests/test_guard.py#PreTool.tearDown",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#PreTool",
+      "target": "tests/test_guard.py#PreTool.test_cases",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#PreTool",
+      "target": "tests/test_guard.py#PreTool.test_push_from_main_without_naming_it_is_blocked",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#PreTool.setUp",
+      "target": "tests/test_guard.py#make_repo",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#PreTool.test_cases",
+      "target": "tests/test_guard.py#PreTool.bash",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#PreTool.test_cases",
+      "target": "tests/test_guard.py#PreTool.edit",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#PreTool.test_cases",
+      "target": "tests/test_guard.py#run_guard",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#PreTool.test_push_from_main_without_naming_it_is_blocked",
+      "target": "tests/test_guard.py#make_repo",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#PreTool.test_push_from_main_without_naming_it_is_blocked",
+      "target": "tests/test_guard.py#run_guard",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#Stop",
+      "target": "tests/test_guard.py#Stop.test_cases",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#Stop",
+      "target": "tests/test_guard.py#Stop.test_outside_a_git_repo_allows_stop",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#Stop",
+      "target": "tests/test_guard.py#Stop.test_second_stop_attempt_is_allowed_so_the_hook_cannot_loop",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#Stop.test_cases",
+      "target": "tests/test_guard.py#make_repo",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#Stop.test_cases",
+      "target": "tests/test_guard.py#run_guard",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#Stop.test_outside_a_git_repo_allows_stop",
+      "target": "tests/test_guard.py#run_guard",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#Stop.test_second_stop_attempt_is_allowed_so_the_hook_cannot_loop",
+      "target": "tests/test_guard.py#make_repo",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_guard.py#Stop.test_second_stop_attempt_is_allowed_so_the_hook_cannot_loop",
+      "target": "tests/test_guard.py#run_guard",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py",
+      "target": "tests/test_release.py#CommandOnlySkills",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py",
+      "target": "tests/test_release.py#IntentCommandOnly",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py",
+      "target": "tests/test_release.py#NeedsChangelog",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py",
+      "target": "tests/test_release.py#RepoIsConsistent",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py",
+      "target": "tests/test_release.py#SkillListErrors",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py",
+      "target": "tests/test_release.py#write_skill",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py",
+      "target": "release",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py",
+      "target": "sys",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py",
+      "target": "tempfile",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py",
+      "target": "unittest",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py#CommandOnlySkills",
+      "target": "tests/test_release.py#CommandOnlySkills.test_empty_directory_has_none",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py#CommandOnlySkills",
+      "target": "tests/test_release.py#CommandOnlySkills.test_finds_only_skills_with_the_flag_in_frontmatter",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py#CommandOnlySkills.test_finds_only_skills_with_the_flag_in_frontmatter",
+      "target": "tests/test_release.py#write_skill",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py#IntentCommandOnly",
+      "target": "tests/test_release.py#IntentCommandOnly.test_missing_list_is_none",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py#IntentCommandOnly",
+      "target": "tests/test_release.py#IntentCommandOnly.test_reads_the_names_after_the_flag",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py#NeedsChangelog",
+      "target": "tests/test_release.py#NeedsChangelog.test_cases",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py#RepoIsConsistent",
+      "target": "tests/test_release.py#RepoIsConsistent.test_intent_matches_the_skills_in_this_repo",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py#SkillListErrors",
+      "target": "tests/test_release.py#SkillListErrors.test_matching_lists_have_no_errors",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py#SkillListErrors",
+      "target": "tests/test_release.py#SkillListErrors.test_missing_intent_list_is_an_error",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_release.py#SkillListErrors",
+      "target": "tests/test_release.py#SkillListErrors.test_reports_both_directions_of_drift",
+      "relation": "contains",
+      "confidence": "extracted"
+    }
+  ]
+}
