@@ -111,7 +111,7 @@ The routes label each step with its phase: Work, Right or Practice.
   3. *Work:* build it, with `tdd` if it changes what code does, directly if it doesn't.
   4. *Right:* if it changed what code does, run `implement`'s Right step on it.
   5. *Right:* if the repo has a `verify-<app>` skill and the change reaches a feature in its map, use it to prove that feature in the real app.
-  6. *Right:* use `code-review`. With no issue to review against, give it the outcome we agreed, in a few lines, as the spec. Fix what it finds, except a fix that would change an interface or seam: bring that to me as a suggestion.
+  6. *Right:* use `code-review`. With no issue to review against, give it the outcome we agreed, in a few lines, as the spec. Fix what it finds as its **Fixing findings** step says, except a fix that would change an interface or seam: bring that to me as a suggestion.
   7. *Right:* if the diff reaches beyond what you can see, or I said I don't trust it, use `blast-radius`.
   8. *Practice:* commit each phase separately, as `implement` does.
 - **Large**: settle the decisions, plan the build, then build it.
@@ -143,7 +143,9 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 | Find out what a change could break outside its diff, or check a small diff I don't trust | Use `blast-radius`. |
 | Stop agents repeating a mistake I keep correcting in this repo | Use `correct`. |
 | Add, check or remove quality gates or agent hooks (CRAP, duplication, mutation, leftovers, comments, behaviour guards) | Use `gates`. It recommends first and sets up only what I approve, so it doesn't need sizing. |
-| Open a PR | Push the branch and open it, with the body written by `pr`. |
+| Open a PR | Push the branch and open it with `pr`. |
+| Get an open PR through CI and review to ready to merge, including one you just opened | Use `babysit-pr`. |
+| Revive an old PR, or rebase one that has fallen behind its base | Use `modernize`. |
 | Carry on with a wayfinder map | Use `wayfinder` to work its next ticket. |
 | Build a spec that already has tickets | Use `implement-spec`. |
 | Build one ticket | If it's buildable as written (clear acceptance criteria, nothing left to decide), use `implement`. Tickets from `to-tickets` are. If it's a raw request with open decisions, size it like any other intent. |

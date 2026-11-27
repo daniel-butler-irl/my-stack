@@ -10,6 +10,8 @@ Write a handoff document summarising the current conversation so a fresh agent c
 
 Include a "suggested skills" section in the document, naming which skills the next agent should call the Skill tool for.
 
+Open the document with a note for the agent that picks it up: treat the handoff as context, not proof, and recheck what it says against the code at the current head before building on it.
+
 Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
 
 Redact any sensitive information, such as API keys, passwords, or personally identifiable information.

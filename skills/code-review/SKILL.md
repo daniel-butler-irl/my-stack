@@ -69,7 +69,16 @@ Only when the diff writes state (files, a database, a queue, shared memory):
 
 ### 4. Spawn the sub-agents in parallel
 
-Issue all three sub-agent calls together, in the foreground, and aggregate the reports they return.
+Issue all three sub-agent calls together, in the foreground, and aggregate the reports they return. A sub-agent that times out, errors or returns nothing hasn't passed its axis: run it again.
+
+The Standards and Spec prompts also carry this severity scale, pasted in full, and ask for one label on every finding:
+
+```
+blocker  the intended case is wrong
+should   a real bug callers will hit, within what the change set out to do
+nit      everything else: other paths, rare cases, small performance costs,
+         extra compatibility, tests or guards the goal doesn't need
+```
 
 **Standards sub-agent prompt** should include:
 
@@ -108,6 +117,18 @@ Present the three reports under `## Standards`, `## Spec` and `## Comments` head
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
 Then check whether any smell or standard flagged here was flagged before: search recent commit messages and pull request review comments for it (`gh pr list --state merged --limit 20` then `gh pr view <n> --comments`, or the tracker doc's equivalent). If one keeps coming back, add a line suggesting a gate for it through the `gates` skill, with the earlier reviews as the signal (G3). Suggest only; `gates` asks the user before setting anything up.
+
+### 6. Fixing findings
+
+When you, or the skill that ran this one, fix what the review found:
+
+- Keep the change at the size the goal needs. Review loops grow a change one cheap-looking fix at a time. Fix the blockers and shoulds. Decline each nit with a written reason and list it as a follow-up.
+- Check each finding and its label against the code yourself. A finding about another path, a rare case or a small cost is a nit, whatever label it came with.
+- Prefer the fix that deletes or narrows code over one that adds a lock, cache, helper or option.
+- A finding you disagree with gets your evidence (file:line, a test, output), not a fix.
+- Review again after fixing, up to 3 rounds in all. Go to 5 only for security, auth, data loss or concurrency, and only while a blocker or should stays open with evidence. Stop early when a round returns only nits.
+- Each later round reviews only the code changed since the round before and the findings still open, and marks each open finding resolved or still open.
+- Running out of rounds isn't approval. Report what's still open.
 
 ## Why separate axes
 
