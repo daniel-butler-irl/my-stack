@@ -22,6 +22,7 @@ For each why, go to where the work happens (the gemba) before you answer: code, 
 - **Every answer is a fact you can point at.** Cite it (`file:line`, a commit, a log line, a command and its output). An answer you can't back is a hypothesis: test it, or mark it unverified.
 - **Ask the user only for what isn't on record**: what someone knew or decided, what happened outside the repo, how a process actually runs. Ask in one batch, once you've answered everything you can, and say which why each question serves.
 - **Branch when there's more than one cause**, whether the causes had to happen together or either alone was enough. Follow each chain. A single straight line is often a sign you skipped a cause.
+- **Attack the premise.** When two or more fixes that share one premise have failed, write the premise down in one sentence and test it before you propose another fix.
 - **Look for the process behind every human slip.** For "the dev forgot the migration", ask why the process let a forgotten migration through.
 - **Hand a technical cause to `diagnosing-bugs`** when a why needs a failing behaviour reproduced and the evidence on hand can't explain it. Carry on the chain from the cause it finds.
 
