@@ -24,6 +24,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - babysit-pr: new skill. Takes an open PR through CI and review to ready and stops there, never merging: waits with its `pr-wait` watcher, acts only on checks and comments newer than the latest push, checks each bot finding against the source, attributes and secret-checks every comment it posts, rebases only the PR's own branch with a pinned `--force-with-lease`, and reports `BLOCKED` for anything that's yours to decide.
 - modernize: new skill. Brings an old PR up to date by first deciding MODERNIZE, REWORK or CLOSE from what changed on its base, then for MODERNIZE rebases it, checks the result with `git range-diff`, and pushes with `--force-with-lease` pinned to the pre-rebase head. A REWORK you didn't ask for and any CLOSE come back to you as `BLOCKED`; it never closes or merges the PR.
 - pr: now covers opening the PR too: checks whether the branch already has one, writes a title that says why the change matters rather than the mechanism, checks for secrets, and opens it ready for review rather than as a draft so review bots run.
+- handoff: the document now tells the agent that picks it up to treat it as context, not proof, and to recheck it against the code at the current head.
 
 ## 0.5.0 - 2026-11-27
 
