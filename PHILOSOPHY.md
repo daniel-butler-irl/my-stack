@@ -48,6 +48,28 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 - **Why:** not stated yet. I kept this even for fully autonomous runs: pushing to a shared branch, deleting data, migrations, and anything outside the repo wait for me.
 - **Since:** 2026-11-16
 
+## How agents run the work
+
+### The main thread never edits files and never makes me wait; all work runs in subagents
+
+- **Why:** To keep the main context window from getting polluted. "The user should never be waiting on the main thread to do research or run tools." The thread I start in stays available for me to talk to.
+- **Since:** 2026-11-27
+
+### Each subagent gets the cheapest model and effort that can do its job, chosen by the main thread from what it finds available
+
+- **Why:** To "size the task for the right size model so we're not wasting money." "The main thread should know what models are available to it. I don't want to maintain a list." Even a one-line change goes to a subagent: one on "something like haiku for a one line change should not take long or is not much of a ceremony."
+- **Since:** 2026-11-27
+
+### Subagents' questions come to me through the main thread, and my answer goes back to the same subagent
+
+- **Why:** The main thread is my one place to talk to the agents. Resuming the same worker rather than starting a fresh one: not stated yet.
+- **Since:** 2026-11-27
+
+### Conversations with me stay in the main thread
+
+- **Why:** not stated yet. I chose this for the playback, grilling and design questions when told a subagent can't hold a conversation with me in Claude Code or Codex.
+- **Since:** 2026-11-27
+
 ## How agents talk to me
 
 ### Agents keep replies short

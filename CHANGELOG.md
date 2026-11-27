@@ -2,6 +2,10 @@
 
 The version of this skill stack, and what changed in each release. See [`AGENTS.md`](AGENTS.md) for how it's kept up to date and how a release is cut.
 
+## Unreleased
+
+- intent: runs as a director. The main thread talks with you and never edits files or makes you wait on research or tools. Every piece of work goes to a background subagent on the smallest model and effort it finds available that can do the job. A subagent's questions come to you through the main thread, and your answer goes back to the same subagent.
+
 ## 0.4.2 - 2026-11-17
 
 - update-skills: diffs each skill from the upstream sha in its upstream comment, so the diff still works after a subtree pull was squash-merged.
