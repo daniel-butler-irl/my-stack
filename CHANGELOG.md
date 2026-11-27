@@ -29,6 +29,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - intent: briefs the first worker with research questions about how things work today, and keeps the change you want out of that brief so the research stays objective.
 - to-tickets: splits each ticket's acceptance criteria into automated verification and manual verification in the real app, and the agent building the ticket runs both.
 - to-spec: reviews the spec once before publishing it, to make it shorter and more visual.
+- wayfinder: reviews each map body and resolution comment once before posting it, to make it shorter and more visual.
 
 ## 0.5.0 - 2026-11-27
 
