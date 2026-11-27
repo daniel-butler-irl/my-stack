@@ -19,6 +19,8 @@ Write comments only from the keep list: legal or license headers, doc comments t
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
+Verify against the real artifact: run the feature, read the actual value, inspect the diff. A self-report or "it compiles" isn't verification. Give each check a verdict of VERIFIED, NOT VERIFIED or INCONCLUSIVE; INCONCLUSIVE is never a pass.
+
 Once the tests pass, commit the work in `feat:` or `fix:` commits. Then, before the review, run the Right step:
 
 1. Subtract what the new code left dead or redundant.
