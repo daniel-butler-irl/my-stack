@@ -62,12 +62,12 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 
 ### Subagents' questions come to me through the main thread, and my answer goes back to the same subagent
 
-- **Why:** The main thread is my one place to talk to the agents. Resuming the same worker rather than starting a fresh one: not stated yet.
+- **Why:** The main thread is my one place to talk to the agents. The same worker gets the answer because it "already has the context and is just waiting on guidance. We do not want a fresh worker starting fresh to complete a task."
 - **Since:** 2026-11-27
 
 ### Conversations with me stay in the main thread
 
-- **Why:** not stated yet. I chose this for the playback, grilling and design questions when told a subagent can't hold a conversation with me in Claude Code or Codex.
+- **Why:** "The main thread is a single point of contact for the user so they do not need the cognitive load of switching between lots of agents." This covers the playback, grilling and design questions.
 - **Since:** 2026-11-27
 
 ## How agents talk to me
