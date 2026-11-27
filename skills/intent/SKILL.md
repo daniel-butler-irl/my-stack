@@ -134,7 +134,7 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 | Kick ideas around, explore options or see what's out there: there's no intent yet, just an area | Use `brainstorm` instead of sizing. If I want to carry on from what it records, that record is the intent. |
 | Stress-test a plan or idea, with nothing to build yet | Use `grill-with-docs`, or `grilling` when there's no repo to keep docs in. |
 | Improve a module's design, find a seam, make code easier to test | Use `codebase-design` to design the change, then do it at its size. |
-| Restructure code without changing what it does: a refactor | Use `codebase-design` to design the change, then do it at its size, with one commit per phase. |
+| Restructure code without changing what it does: a refactor | Use `refactor` at its size, with `codebase-design` for the target shape. |
 | Find out what a change could break outside its diff, or check a small diff I don't trust | Use `blast-radius`. |
 | Stop agents repeating a mistake I keep correcting in this repo | Use `correct`. |
 | Add, check or remove quality gates or agent hooks (CRAP, duplication, mutation, leftovers, comments, behaviour guards) | Use `gates`. It recommends first and sets up only what I approve, so it doesn't need sizing. |

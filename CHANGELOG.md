@@ -9,6 +9,8 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - intent: states what done looks like as a check you can run or see before the work starts, and never loosens it to call the work finished.
 - implement: verifies against the real artifact rather than a self-report or "it compiles", and gives each check a verdict of VERIFIED, NOT VERIFIED or INCONCLUSIVE, where INCONCLUSIVE is never a pass.
 - implement-spec: the merger runs the full test suite on the integration branch after each merge, and no ticket starts from it until it's green.
+- refactor: new skill. Restructures code without changing what it does: pins the behaviour first, brings you the target shape before moving code when it changes an interface or seam, subtracts before adding, migrates every caller and deletes the old API in the same wave, proves the behaviour unchanged on the real program, and reverts anything that doesn't make the code easier to read.
+- intent: routes refactors to `refactor`, with `codebase-design` for the target shape.
 
 ## 0.5.0 - 2026-11-27
 
