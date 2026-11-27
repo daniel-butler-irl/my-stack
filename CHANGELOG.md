@@ -22,6 +22,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - intent: routes testing whether a skill or prompt change changes agent behaviour, before releasing it, to `skill-eval`.
 - code-review: labels each Standards and Spec finding blocker, should or nit, treats a reviewer that times out or returns nothing as not passed, and adds a fix loop: fix blockers and shoulds, decline nits with a reason as follow-ups, prefer fixes that delete or narrow code, and stop after 3 rounds (5 for security, auth, data loss or concurrency), with later rounds reviewing only changed code and open findings.
 - babysit-pr: new skill. Takes an open PR through CI and review to ready and stops there, never merging: waits with its `pr-wait` watcher, acts only on checks and comments newer than the latest push, checks each bot finding against the source, attributes and secret-checks every comment it posts, rebases only the PR's own branch with a pinned `--force-with-lease`, and reports `BLOCKED` for anything that's yours to decide.
+- modernize: new skill. Brings an old PR up to date by first deciding MODERNIZE, REWORK or CLOSE from what changed on its base, then for MODERNIZE rebases it, checks the result with `git range-diff`, and pushes with `--force-with-lease` pinned to the pre-rebase head. A REWORK you didn't ask for and any CLOSE come back to you as `BLOCKED`; it never closes or merges the PR.
 
 ## 0.5.0 - 2026-11-27
 
