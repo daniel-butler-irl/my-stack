@@ -15,6 +15,8 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - perf: new skill. Makes code faster or leaner with every change tied to a measurement, either as a one-off fix (baseline, the performance mantras cheapest first, fix, post-fix measurement) or as a hillclimb (frozen harness, a stop predicate with a target and a minimum number of attempts, one change per attempt kept or reverted, and a decision log kept out of commits).
 - intent: routes something slow, or a sustained metric improvement, to `perf`, and vets any measured number with `benchmark-checklist` before reporting or acting on it.
 - diagnosing-bugs: for a performance regression, vets every number with `benchmark-checklist` and chooses the fix with `perf`.
+- create-verification-skill: new skill. Generates a project-local `verify-<app>` skill that launches and drives the repo's real app, captures evidence and seeds a feature map, then runs it once to prove it works.
+- maintain-verification-skill: new skill. Checks every feature in a `verify-<app>` skill's map against the source and the live app, and ships at most one PR of proven corrections.
 
 ## 0.5.0 - 2026-11-27
 
