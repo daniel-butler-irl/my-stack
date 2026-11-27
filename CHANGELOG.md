@@ -7,7 +7,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - diagnosing-bugs: commits the failing regression test before the fix, leaves out "might help" changes with no evidence behind them, and reverts what each refuted hypothesis motivated.
 - five-whys: when two or more fixes sharing one premise have failed, writes the premise down and tests it before proposing another fix.
 - intent: states what done looks like as a check you can run or see before the work starts, and never loosens it to call the work finished.
-- implement: verifies against the real artifact rather than a self-report or "it compiles", and gives each check a verdict of VERIFIED, NOT VERIFIED or INCONCLUSIVE, where INCONCLUSIVE is never a pass.
+- implement: verifies against the real artifact rather than a self-report or "it compiles", and gives each check a verdict of VERIFIED, NOT VERIFIED or INCONCLUSIVE, where INCONCLUSIVE is never a pass. When the repo has a `verify-<app>` skill and the change reaches a feature in its map, proves that feature in the real app with it.
 - implement-spec: the merger runs the full test suite on the integration branch after each merge, and no ticket starts from it until it's green.
 - refactor: new skill. Restructures code without changing what it does: pins the behaviour first, brings you the target shape before moving code when it changes an interface or seam, subtracts before adding, migrates every caller and deletes the old API in the same wave, proves the behaviour unchanged on the real program, and reverts anything that doesn't make the code easier to read.
 - intent: routes refactors to `refactor`, with `codebase-design` for the target shape.

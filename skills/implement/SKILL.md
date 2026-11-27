@@ -21,6 +21,8 @@ Run typechecking regularly, single test files regularly, and the full test suite
 
 Verify against the real artifact: run the feature, read the actual value, inspect the diff. A self-report or "it compiles" isn't verification. Give each check a verdict of VERIFIED, NOT VERIFIED or INCONCLUSIVE; INCONCLUSIVE is never a pass.
 
+If the repo has a `verify-<app>` skill and the change reaches a feature in its map, prove that feature in the real app with that skill.
+
 Once the tests pass, commit the work in `feat:` or `fix:` commits. Then, before the review, run the Right step:
 
 1. Subtract what the new code left dead or redundant.
