@@ -27,6 +27,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - intent: leads every reply to you (playback, parked decisions, answers, reports, finish) with the smallest picture that makes the point, picked from `pr`'s Summary menu, with a table for options and an HTML page shown in the harness's preview for UI or anything too dense for a text diagram.
 - grilling: shows a question's choices as pictures or a table when they differ in shape, so `grill-with-docs` does too.
 - intent: briefs the first worker with research questions about how things work today, and keeps the change you want out of that brief so the research stays objective.
+- to-tickets: splits each ticket's acceptance criteria into automated verification and manual verification in the real app, and the agent building the ticket runs both.
 
 ## 0.5.0 - 2026-11-27
 

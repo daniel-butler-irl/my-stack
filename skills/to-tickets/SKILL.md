@@ -40,6 +40,8 @@ When a slice is the same mechanical edit repeated across many places, its first 
 
 Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
 
+Split each ticket's acceptance criteria into **Automated verification** (checks a test or command runs, using the repo's real commands) and **Manual verification** (checks made by driving the real app, with the repo's `verify-<app>` skill if it has one). The agent that builds the ticket runs both.
+
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
 
 ### 4. Quiz the user
@@ -79,7 +81,12 @@ Do NOT close or modify any parent issue.
 
 **Status:** ready-for-agent
 
+**Automated verification:**
+
 - [ ] Acceptance criterion 1
+
+**Manual verification:**
+
 - [ ] Acceptance criterion 2
 
 </local-ticket-template>
@@ -96,7 +103,12 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 
 ## Acceptance criteria
 
+### Automated verification
+
 - [ ] Criterion 1
+
+### Manual verification
+
 - [ ] Criterion 2
 
 ## Blocked by
