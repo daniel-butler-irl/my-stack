@@ -89,6 +89,13 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 - **Why:** Agents litter code with comments, and those comments send later agents off in the wrong direction. "I want to ensure that we have something that stops the agents writing comments in the code." I chose pstack's keep list (legal headers, public API docs, behaviour forced by something external, issue or RFC links) over allowing any why-comment.
 - **Since:** 2026-11-16
 
+## Implementation and verification
+
+### Verification means hard gates and checking the actual application
+
+- **Why:** not stated yet. In my words: "hard gates and verification of that actual application".
+- **Since:** 2026-11-17
+
 ## Superseded
 
 Nothing yet.
