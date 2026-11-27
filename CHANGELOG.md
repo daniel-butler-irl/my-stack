@@ -4,7 +4,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
-- diagnosing-bugs: commits the failing regression test before the fix, leaves out "might help" changes with no evidence behind them, and reverts what each refuted hypothesis motivated.
+- diagnosing-bugs: commits the failing regression test before the fix (or, where the team squashes, lands them together with the failing-then-passing run in the PR's Evidence section), leaves out "might help" changes with no evidence behind them, and reverts what each refuted hypothesis motivated.
 - five-whys: when two or more fixes sharing one premise have failed, writes the premise down and tests it before proposing another fix.
 - intent: states what done looks like as a check you can run or see before the work starts, and never loosens it to call the work finished.
 - implement: verifies against the real artifact rather than a self-report or "it compiles", and gives each check a verdict of VERIFIED, NOT VERIFIED or INCONCLUSIVE, where INCONCLUSIVE is never a pass. When the repo has a `verify-<app>` skill and the change reaches a feature in its map, proves that feature in the real app with it.

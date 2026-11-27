@@ -126,7 +126,7 @@ If a correct seam exists:
 
 1. Turn the minimised repro into a failing test at that seam.
 2. Watch it fail. If you forced the red by mutating code or a fixture, `diff` against a pristine copy to prove the mutation landed before you trust it.
-3. Commit the failing test on its own, so it lands before the fix in git history.
+3. Commit the failing test on its own, so it lands before the fix in git history. That only works if commits reach the base branch intact. If the team squashes, land the test and fix together and put the failing-then-passing run in the PR's Evidence section (see `pr`).
 4. Apply the fix.
 5. Watch it pass.
 6. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
