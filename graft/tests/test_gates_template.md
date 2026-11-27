@@ -1,0 +1,43 @@
+# tests/test_gates_template.py
+
+- git · function · L20-L21 — def git(cwd: Path, *args: str) -> str
+- executable · function · L24-L26 — def executable(path: Path, text: str) -> None
+- GateRepo · class · L29-L55 — class GateRepo
+- __init__ · method · L30-L43 — def __init__(self, root: Path, main_text: str = "score parse 5\n")
+- adapter · method · L45-L46 — def adapter(self, name: str, text: str = SCORES_ADAPTER) -> None
+- run · method · L48-L55 — def run(self, *args: str, env: dict | None = None) -> subprocess.CompletedProcess
+- Ratchet · class · L58-L116 — class Ratchet(unittest.TestCase)
+- setUp · method · L59-L62 — def setUp(self)
+- tearDown · method · L64-L65 — def tearDown(self)
+- test_cases · method · L67-L80 — def test_cases(self)
+- test_untracked_new_file_is_checked · method · L82-L86 — def test_untracked_new_file_is_checked(self)
+- test_non_ascii_file_name_is_checked · method · L88-L91 — def test_non_ascii_file_name_is_checked(self)
+- test_nothing_changed_passes · method · L93-L96 — def test_nothing_changed_passes(self)
+- test_committed_change_on_branch_is_checked · method · L98-L101 — def test_committed_change_on_branch_is_checked(self)
+- test_threshold_override · method · L103-L106 — def test_threshold_override(self)
+- test_existing_score_over_the_threshold_only_ratchets · method · L108-L111 — def test_existing_score_over_the_threshold_only_ratchets(self)
+- test_worktree_is_cleaned_up · method · L113-L116 — def test_worktree_is_cleaned_up(self)
+- Selection · class · L119-L147 — class Selection(unittest.TestCase)
+- setUp · method · L120-L125 — def setUp(self)
+- tearDown · method · L127-L128 — def tearDown(self)
+- test_only_runs_the_named_gates · method · L130-L133 — def test_only_runs_the_named_gates(self)
+- test_all_gates_run_by_default · method · L135-L138 — def test_all_gates_run_by_default(self)
+- test_unknown_gate_is_a_usage_error · method · L140-L141 — def test_unknown_gate_is_a_usage_error(self)
+- test_adapter_that_crashes_blocks · method · L143-L147 — def test_adapter_that_crashes_blocks(self)
+- Leftovers · class · L150-L177 — class Leftovers(unittest.TestCase)
+- setUp · method · L151-L154 — def setUp(self)
+- tearDown · method · L156-L157 — def tearDown(self)
+- test_cases · method · L159-L177 — def test_cases(self)
+- CommentCheck · class · L180-L267 — class CommentCheck(unittest.TestCase)
+- setUp · method · L189-L198 — def setUp(self)
+- tearDown · method · L200-L201 — def tearDown(self)
+- check · method · L203-L206 — def check(self, *paths: str) -> subprocess.CompletedProcess
+- test_added_lines · method · L208-L238 — def test_added_lines(self)
+- test_new_file_header_is_kept_but_body_comments_are_not · method · L240-L245 — def test_new_file_header_is_kept_but_body_comments_are_not(self)
+- test_new_file_leading_comment_that_is_not_legal_is_flagged · method · L247-L249 — def test_new_file_leading_comment_that_is_not_legal_is_flagged(self)
+- test_repo_without_commits_checks_whole_files · method · L251-L260 — def test_repo_without_commits_checks_whole_files(self)
+- test_no_arguments_checks_every_uncommitted_file · method · L262-L264 — def test_no_arguments_checks_every_uncommitted_file(self)
+- test_missing_file_passes · method · L266-L267 — def test_missing_file_passes(self)
+- UncleBobAdapters · class · L270-L343 — class UncleBobAdapters(unittest.TestCase)
+- test_adapters_turn_snapshots_into_scores · method · L307-L330 — def test_adapters_turn_snapshots_into_scores(self)
+- test_dry_passes_the_gate_threshold_to_dryer · method · L332-L343 — def test_dry_passes_the_gate_threshold_to_dryer(self)
