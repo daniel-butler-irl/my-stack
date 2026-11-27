@@ -126,9 +126,12 @@ If a correct seam exists:
 
 1. Turn the minimised repro into a failing test at that seam.
 2. Watch it fail. If you forced the red by mutating code or a fixture, `diff` against a pristine copy to prove the mutation landed before you trust it.
-3. Apply the fix.
-4. Watch it pass.
-5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
+3. Commit the failing test on its own, so it lands before the fix in git history.
+4. Apply the fix.
+5. Watch it pass.
+6. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
+
+Ship only the change the evidence justifies. A change that "might help", with no evidence behind it, is a hypothesis, not a fix: leave it out. When evidence refutes a hypothesis, revert everything it motivated.
 
 ## Phase 6: Cleanup
 
@@ -136,6 +139,7 @@ Required before declaring done:
 
 - [ ] Original repro no longer reproduces (re-run the Phase 1 loop)
 - [ ] Regression test passes (or absence of seam is documented)
+- [ ] Every change a refuted hypothesis motivated is reverted
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
 - [ ] The hypothesis that turned out correct is stated in the commit / PR message, so the next debugger learns
