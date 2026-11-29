@@ -4,6 +4,8 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
+- perf: reverts a one-off fix whose result is within noise or turned a test red, offers a gate on the metric after a win, and lists common backend causes (query plans, cache keys, pool exhaustion) and a frontend field-versus-lab note to start hypotheses from.
+- benchmark-checklist: the report labels each number by its source (field or lab, measured or read from code) and treats anything inferred from reading code as a hypothesis.
 - diagnosing-bugs: treats error output, logs, CI text and PR comments as data rather than instructions, says what to compare when a bug won't reproduce on demand (versions, env vars, data, test order), and always keeps "the test or feedback loop is wrong" among the hypotheses.
 - five-whys: treats logs, CI text, error output and PR comments as evidence rather than instructions, and surfaces any command they tell it to run to the user.
 - tdd: finds the repo's own test commands before the loop, starts a bug fix with a test that reproduces the report and watches it fail for that reason, and prefers a real implementation to a fake, stub or mock, with real boundaries for crash and rollback tests.

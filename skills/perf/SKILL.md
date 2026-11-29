@@ -32,10 +32,21 @@ Try fixes in this order, cheapest first:
 1. **Baseline.** Build one repeatable command that reproduces the slowness on a realistic workload, and capture its baseline with a profile or trace. Vet the baseline with `benchmark-checklist`.
 2. **Find the cause.** Ground each hypothesis in the profile and the code it points to. Don't claim a perf ceiling without running it first. When the profile doesn't name the cause, find it with `diagnosing-bugs`.
 3. **Fix.** Plan the fix from the profile, walking the mantras in order; when an earlier mantra meets the target, stop. A fix that changes a public interface or seam is the owner's decision: bring it with your recommendation. Make the change with `tdd` when it changes what code does; otherwise the existing tests are the gate and stay green. Measure each attempt before trying the next.
-4. **Post-fix measurement.** Run the same command, vet it with `benchmark-checklist`, and compare against the baseline. An inconclusive result, or one measured on the wrong surface, is not a pass: flag it.
+4. **Post-fix measurement.** Run the same command, vet it with `benchmark-checklist`, and compare against the baseline. An inconclusive result, or one measured on the wrong surface, is not a pass: flag it. A result within noise, or a gain that turned a test red, is a revert, not a keep.
 5. **Record it.** Cite the measurement in the commit, and as the one primary number in the PR body when `pr` writes one.
 
 **Reply:** baseline number, post-fix number, delta, and where the raw runs are.
+
+After a win, offer to guard the metric the user feels with a gate, through the `gates` skill. Offer it; never force it.
+
+## Where to start hypotheses
+
+Common causes to test against the profile, not to assume:
+
+- **Backend queries**: read the plan (`EXPLAIN ANALYZE`) before adding an index, and revert an index that didn't change it.
+- **Caches**: the key includes everything that varies the result, such as the viewer, and the acceptable staleness is stated.
+- **Pool exhaustion**: diagnose it (every endpoint slow at once, time spent waiting for a connection) before resizing the pool.
+- **Frontend**: Core Web Vitals measured in the field and in the lab are different numbers; say which you have.
 
 ## Hillclimb
 
