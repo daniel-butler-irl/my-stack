@@ -343,6 +343,101 @@ exit 3
             self.assertIn("--threshold 0.7", (Path(tmp) / ".metrics" / "dryer-args").read_text())
 
 
+class Weakened(unittest.TestCase):
+    BASE = {
+        "app.py": "x = 1\n",
+        "setup.cfg": "fail_under = 90\nmax-warnings 0\nretries = 5\n",
+        "tests/test_app.py": "def test_a():\n    assert f() == 1\n    assert g() == 2\n",
+        "tests/test_old.py": "def test_b():\n    assert h()\n",
+    }
+    GONE = None
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.repo = GateRepo(Path(self.tmp.name).resolve())
+        self.repo.adapter("crap")
+        shutil.copy(TEMPLATE / "gates.d" / "weakened", self.repo.root / "scripts" / "gates.d" / "weakened")
+        root = self.repo.root
+        (root / "tests").mkdir()
+        for name, text in self.BASE.items():
+            (root / name).write_text(text)
+        git(root, "add", *self.BASE)
+        git(root, "commit", "-q", "-m", "base files")
+        git(root, "branch", "-f", "main", "HEAD")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def apply(self, edits: dict) -> subprocess.CompletedProcess:
+        for name, text in edits.items():
+            path = self.repo.root / name
+            if text is None:
+                path.unlink()
+            else:
+                path.write_text(text)
+        return self.repo.run("--changed", "--only", "weakened")
+
+    def test_added_lines(self):
+        skips = [
+            "describe.skip('x', f)", "it.skip('x', f)", "xit('x', f)", "xdescribe('x', f)", "it.only('x', f)",
+            "@pytest.mark.skip", "pytest.skip('no')", "t.Skip('no')", "#[ignore]", "@Disabled", "@unittest.skip('no')",
+        ]
+        suppressions = [
+            "// @ts-ignore", "// @ts-expect-error", "// @ts-nocheck", "// eslint-disable-next-line", "import os  # noqa",
+            "x = f()  # type: ignore", "if x:  # pragma: no cover", "/* istanbul ignore next */", "/* c8 ignore next */",
+            "// Stryker disable next-line", "// nosemgrep", "key = 'k'  // gitleaks:allow", "//nolint:errcheck",
+        ]
+        cases = [(line, 2) for line in skips + suppressions] + [
+            ("@ts-ignore (#42)", 0),
+            ("@pytest.mark.skip  # (https://example.com/issues/1)", 0),
+            ("exit(1)", 0),
+            ("skipped = 1", 0),
+            ("y = 2", 0),
+        ]
+        for line, expected in cases:
+            with self.subTest(line):
+                result = self.apply({"app.py": self.BASE["app.py"] + line + "\n"})
+                self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+                git(self.repo.root, "checkout", "-q", "--", "app.py")
+
+    def test_new_file_is_scanned_whole(self):
+        result = self.apply({"tests/test_new.py": "@pytest.mark.skip\ndef test_n():\n    pass\n"})
+        self.assertEqual(result.returncode, 2, result.stdout)
+
+    def test_test_file_changes(self):
+        two = self.BASE["tests/test_app.py"]
+        cases = [
+            ("test file deleted", {"tests/test_old.py": None}, 2),
+            ("non-test file deleted", {"app.py": None}, 0),
+            ("assertion removed", {"tests/test_app.py": "def test_a():\n    assert f() == 1\n"}, 2),
+            ("assertion reworded", {"tests/test_app.py": two.replace("g() == 2", "g() == 3")}, 0),
+            ("assertion added", {"tests/test_app.py": two + "    assert k()\n"}, 0),
+            ("non-assertion line removed", {"tests/test_app.py": "def test_a():\n    assert f() == 1\n    assert g() == 2\n"}, 0),
+        ]
+        for name, edits, expected in cases:
+            with self.subTest(name):
+                result = self.apply(edits)
+                self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+                git(self.repo.root, "checkout", "-q", "--", ".")
+
+    def test_lowered_thresholds(self):
+        cases = [
+            ("fail_under lowered", "fail_under = 80\nmax-warnings 0\nretries = 5\n", 2),
+            ("fail_under raised", "fail_under = 95\nmax-warnings 0\nretries = 5\n", 0),
+            ("max-warnings raised", "fail_under = 90\nmax-warnings 10\nretries = 5\n", 2),
+            ("unrelated number lowered", "fail_under = 90\nmax-warnings 0\nretries = 3\n", 0),
+        ]
+        for name, text, expected in cases:
+            with self.subTest(name):
+                result = self.apply({"setup.cfg": text})
+                self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+                git(self.repo.root, "checkout", "-q", "--", "setup.cfg")
+
+    def test_report_names_the_file_and_line(self):
+        result = self.apply({"app.py": "x = 1\nimport os  # noqa\n"})
+        self.assertIn("app.py: import os  # noqa", result.stdout)
+
+
 class Deletions(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
