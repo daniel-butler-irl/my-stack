@@ -86,6 +86,8 @@ Size from what you found, not from how short the intent is. When it sits between
 
 If the intent is clear but you can't size it from the code, ask one round of questions in `grilling`'s format, only about what changes how you'll do the work.
 
+Once you've picked the size, read its route, and any `kinds/` file that **By kind** in step 5 points this intent to, before the playback, so **How** names the skills they use: `sizes/small.md`, `sizes/medium.md`, `sizes/large.md` or `sizes/huge.md`. When it sits between two sizes, read both.
+
 ## 4. Check you've understood
 
 Before you do anything, play it back to me and wait for my answer. Keep each field to one or two lines, and link the issue or spec for the detail instead of restating it:
@@ -107,26 +109,7 @@ The routes below cover the usual intents; they aren't the full list. For anythin
 
 The routes label each step with its phase: Work, Right or Practice.
 
-- **Small**: send it to a worker now. No spec, no tickets, and no Right step: Work, then Practice.
-  - If it changes what code does, use `tdd`.
-  - Anything else (docs, a README, comments, copy, config that no test covers) has no behaviour to test: make the change, then check it the way that kind of change is checked, such as links resolving, the page rendering, or the repo's linters passing.
-  - If it turns out to be bigger than it looked, stop and size it again.
-- **Medium**: settle the decisions, then build it.
-  1. *Work:* use `grill-with-docs`. Skip what you already settled in **Understand it**. It's done when every open decision from the playback has my answer, and `domain-modeling` has recorded the ones it keeps as glossary entries or ADRs.
-  2. *Work:* when we've reached a shared understanding, check the size again. If it won't fit in one session after all, carry on with **Large** from `to-spec`.
-  3. *Work:* build it, with `tdd` if it changes what code does, directly if it doesn't.
-  4. *Right:* if it changed what code does, run `implement`'s Right step on it.
-  5. *Right:* if the repo has a `verify-<app>` skill and the change reaches a feature in its map, use it to prove that feature in the real app.
-  6. *Right:* use `code-review`. With no issue to review against, give it the outcome we agreed, in a few lines, as the spec. Fix what it finds as its **Fixing findings** step says, except a fix that would change an interface or seam: bring that to me as a suggestion.
-  7. *Right:* if the diff reaches beyond what you can see, or I said I don't trust it, use `blast-radius`.
-  8. *Practice:* commit each phase separately, as `implement` does.
-- **Large**: settle the decisions, plan the build, then build it.
-  1. *Work:* use `grill-with-docs`, picking up from anything settled in **Understand it**. It's done as in **Medium**.
-  2. *Work:* use `to-spec`, then `to-tickets`. Keep these in the same session as the grilling, so the spec and tickets come from the conversation itself, not a summary of it.
-  3. *Work, Right and Practice:* use `implement-spec` to build the tickets.
-- **Huge**: chart it, then work the map.
-  1. Use `wayfinder` to chart the map. This session ends there: each ticket after it gets its own session, started with `/intent <map>`.
-  2. When the map is clear, the work carries on as **Large** from `to-spec`.
+Check **By kind** below first. Once I've said yes to the playback, follow the route for the size we agreed (`sizes/<size>.md`).
 
 ### By kind
 
@@ -134,14 +117,14 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 
 | The intent is to... | Do this |
 | --- | --- |
-| Understand something: explain how a service or workflow works, why the code does something, where something lives | Answer it without changing anything. Use `how` for how it works or where something should live, and `why` for why it was built this way. See **Answers**. |
+| Understand something: explain how a service or workflow works, why the code does something, where something lives | Answer it without changing anything. Use `how` for how it works or where something should live, and `why` for why it was built this way. Read `kinds/answers.md` before the playback. |
 | Fix something broken, throwing or failing, or find out why something went wrong, when the cause isn't known | Use `five-whys` before sizing anything, then `diagnosing-bugs` for any cause it needs reproduced. |
 | Make something slow faster or leaner, or push a metric toward a target over many attempts | Use `perf`: its one-off fix for something slow, its hillclimb for a sustained improvement. |
 | Report or act on a measured number: a speedup, a regression, a benchmark, a choice between options | Vet it with `benchmark-checklist` first. |
-| Check, test or audit something and report on it | Do the checking, and write a report: what was covered, what passed, and each finding with its evidence (steps, output, screenshots). See **Reports**. |
+| Check, test or audit something and report on it | Do the checking, and write a report: what was covered, what passed, and each finding with its evidence (steps, output, screenshots). Read `kinds/reports.md` before the playback. |
 | Prove a report or a change in the real app, when the repo has no scripted way to launch and drive it | Use `create-verification-skill` first. |
 | Bring a repo's `verify-<app>` skill back in line with the app, when its feature map has drifted | Use `maintain-verification-skill`. |
-| Note something to do later, not now | Open one issue for it. See **Issues**. |
+| Note something to do later, not now | Open one issue for it. Read `kinds/issues.md` first. |
 | Kick ideas around, explore options or see what's out there: there's no intent yet, just an area | Use `brainstorm` instead of sizing. If I want to carry on from what it records, that record is the intent. |
 | Stress-test a plan or idea, with nothing to build yet | Use `grill-with-docs`, or `grilling` when there's no repo to keep docs in. |
 | Improve a module's design, find a seam, make code easier to test | Use `codebase-design` to design the change, then do it at its size. |
@@ -159,35 +142,7 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 | Look back on a session to improve the setup | Use `retro`. |
 | Pull upstream changes into my skill stack | Use `update-skills`. |
 
-### Answers
-
-An answer explains things; it doesn't change them.
-
-- Make sure you know what I'm asking about. "The workflow for service y" could mean what the service does step by step, or how it's built, run and deployed. If it could mean either, ask in the playback.
-- Trace it through the code end to end; don't answer from file names or docs alone. Check docs and comments against the code, and say where they disagree.
-- Split a big trace by area, and run the areas in parallel subagents.
-- Use the project's own terms from `GLOSSARY.md`. Show flows as in **Show, don't tell**. Point to the code with `file:line` so I can follow it.
-- Say what you couldn't confirm, and what you only inferred.
-- Answer in the conversation. If it's worth keeping, ask whether to save it as a doc in the repo. If the answer shows work to do, say so and ask whether to do it.
-
-### Reports
-
-A report checks things; it doesn't change them.
-
-- Find how the project runs and how it's already tested before you build anything new. Use its own tools first: its `verify-<app>` skill if it has one, then its e2e suite, its scripts, its dev server. Drive a browser with the project's e2e tool, or Playwright if it has none.
-- Split a big check by area, and run the areas in parallel subagents.
-- Don't fix what you find. Each finding goes in the report, and at the end you ask me which to open as issues.
-- Save the report as a Markdown file where the repo keeps such notes, with screenshots beside it. Give me the summary and the path.
-
-### Issues
-
-Issues live on the tracker set up in `docs/agents/issue-tracker.md`. To open one, follow its "publish to the issue tracker" section.
-
-- **Small** and **Medium** work don't need one. The commit and the PR are the record. If I gave you an issue, close it the way the tracker doc says when the work lands.
-- **Large** work gets its issues from `to-spec` and `to-tickets`, and **Huge** work from `wayfinder`. Don't open them by hand.
-- **To note something for later**, whether I ask or you find work outside the current intent, open one issue: the problem in a sentence or two, what done looks like, and your guess at its size. Ask me first when you found it yourself. Then go back to what you were doing.
-
-`to-spec`, `to-tickets`, `wayfinder`, `implement-spec`, `code-review` and opening an issue all use the issue tracker. If `docs/agents/issue-tracker.md` doesn't exist when you reach one of them, use `setup-matt-pocock-skills` first, then carry on.
+Read `kinds/issues.md` as soon as an issue comes into the work, before the playback when it's there from the start: I gave you one, you'd open one, or the route uses `to-spec`, `to-tickets`, `wayfinder`, `implement-spec` or `code-review`.
 
 ## 6. Finish
 
