@@ -38,7 +38,7 @@ Break the work into **tracer bullet** tickets.
 
 When a slice is the same mechanical edit repeated across many places, its first ticket is the **lever**: a script or codemod that does the edit, proven on one hand-done instance.
 
-Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
+Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately. Within what the edges allow, put the high-risk or uncertain tickets first, so a bad assumption fails early.
 
 Split each ticket's acceptance criteria into **Automated verification** (checks a test or command runs, using the repo's real commands) and **Manual verification** (checks made by driving the real app, with the repo's `verify-<app>` skill if it has one). The agent that builds the ticket runs both.
 
@@ -57,6 +57,8 @@ Ask the user:
 - Does the granularity feel right? (too coarse / too fine)
 - Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
 - Should any tickets be merged or split further?
+
+Suggest a split for a ticket with "and" in its title, acceptance criteria that don't fit in about three bullets, or a reach into two or more independent subsystems.
 
 Iterate until the user approves the breakdown.
 
