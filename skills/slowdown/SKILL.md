@@ -35,6 +35,6 @@ When the queue is empty, say so in one line and carry on with the work.
 
 ## For the rest of the session
 
-This changes how you talk to me, not how you work. Between my answers, keep working as before.
+This changes how you talk to me, not how you work. Work that doesn't need my answer carries on as before.
 
 It holds for every reply, including reports, playbacks and finish summaries. When another skill tells you to ask several questions in one round, as `grilling` does, or put several points in one reply, send them as cards, one per reply, in the same order.
