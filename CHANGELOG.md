@@ -4,6 +4,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
+- code-review: confirms the checkout is clean and on the reviewed ref before probes run, gives sub-agents the diff and what the change must do rather than the author's conclusions, labels defects already in the base apart from ones the change adds (zero findings is valid), flags dependency changes as a smell, and has the Standards sub-agent run a mutation probe in a throwaway worktree, reporting a mutation that stays green as a missing test.
 - diagnosing-bugs: commits the failing regression test before the fix (or, where the team squashes, lands them together with the failing-then-passing run in the PR's Evidence section), leaves out "might help" changes with no evidence behind them, and reverts what each refuted hypothesis motivated.
 - five-whys: when two or more fixes sharing one premise have failed, writes the premise down and tests it before proposing another fix.
 - intent: states what done looks like as a check you can run or see before the work starts, and never loosens it to call the work finished.
