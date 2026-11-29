@@ -35,6 +35,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - to-tickets: orders high-risk or uncertain tickets first within the blocking edges, and suggests a split for a ticket with "and" in its title, more than about three acceptance bullets, or two independent subsystems.
 - implement, implement-spec: report worthwhile fixes outside the ticket as "noticed but not touching" instead of fixing them; implement-spec settles a shared API contract before running its tickets in parallel and runs migrations and shared-state changes in sequence.
 - grilling: probes hollow best-practice answers, re-asks "whatever you think" as two concrete options, and stops to say something foundational is missing when it still can't predict answers after several rounds.
+- brainstorm: the record lists each kept idea's assumptions with how to test them, and what we're not doing and why.
 
 ## 0.5.0 - 2026-11-27
 
