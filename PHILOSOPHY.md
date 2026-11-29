@@ -36,9 +36,9 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 - **Why:** "The personal skill repo is my toolbox that I bring into enterprise environments, like a trades person that has their own custom tools and brings them on site. I believe developers now need these toolboxes that they bring and modify and hone over time in their working environments. That's why it's a personal skills repo. but it is for enterprise development work." "We don't need to say this is a stack for enterprise work. This is my toolbox. as a senior engineer." "The idea here is this is a toolbox for any engineering work I'm doing. So don't make assumptions on the work that I'm doing beforehand." Said when an agent suggested skipping frontend, accessibility, performance and browser skills unless I do UI work.
 - **Since:** 2026-11-27
 
-### Skills stand on their own; my personal CLAUDE.md isn't part of the stack
+### Skills stand on their own and carry every rule they need
 
-- **Why:** "That's not something that gets loaded with the skills. Pretty sure that file will be ignored by other repos using this skill set." Said after an agent judged vendored skills against rules in my global CLAUDE.md. The stack is judged against this file and the skills themselves; a rule that matters for the skills has to live in the stack.
+- **Why:** The skills are what travel into other repos. My own agent instruction files say how to work on the skills; they know about the skills, but the skills never know about them, and this file never points at them either.
 - **Since:** 2026-11-29
 
 ## Agents and design decisions
