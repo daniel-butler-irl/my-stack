@@ -42,7 +42,7 @@ Lead every reply to me (the playback, parked decisions, answers, reports, the fi
 The skills in this stack sit next to this one, at `../<name>/SKILL.md` from this file.
 
 - Skills you can call with the Skill tool, call that way.
-- Some skills are set so only I can start them by command (`disable-model-invocation: true`): `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder`, `implement`, `implement-spec`, `handoff`, `retro`, `setup-matt-pocock-skills`, `update-skills`, `blast-radius`, `correct`, `create-verification-skill`, `maintain-verification-skill`, `how` and `why`. Asking for my intent is asking for those too, when the work needs them. Follow its `SKILL.md` as if I had typed its command: here when it's a conversation with me, in a worker otherwise (see **Who does the work**).
+- Some skills are set so only I can start them by command (`disable-model-invocation: true`): `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder`, `implement`, `implement-spec`, `handoff`, `retro`, `setup-matt-pocock-skills`, `update-skills`, `blast-radius`, `correct`, `create-verification-skill`, `maintain-verification-skill`, `how`, `why` and `slowdown`. Asking for my intent is asking for those too, when the work needs them. Follow its `SKILL.md` as if I had typed its command: here when it's a conversation with me, in a worker otherwise (see **Who does the work**).
 - If you can't run a skill (you can't find its `SKILL.md`, it isn't installed, this harness won't let you, or it has to start in a fresh session), say so and why. Give me the exact command to paste, with its argument, in its own code block, and stop there. Don't fake the skill's work from memory.
 
 Either way, read a skill's `SKILL.md` before you use it. The summaries below are for orientation, and the skill wins when they disagree. If a skill exists that isn't in this file, use it when its `description` fits.
@@ -138,6 +138,7 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 | Carry on with a wayfinder map | Use `wayfinder` to work its next ticket. |
 | Build a spec that already has tickets | Use `implement-spec`. |
 | Build one ticket | If it's buildable as written (clear acceptance criteria, nothing left to decide), use `implement`. Tickets from `to-tickets` are. If it's a raw request with open decisions, size it like any other intent. |
+| Slow down, because I'm overwhelmed by how much you're showing me at once | Use `slowdown`, and keep to it for the rest of the session. |
 | Move the work to another harness, directory or person | Use `handoff`. |
 | Look back on a session to improve the setup | Use `retro`. |
 | Pull upstream changes into my skill stack | Use `update-skills`. |

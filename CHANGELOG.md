@@ -4,6 +4,8 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
+- slowdown: new skill. For when you're overwhelmed: for the rest of the session the agent shows the queue as a small map, then takes one question or point per reply, opens each with a plain line on what it touches, gives all the context for it in that reply even if it said it earlier, shows it with a picture, and waits for your answer before the next.
+- intent: routes feeling overwhelmed to `slowdown`.
 - babysit-pr, benchmark-checklist, blast-radius, correct, create-verification-skill, five-whys, how, maintain-verification-skill, perf, record-philosophy, refactor, unslop, why: each now has Codex metadata (`agents/openai.yaml`) with a display name and short description, and the command-only ones (blast-radius, correct, create-verification-skill, how, maintain-verification-skill, why) tell Codex not to invoke them on its own.
 - babysit-pr: `pr-wait`'s docstring describes the watcher it pairs with in harness-neutral terms instead of naming Claude Code's Monitor tool.
 - diagnosing-bugs: commits the failing regression test before the fix (or, where the team squashes, lands them together with the failing-then-passing run in the PR's Evidence section), leaves out "might help" changes with no evidence behind them, and reverts what each refuted hypothesis motivated.

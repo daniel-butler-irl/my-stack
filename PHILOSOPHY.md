@@ -92,6 +92,11 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 - **Why:** "I don't like when the agents present the user with a wall of text and I think that's what ShowMe is going to be trying to solve. It's trying to give a visual representation of what the agent is trying to get across as humans are able to visualize better than they can read walls of text. this keeps the chat engaging. and helps prevent rubber stamping from fatigue." I chose to borrow from Dex Horthy's show-me skill rather than add it: "I don't think we need to implement ShowMe. I do think though when talking to the user we should adopt some of the practices from ShowMe."
 - **Since:** 2026-11-27
 
+### When I'm overwhelmed, agents take one thing at a time and give all the context for it in the same reply
+
+- **Why:** Agents "ask a question without giving the context as it had given the context previously in the chat, which could be like many pages up that the user misses." So "slow down should do one thing at a time and give all the context for that thing, but it shouldn't present the user with a big wall of text. it should use diagrams and explain simply." Said when adding `slowdown`, for "when the user is feeling overwhelmed by the amount of information being presented".
+- **Since:** 2026-11-29
+
 ## Code quality
 
 ### Quality gates are recommended when a repo needs them, then enforced; they're never forced on every repo

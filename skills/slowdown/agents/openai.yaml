@@ -1,0 +1,5 @@
+interface:
+  display_name: "Slow down"
+  short_description: "Take things one at a time, with full context"
+policy:
+  allow_implicit_invocation: false
