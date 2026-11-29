@@ -34,7 +34,9 @@ When the shape of that interface is itself in question (how deep the module is, 
 
 ## Rules of the loop
 
+- **Find the repo's own test commands first.** Check wrapper scripts, CI config and how to run one test; never assume a default like `npm test`.
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
+- **A bug fix starts with a test that reproduces the report.** Run it and watch it fail for that reason before changing code.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Comments only from the keep list.** Legal or license headers, doc comments that define a public API contract, behaviour forced by something external we can't change (vendor, platform, protocol), and issue or RFC links. When unsure, leave it out.
 - **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.

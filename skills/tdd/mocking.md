@@ -7,6 +7,8 @@ Mock at **system boundaries** only:
 - Time/randomness
 - File system (sometimes)
 
+Prefer the simplest double that works, in this order: real implementation, fake, stub, mock.
+
 Don't mock:
 
 - Your own classes/modules
@@ -57,3 +59,5 @@ The SDK approach means:
 - No conditional logic in test setup
 - Easier to see which endpoints a test exercises
 - Type safety per endpoint
+
+Crash and rollback tests use the real boundary: an injected exception is not process termination, and a mocked transaction is not a rollback.
