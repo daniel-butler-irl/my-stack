@@ -65,6 +65,9 @@ When designing an interface, ask:
 - **The interface is the test surface.** Callers and tests cross the same seam. If you want to test *past* the interface, the module is probably the wrong shape.
 - **One adapter means a hypothetical seam. Two adapters means a real one.** Don't introduce a seam unless something actually varies across it.
 - **Make illegal states unrepresentable.** Suggest a data model where invalid combinations can't be written, rather than checks that catch them.
+- **Every observable behaviour becomes a contract** (Hyrum's law). Don't expose what you don't mean to commit to.
+- **Prefer adding to an interface over modifying it.**
+- **One error strategy per interface.**
 - **Parse outside data once, at the seam where it comes in.** Inside, trust the type.
 
 ## Designing for testability
