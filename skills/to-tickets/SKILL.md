@@ -33,6 +33,7 @@ Break the work into **tracer bullet** tickets.
 - A completed slice is demoable or verifiable on its own
 - Each slice is sized to fit in a single fresh context window
 - Any prefactoring should be done first
+- Split a ticket with "and" in its title, acceptance criteria that don't fit in about three bullets, or a reach into two or more independent subsystems
 
 </vertical-slice-rules>
 
@@ -57,8 +58,6 @@ Ask the user:
 - Does the granularity feel right? (too coarse / too fine)
 - Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
 - Should any tickets be merged or split further?
-
-Suggest a split for a ticket with "and" in its title, acceptance criteria that don't fit in about three bullets, or a reach into two or more independent subsystems.
 
 Iterate until the user approves the breakdown.
 

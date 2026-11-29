@@ -1,12 +1,12 @@
 # ADR Format
 
-ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
+By default ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
 
 Create the `docs/adr/` directory lazily: only when the first ADR is needed.
 
-If the repo already has ADRs, follow their location, numbering and headings instead of adding a second scheme, and flag conventions that conflict.
+If the repo already has ADRs, follow their location, numbering and headings instead of adding a second scheme, and tell the user about conventions that conflict.
 
-When a decision changes, write a new ADR that supersedes the old one. Never delete an ADR.
+When a decision changes, write a new ADR that supersedes the old one and mark the old one `superseded by ADR-NNNN`. Never delete an ADR.
 
 ## Template
 
@@ -28,7 +28,7 @@ Only include these when they add genuine value. Most ADRs won't need them.
 
 ## Numbering
 
-Scan `docs/adr/` for the highest existing number and increment by one.
+Scan the ADR directory for the highest existing number and increment by one.
 
 ## When to offer an ADR
 

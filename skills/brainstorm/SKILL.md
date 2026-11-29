@@ -67,7 +67,6 @@ If yes, write it up, short and visual like the rest:
 - the kept ideas, with their prior-art links and demos
 - what we killed, and why, in a line each
 - the assumptions the kept ideas bet on, each with how to test it
-- what we're not doing, and why, in a line each
 - open questions
 
 Save it where this repo is set up to keep such things:
