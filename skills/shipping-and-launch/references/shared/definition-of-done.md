@@ -32,7 +32,7 @@ Apply this to every change before declaring it done.
 - [ ] Changes are scoped to the task; no unrelated refactors snuck in
 - [ ] Linting and formatting pass
 
-The depth behind these items lives in `code-review` and `refactor` (reducing complexity without changing behavior).
+The depth behind these items lives in `code-review` and `refactor`.
 
 ### Integration
 - [ ] Change works with the rest of the system, not just in isolation
