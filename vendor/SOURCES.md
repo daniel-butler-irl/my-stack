@@ -10,6 +10,7 @@ Other people's skill repositories, vendored here as git subtrees for reference. 
 | tstack | https://github.com/t3dotgg/tstack | main |
 | mattpocock | https://github.com/mattpocock/skills | main |
 | ub-mode | https://github.com/unclebob/ub-mode | master |
+| addyosmani | https://github.com/addyosmani/agent-skills | main |
 
 Notes:
 
