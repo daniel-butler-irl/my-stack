@@ -10,6 +10,8 @@ metadata:
 ---
 <!-- upstream: vendor/mattpocock/skills/engineering/pr @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
 
+Before writing the body, look at the size of the diff. If it is over about 1000 changed lines, not counting vendored, generated or verbatim-copied files, say so, then either explain why it belongs together or propose a split before writing the body. This is a prompt, not a limit.
+
 Use this template for writing the PR body:
 
 ```markdown
