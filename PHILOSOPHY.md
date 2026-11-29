@@ -26,10 +26,20 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 - **Why:** "I trust uncle bob he is an industry veteran and I don't weigh his contributions on stars or repo age." Said when choosing Uncle Bob's crapper, dryer and mutator over older, better-known tools.
 - **Since:** 2026-11-16
 
+### Agents find out who wrote a skill, and weigh its ideas by the author's experience
+
+- **Why:** "Understand the authors of the skills and take that into account when trusting or dismissing ideas that they have. Not all engineers are equal." Said after an agent dismissed Addy Osmani's frontend skill as generic without checking that frontend, performance and accessibility are his field from over 14 years leading Chrome developer experience at Google.
+- **Since:** 2026-11-29
+
 ### This stack is my toolbox as a senior engineer
 
-- **Why:** "The personal skill repo is my toolbox that I bring into enterprise environments, like a trades person that has their own custom tools and brings them on site. I believe developers now need these toolboxes that they bring and modify and hone over time in their working environments. That's why it's a personal skills repo. but it is for enterprise development work." "We don't need to say this is a stack for enterprise work. This is my toolbox. as a senior engineer."
+- **Why:** "The personal skill repo is my toolbox that I bring into enterprise environments, like a trades person that has their own custom tools and brings them on site. I believe developers now need these toolboxes that they bring and modify and hone over time in their working environments. That's why it's a personal skills repo. but it is for enterprise development work." "We don't need to say this is a stack for enterprise work. This is my toolbox. as a senior engineer." "The idea here is this is a toolbox for any engineering work I'm doing. So don't make assumptions on the work that I'm doing beforehand." Said when an agent suggested skipping frontend, accessibility, performance and browser skills unless I do UI work.
 - **Since:** 2026-11-27
+
+### Skills stand on their own and carry every rule they need
+
+- **Why:** The skills are what travel into other repos. My own agent instruction files say how to work on the skills; they know about the skills, but the skills never know about them, and this file never points at them either.
+- **Since:** 2026-11-29
 
 ### When a skill comes from an upstream that works for a lot of engineers, I trust its size and shape
 

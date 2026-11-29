@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reads a hook event as JSON on stdin and exits 2 to block.
 
-  guard.py pre-tool   block edits under vendor/, --no-verify, and pushes to main
+  guard.py pre-tool   block vendor/ edits (except SOURCES.md), --no-verify, pushes to main
   guard.py post-tool  report comments an edit added outside the keep list
   guard.py stop       block the first attempt to finish while `release.py check-skills --base main` fails
 """
@@ -33,7 +33,7 @@ def repo_root(cwd: Path) -> Path | None:
 def under_vendor(path: str, cwd: Path) -> bool:
     root = repo_root(cwd) or cwd
     target = (cwd / path).resolve()
-    return target.is_relative_to(root / "vendor")
+    return target.is_relative_to(root / "vendor") and target != root / "vendor" / "SOURCES.md"
 
 
 def without_heredocs(command: str) -> str:
