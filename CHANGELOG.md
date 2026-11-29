@@ -9,6 +9,10 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - code-review: confirms the checkout is clean (untracked files included) and on the reviewed ref before probes run, and reviews a clean worktree of the ref or tells you if it isn't.
 - code-review: gives no sub-agent the PR description or the author's conclusions (the commit list is the exception), tells each to find issues or say none found, labels defects already in the base apart from ones the change adds, and flags dependency changes as a smell.
 - code-review: the Standards sub-agent runs a mutation probe in a throwaway worktree when the repo has a runnable test suite, and reports a mutation that stays green as a `should` finding that names the missing test.
+- slowdown: new skill. For when you're overwhelmed: for the rest of the session the agent shows the queue as a small map, then takes one question or point per reply, opens each with a plain line on what it touches, gives all the context for it in that reply even if it said it earlier, shows it with a picture, and waits for your answer before the next.
+- intent: routes feeling overwhelmed to `slowdown`.
+- babysit-pr, benchmark-checklist, blast-radius, correct, create-verification-skill, five-whys, how, maintain-verification-skill, perf, record-philosophy, refactor, unslop, why: each now has Codex metadata (`agents/openai.yaml`) with a display name and short description, and the command-only ones (blast-radius, correct, create-verification-skill, how, maintain-verification-skill, why) tell Codex not to invoke them on its own.
+- babysit-pr: `pr-wait`'s docstring describes the watcher it pairs with in harness-neutral terms instead of naming Claude Code's Monitor tool.
 - diagnosing-bugs: commits the failing regression test before the fix (or, where the team squashes, lands them together with the failing-then-passing run in the PR's Evidence section), leaves out "might help" changes with no evidence behind them, and reverts what each refuted hypothesis motivated.
 - five-whys: when two or more fixes sharing one premise have failed, writes the premise down and tests it before proposing another fix.
 - intent: states what done looks like as a check you can run or see before the work starts, and never loosens it to call the work finished.
@@ -37,6 +41,14 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - wayfinder: reviews each map body and resolution comment once before posting it, to make it shorter and more visual.
 - implement-spec: when the ticket, spec, ADRs and glossary, research notes and original request disagree, the more specific one wins, and the disagreement is named in the report rather than picked silently.
 - unslop: rule 11 now asks for each thing's real name rather than an invented label, and "it", "this" or "that" only when what they point to is obvious.
+- security-and-hardening: new skill, started from Addy Osmani's agent-skills; checks code that handles input, auth, data storage or integrations against the OWASP Top Ten, with threat-modelling, secrets and dependency supply-chain rules.
+- deprecation-and-migration: new skill, started from Addy Osmani's agent-skills; plans removing old systems, APIs and features, including advisory versus compulsory deprecation and expand/contract schema migrations.
+- shipping-and-launch: new skill, started from Addy Osmani's agent-skills; works through a pre-launch checklist, staged rollout, monitoring and a rollback plan before deploying to production.
+- observability-and-instrumentation: new skill, started from Addy Osmani's agent-skills; adds structured logging, metrics, tracing and alerts with runbooks so production behaviour is diagnosable.
+- accessibility-engineering: new skill, started from Addy Osmani's agent-skills; audits existing interfaces for WCAG 2.2 AA conformance with axe-core and pa11y, then remediates the violations.
+- frontend-ui-engineering: new skill, started from Addy Osmani's agent-skills; builds accessible, responsive, production-quality user interfaces, covering components, layout, state and design-system use.
+- browser-testing-with-devtools: new skill, started from Addy Osmani's agent-skills; tests and debugs in a real browser through Chrome DevTools MCP, inspecting the DOM, console, network and performance.
+- intent: split into a core file plus per-size routes and per-kind guides, loaded only when the intent needs them; routing is unchanged.
 
 ## 0.5.0 - 2026-11-27
 

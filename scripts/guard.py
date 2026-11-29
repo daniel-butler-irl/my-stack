@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reads a hook event as JSON on stdin and exits 2 to block.
 
-  guard.py pre-tool   block edits under vendor/ (except vendor/SOURCES.md), --no-verify, and pushes to main
+  guard.py pre-tool   block vendor/ edits (except SOURCES.md), --no-verify, pushes to main
   guard.py post-tool  report comments an edit added outside the keep list
   guard.py stop       block the first attempt to finish while `release.py check-skills --base main` fails
 """
