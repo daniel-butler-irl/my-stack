@@ -4,7 +4,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
-- gates: new opt-in `weakened` gate flags an agent lowering the bar to get to green (added test skips and suppressions, deleted test files, removed assertions, lowered thresholds); the gate script now hands deleted files to adapters that ask for them, and setup says to prove each gate fails on a known violation and passes on a clean control.
+- gates: new opt-in `weakened` gate flags an agent lowering the bar to get to green (added test skips and suppressions, deleted test files, removed assertions, lowered thresholds); the gate script now hands deleted files to every adapter, and setup says to prove each gate fails on a known violation and passes on a clean control.
 - diagnosing-bugs: commits the failing regression test before the fix (or, where the team squashes, lands them together with the failing-then-passing run in the PR's Evidence section), leaves out "might help" changes with no evidence behind them, and reverts what each refuted hypothesis motivated.
 - five-whys: when two or more fixes sharing one premise have failed, writes the premise down and tests it before proposing another fix.
 - intent: states what done looks like as a check you can run or see before the work starts, and never loosens it to call the work finished.

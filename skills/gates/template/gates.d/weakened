@@ -1,11 +1,6 @@
 #!/bin/sh
-# Prints "file: line<TAB>1" for each way a change lowers the bar to get to green: an added test
-# skip, an added checker suppression, a deleted test file, assertions removed from a test file
-# that stays, or a number lowered on a line naming a threshold (raised, for max-warnings).
-# A line that names an issue, as in (#42) or (https://...), counts as tracked and passes.
-# Deliberately regex-shallow: it reads added and removed lines, not syntax, so expect the odd
-# false positive and a miss for anything it has no pattern for. Needs GATES_DELETED, which
-# scripts/gates fills with the deleted files.
+# Prints "file: line<TAB>1" for each way a change lowers the bar to get to green. A line that
+# names an issue, as in (#42) or (https://...), counts as tracked and passes.
 
 base=${GATES_BASE:-main}
 skips='(^|[^A-Za-z])(xit|xdescribe)\(|\.skip\(|\.only\(|@pytest\.mark\.skip|pytest\.skip\(|t\.Skip(f|Now)?\(|#\[ignore|@Disabled|@unittest\.skip'
@@ -13,18 +8,32 @@ suppressions='@ts-(ignore|expect-error|nocheck)|eslint-disable|#[[:space:]]*noqa
 tracked='\(#[0-9]+\)|\(https?://[^)]*\)'
 testfile='(^|/)(tests?|__tests__|spec)/|[._]test\.|[._]spec\.|(^|/)test_[^/]*$|Tests?\.(java|kt|cs)$'
 assertion='(^|[^A-Za-z_])(assert[A-Za-z_]*|expect|should)([^A-Za-z_]|$)|require[.][A-Z]|t[.](Error|Fatal|Fail)'
-threshold='threshold|fail_under|fail-under|max-warnings|minimum|coverage'
+threshold='threshold|fail_under|fail-under|max-warnings|min_coverage|min-coverage|minimum_coverage'
+
+renames=$(git diff -M --name-status --diff-filter=R "$base" 2>/dev/null)
+
+origin() {
+  if git cat-file -e "$base:$1" 2>/dev/null; then
+    printf '%s\n' "$1"
+  else
+    printf '%s\n' "$renames" | awk -F '\t' -v file="$1" '$3 == file { print $2; exit }'
+  fi
+}
+
+changes() {
+  git diff -M -U0 "$base" -- "$2" "$1"
+}
 
 added() {
-  if git cat-file -e "$base:$1" 2>/dev/null; then
-    git diff -U0 "$base" -- "$1" | awk '/^@@/ { hunk = 1; next } hunk && /^\+/ { print substr($0, 2) }'
+  if [ -n "$2" ]; then
+    changes "$1" "$2" | awk '/^@@/ { hunk = 1; next } hunk && /^\+/ { print substr($0, 2) }'
   else
     cat "$1"
   fi
 }
 
 removed_assertions() {
-  git diff -U0 "$base" -- "$1" | awk -v pat="$assertion" '
+  changes "$1" "$2" | awk -v pat="$assertion" '
     /^@@/ { hunk = 1; next }
     hunk && /^-/ { line = substr($0, 2); if (line ~ pat) gone[++removed] = line; next }
     hunk && /^\+/ { if (substr($0, 2) ~ pat) added++ }
@@ -33,7 +42,7 @@ removed_assertions() {
 }
 
 lowered_thresholds() {
-  git diff -U0 "$base" -- "$1" | awk -v pat="$threshold" '
+  changes "$1" "$2" | awk -v pat="$threshold" '
     function number(text) {
       if (match(text, /[0-9]+([.][0-9]+)?/)) return substr(text, RSTART, RLENGTH) + 0
       return ""
@@ -61,12 +70,14 @@ report() {
 }
 
 for file in "$@"; do
-  added "$file" | grep -E "$skips|$suppressions" | grep -Ev "$tracked" | report "$file" ""
-  git cat-file -e "$base:$file" 2>/dev/null || continue
+  grep -Iq . "$file" || continue
+  old=$(origin "$file")
+  added "$file" "$old" | grep -E "$skips|$suppressions" | grep -Ev "$tracked" | report "$file" ""
+  [ -n "$old" ] || continue
   if printf '%s\n' "$file" | grep -Eq "$testfile"; then
-    removed_assertions "$file" | report "$file" "removed assertion: "
+    removed_assertions "$file" "$old" | report "$file" "removed assertion: "
   fi
-  lowered_thresholds "$file" | report "$file" "lowered threshold: "
+  lowered_thresholds "$file" "$old" | report "$file" "lowered threshold: "
 done
 
 printf '%s\n' "${GATES_DELETED:-}" | while IFS= read -r file; do

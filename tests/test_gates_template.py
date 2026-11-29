@@ -346,6 +346,8 @@ exit 3
 class Weakened(unittest.TestCase):
     BASE = {
         "app.py": "x = 1\n",
+        "legacy.py": "import os  # noqa\n",
+        "README.md": "Runs on Python 3.11 with coverage reporting\n",
         "setup.cfg": "fail_under = 90\nmax-warnings 0\nretries = 5\n",
         "tests/test_app.py": "def test_a():\n    assert f() == 1\n    assert g() == 2\n",
         "tests/test_old.py": "def test_b():\n    assert h()\n",
@@ -400,6 +402,36 @@ class Weakened(unittest.TestCase):
                 self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
                 git(self.repo.root, "checkout", "-q", "--", "app.py")
 
+    def test_old_suppression_in_an_edited_file_is_left_alone(self):
+        result = self.apply({"legacy.py": self.BASE["legacy.py"] + "y = 2\n"})
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_committed_change_is_checked_against_the_merge_base(self):
+        (self.repo.root / "app.py").write_text("x = 1\nimport os  # noqa\n")
+        git(self.repo.root, "commit", "-qam", "suppress")
+        result = self.repo.run("--changed", "--only", "weakened")
+        self.assertEqual(result.returncode, 2, result.stdout)
+
+    def test_renames(self):
+        cases = [
+            ("pure rename of a file holding an old suppression", "legacy.py", "moved.py", None, 0),
+            ("pure rename of a test file", "tests/test_old.py", "tests/test_new.py", None, 0),
+            ("rename that adds a suppression", "legacy.py", "moved.py", "import os  # noqa\nimport sys  # noqa\n", 2),
+        ]
+        for name, old, new, text, expected in cases:
+            with self.subTest(name):
+                git(self.repo.root, "mv", old, new)
+                if text is not None:
+                    (self.repo.root / new).write_text(text)
+                result = self.repo.run("--changed", "--only", "weakened")
+                self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+                git(self.repo.root, "reset", "-q", "--hard")
+
+    def test_binary_files_are_skipped(self):
+        (self.repo.root / "blob.bin").write_bytes(b"\x00\x01 eslint-disable \x02")
+        result = self.repo.run("--changed", "--only", "weakened")
+        self.assertEqual(result.returncode, 0, result.stdout)
+
     def test_new_file_is_scanned_whole(self):
         result = self.apply({"tests/test_new.py": "@pytest.mark.skip\ndef test_n():\n    pass\n"})
         self.assertEqual(result.returncode, 2, result.stdout)
@@ -422,16 +454,18 @@ class Weakened(unittest.TestCase):
 
     def test_lowered_thresholds(self):
         cases = [
-            ("fail_under lowered", "fail_under = 80\nmax-warnings 0\nretries = 5\n", 2),
-            ("fail_under raised", "fail_under = 95\nmax-warnings 0\nretries = 5\n", 0),
-            ("max-warnings raised", "fail_under = 90\nmax-warnings 10\nretries = 5\n", 2),
-            ("unrelated number lowered", "fail_under = 90\nmax-warnings 0\nretries = 3\n", 0),
+            ("fail_under lowered", "setup.cfg", "fail_under = 80\nmax-warnings 0\nretries = 5\n", 2),
+            ("fail_under raised", "setup.cfg", "fail_under = 95\nmax-warnings 0\nretries = 5\n", 0),
+            ("max-warnings raised", "setup.cfg", "fail_under = 90\nmax-warnings 10\nretries = 5\n", 2),
+            ("unrelated number lowered", "setup.cfg", "fail_under = 90\nmax-warnings 0\nretries = 3\n", 0),
+            ("threshold line added", "setup.cfg", "fail_under = 90\nmax-warnings 0\nretries = 5\ncoverageThreshold = 80\n", 0),
+            ("prose naming coverage and a version", "README.md", "Runs on Python 3.9 with coverage reporting\n", 0),
         ]
-        for name, text, expected in cases:
+        for name, path, text, expected in cases:
             with self.subTest(name):
-                result = self.apply({"setup.cfg": text})
+                result = self.apply({path: text})
                 self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
-                git(self.repo.root, "checkout", "-q", "--", "setup.cfg")
+                git(self.repo.root, "checkout", "-q", "--", path)
 
     def test_report_names_the_file_and_line(self):
         result = self.apply({"app.py": "x = 1\nimport os  # noqa\n"})
@@ -449,7 +483,7 @@ class Deletions(unittest.TestCase):
         git(root, "commit", "-q", "-m", "more")
         git(root, "branch", "-f", "main", "HEAD")
         self.repo.adapter("seen", '#!/bin/sh\necho "args: $*" >&2\nprintf \'%s\\n\' "$@" > .seen\n')
-        self.repo.adapter("lists", '#!/bin/sh\nprintf \'%s\\n\' "$GATES_DELETED" > .lists\n# reads GATES_DELETED\n')
+        self.repo.adapter("lists", '#!/bin/sh\nprintf \'%s\\n\' "$GATES_DELETED" > .lists\n')
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -460,10 +494,22 @@ class Deletions(unittest.TestCase):
         self.assertNotIn("nothing changed", result.stdout)
         self.assertEqual((self.repo.root / ".lists").read_text().strip(), "gone.txt")
 
-    def test_adapters_that_do_not_read_deletions_are_not_run_without_files(self):
+    def test_every_adapter_runs_without_files_and_gets_no_arguments(self):
         (self.repo.root / "gone.txt").unlink()
         self.repo.run("--changed")
-        self.assertFalse((self.repo.root / ".seen").exists())
+        self.assertEqual((self.repo.root / ".seen").read_text().strip(), "")
+
+    def test_shipped_adapters_print_nothing_without_files(self):
+        for gate in ("crap", "dry", "mutation", "leftovers", "weakened"):
+            with self.subTest(gate):
+                result = subprocess.run(
+                    ["sh", str(TEMPLATE / "gates.d" / gate)],
+                    cwd=self.repo.root,
+                    capture_output=True,
+                    text=True,
+                    env={**os.environ, "GATES_DELETED": "", "GATES_BASE": "main"},
+                )
+                self.assertEqual((result.returncode, result.stdout), (0, ""), result.stderr)
 
     def test_deleted_files_are_not_passed_as_arguments(self):
         (self.repo.root / "gone.txt").unlink()
