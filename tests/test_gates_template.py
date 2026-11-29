@@ -343,5 +343,39 @@ exit 3
             self.assertIn("--threshold 0.7", (Path(tmp) / ".metrics" / "dryer-args").read_text())
 
 
+class Deletions(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.repo = GateRepo(Path(self.tmp.name).resolve())
+        root = self.repo.root
+        (root / "gone.txt").write_text("bye\n")
+        (root / "kept.txt").write_text("hi\n")
+        git(root, "add", "gone.txt", "kept.txt")
+        git(root, "commit", "-q", "-m", "more")
+        git(root, "branch", "-f", "main", "HEAD")
+        self.repo.adapter("seen", '#!/bin/sh\necho "args: $*" >&2\nprintf \'%s\\n\' "$@" > .seen\n')
+        self.repo.adapter("lists", '#!/bin/sh\nprintf \'%s\\n\' "$GATES_DELETED" > .lists\n# reads GATES_DELETED\n')
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_deletion_only_change_is_not_nothing_changed(self):
+        (self.repo.root / "gone.txt").unlink()
+        result = self.repo.run("--changed")
+        self.assertNotIn("nothing changed", result.stdout)
+        self.assertEqual((self.repo.root / ".lists").read_text().strip(), "gone.txt")
+
+    def test_adapters_that_do_not_read_deletions_are_not_run_without_files(self):
+        (self.repo.root / "gone.txt").unlink()
+        self.repo.run("--changed")
+        self.assertFalse((self.repo.root / ".seen").exists())
+
+    def test_deleted_files_are_not_passed_as_arguments(self):
+        (self.repo.root / "gone.txt").unlink()
+        (self.repo.root / "kept.txt").write_text("changed\n")
+        self.repo.run("--changed")
+        self.assertEqual((self.repo.root / ".seen").read_text().strip(), "kept.txt")
+
+
 if __name__ == "__main__":
     unittest.main()
