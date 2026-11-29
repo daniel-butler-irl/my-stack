@@ -31,4 +31,5 @@ For a quick ballpark the user asked for, one run is enough. Still check question
 - Lead with the verdict: faster, slower, no measurable difference, or inconclusive.
 - Give the number with its unit, the run count, the range, and the limiter. For example, "p50 41 ms → 33 ms, median of 7 runs per side, range 32 to 35 ms after, bound by JSON parsing on one core."
 - Call the verdict inconclusive when you claim a difference but cannot name the limiter, when a side ran untuned, or when you could not check questions 4 and 7. Name the gap.
+- Label each number by its source: field or lab, measured or read from code. Anything inferred from reading code is a hypothesis, not a measurement.
 - Keep a PR body to one primary number. Put the runs, range, and limiter evidence in a linked artifact or notes file.

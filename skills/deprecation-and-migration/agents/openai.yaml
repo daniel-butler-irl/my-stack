@@ -1,0 +1,3 @@
+interface:
+  display_name: "Deprecation and Migration"
+  short_description: "Plan removing old systems, APIs and features and migrating users"

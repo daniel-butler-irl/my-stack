@@ -21,6 +21,7 @@ Characteristics:
 - Survives internal refactors
 - Describes WHAT, not HOW
 - One logical assertion per test
+- Readable on its own: each test shows its own setup and expected value, so a reader needn't chase shared helpers. Setup repeated, not hidden in shared helpers; parameterized only when cases differ in data alone
 
 ## Bad Tests
 

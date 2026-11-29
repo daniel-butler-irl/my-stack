@@ -22,7 +22,7 @@ Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main
 
 Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
 
-Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside the parallel sub-agents.
+Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside the parallel sub-agents. Also confirm the checkout is clean (`git status --short` is empty, untracked files included) and `HEAD` is the ref under review before any sub-agent runs tests or probes, and name that ref in the review. If it isn't clean, review a clean worktree of the ref, or tell the user.
 
 ### 2. Identify the spec source
 
@@ -59,6 +59,7 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Magic Number**: an unexplained literal. → name it.
 - **Unwanted Comment**: a comment that's stale, or isn't one of the kinds worth keeping (legal header, public API doc, behaviour forced by something external, issue or RFC link). → delete it; if it explained our own code, change the code so it doesn't need it.
 - **Redundant Test**: a test that checks what another test already checks. → merge or delete it.
+- **Dependency Change**: a dependency added or upgraded. → read its changelog, review the lockfile diff, and keep one dependency per change.
 - **Missing Error Handling**: a failure that can enter at a seam (I/O, outside input, a call that can fail) and isn't handled. → handle it at that seam.
 - **Stale Docs**: a public API or behaviour changed, but its docs or README didn't. → update them in the same change.
 
@@ -80,17 +81,21 @@ nit      everything else: other paths, rare cases, small performance costs,
          extra compatibility, tests or guards the goal doesn't need
 ```
 
+Label a defect that already existed in the base separately from one the change adds. Zero findings is a valid result.
+
+No sub-agent gets the PR description or the author's conclusions. The commit list is the one exception, and every prompt carries it. Every sub-agent is told to find issues or say none found.
+
 **Standards sub-agent prompt** should include:
 
 - The full diff command and commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. (c) When the repo has a runnable test suite (otherwise say none to run), run one mutation probe in a throwaway worktree or copy, never the user's checkout: invert one condition the diff adds, run the suite, then restore. A mutation that stays green is a `should` finding that names the missing test. Find issues or say none found. Under 400 words."
 
 **Spec sub-agent prompt** should include:
 
 - The diff command and commit list.
 - The path or fetched contents of the spec.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
+- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Find issues or say none found. Under 400 words."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
@@ -108,7 +113,7 @@ If the spec is missing, skip the Spec sub-agent and note this in the final repor
   cut    everything else: narration, banners, commented-out code, workaround essays
   ```
 
-- The brief: "You didn't write this code; judge its comments as a stranger. Read-only: change nothing. Report every comment the diff adds that isn't on the keep list, quoting it with file:line. When unsure whether a keep item applies, it's cut. Before you accept an external-constraint comment, read the code around it and confirm the constraint is real and outside our code. Mark two kinds of comment specially: (a) one explaining a surprise in our own code is a **refactor flag**: name the symbol and the rename, extraction or type that makes the comment unnecessary, in place of a reworded comment. (b) One claiming a constraint ('do not remove', 'must run first') is an **encode flag**: suggest encoding it as a type, test or lint with the `correct` skill, then deleting the comment. Under 400 words."
+- The brief: "You didn't write this code; judge its comments as a stranger. Read-only: change nothing. Report every comment the diff adds that isn't on the keep list, quoting it with file:line. When unsure whether a keep item applies, it's cut. Before you accept an external-constraint comment, read the code around it and confirm the constraint is real and outside our code. Mark two kinds of comment specially: (a) one explaining a surprise in our own code is a **refactor flag**: name the symbol and the rename, extraction or type that makes the comment unnecessary, in place of a reworded comment. (b) One claiming a constraint ('do not remove', 'must run first') is an **encode flag**: suggest encoding it as a type, test or lint with the `correct` skill, then deleting the comment. Find issues or say none found. Under 400 words."
 
 ### 5. Aggregate
 
