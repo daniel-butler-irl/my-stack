@@ -4,6 +4,12 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
+- observability-and-instrumentation: points at diagnosing-bugs and perf instead of skills this stack doesn't have.
+- security-and-hardening: points at diagnosing-bugs instead of a skill this stack doesn't have.
+- shipping-and-launch: its definition of done and performance checklist point at code-review, refactor, domain-modeling, to-tickets, implement and perf instead of skills this stack doesn't have.
+- deprecation-and-migration: points at to-tickets for slicing each phase instead of a skill this stack doesn't have.
+- accessibility-engineering: the auditor persona points at the real path of the shared checklist and no longer names a /a11y command or a code-reviewer persona this stack doesn't have.
+
 - gates: new opt-in `weakened` gate flags an agent lowering the bar to get to green (added test skips and suppressions, deleted test files, removed assertions, lowered thresholds); the gate script now hands deleted files to every adapter, and setup says to prove each gate fails on a known violation and passes on a clean control.
 - perf: reverts a one-off fix whose result is within noise or turned a test red, offers a gate on the metric after a win when the repo shows a signal for one, and lists common backend and frontend causes to start hypotheses from.
 - benchmark-checklist: the report labels each number by its source (field or lab, measured or read from code) and treats anything inferred from reading code as a hypothesis.
