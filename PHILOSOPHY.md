@@ -28,7 +28,7 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 
 ### This stack is my toolbox as a senior engineer
 
-- **Why:** "The personal skill repo is my toolbox that I bring into enterprise environments, like a trades person that has their own custom tools and brings them on site. I believe developers now need these toolboxes that they bring and modify and hone over time in their working environments. That's why it's a personal skills repo. but it is for enterprise development work." "We don't need to say this is a stack for enterprise work. This is my toolbox. as a senior engineer."
+- **Why:** "The personal skill repo is my toolbox that I bring into enterprise environments, like a trades person that has their own custom tools and brings them on site. I believe developers now need these toolboxes that they bring and modify and hone over time in their working environments. That's why it's a personal skills repo. but it is for enterprise development work." "We don't need to say this is a stack for enterprise work. This is my toolbox. as a senior engineer." "The idea here is this is a toolbox for any engineering work I'm doing. So don't make assumptions on the work that I'm doing beforehand." Said when an agent suggested skipping frontend, accessibility, performance and browser skills unless I do UI work.
 - **Since:** 2026-11-27
 
 ## Agents and design decisions
