@@ -31,6 +31,11 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 - **Why:** "The personal skill repo is my toolbox that I bring into enterprise environments, like a trades person that has their own custom tools and brings them on site. I believe developers now need these toolboxes that they bring and modify and hone over time in their working environments. That's why it's a personal skills repo. but it is for enterprise development work." "We don't need to say this is a stack for enterprise work. This is my toolbox. as a senior engineer."
 - **Since:** 2026-11-27
 
+### When a skill comes from an upstream that works for a lot of engineers, I trust its size and shape
+
+- **Why:** "I trust Matt. If it works for him and the thousands of engineers that use it, then I think it's okay." Said when deciding not to split `wayfinder`, which is about the same size as Matt's upstream copy.
+- **Since:** 2026-11-29
+
 ## Agents and design decisions
 
 ### Agents suggest architecture; I make the final decision
