@@ -32,6 +32,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - wayfinder: reviews each map body and resolution comment once before posting it, to make it shorter and more visual.
 - implement-spec: when the ticket, spec, ADRs and glossary, research notes and original request disagree, the more specific one wins, and the disagreement is named in the report rather than picked silently.
 - unslop: rule 11 now asks for each thing's real name rather than an invented label, and "it", "this" or "that" only when what they point to is obvious.
+- security-and-hardening: new skill, started from Addy Osmani's agent-skills; checks code that handles input, auth, data storage or integrations against the OWASP Top Ten, with threat-modelling, secrets and dependency supply-chain rules.
 
 ## 0.5.0 - 2026-11-27
 
