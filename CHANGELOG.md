@@ -37,6 +37,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - shipping-and-launch: new skill, started from Addy Osmani's agent-skills; works through a pre-launch checklist, staged rollout, monitoring and a rollback plan before deploying to production.
 - observability-and-instrumentation: new skill, started from Addy Osmani's agent-skills; adds structured logging, metrics, tracing and alerts with runbooks so production behaviour is diagnosable.
 - accessibility-engineering: new skill, started from Addy Osmani's agent-skills; audits existing interfaces for WCAG 2.2 AA conformance with axe-core and pa11y, then remediates the violations.
+- frontend-ui-engineering: new skill, started from Addy Osmani's agent-skills; builds accessible, responsive, production-quality user interfaces, covering components, layout, state and design-system use.
 
 ## 0.5.0 - 2026-11-27
 
