@@ -4,6 +4,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
+- ci-cd-and-automation: new skill, started from Addy Osmani's agent-skills; sets up CI quality gates and deployment pipelines, and feeds CI failures back into the work.
 - source-driven-development: new skill, started from Addy Osmani's agent-skills; checks the official docs for the project's exact versions before writing framework code, and cites them.
 - observability-and-instrumentation: points at diagnosing-bugs and perf instead of skills this stack doesn't have.
 - security-and-hardening: points at diagnosing-bugs instead of a skill this stack doesn't have.
