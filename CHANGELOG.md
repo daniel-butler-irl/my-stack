@@ -36,6 +36,13 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - wayfinder: reviews each map body and resolution comment once before posting it, to make it shorter and more visual.
 - implement-spec: when the ticket, spec, ADRs and glossary, research notes and original request disagree, the more specific one wins, and the disagreement is named in the report rather than picked silently.
 - unslop: rule 11 now asks for each thing's real name rather than an invented label, and "it", "this" or "that" only when what they point to is obvious.
+- security-and-hardening: new skill, started from Addy Osmani's agent-skills; checks code that handles input, auth, data storage or integrations against the OWASP Top Ten, with threat-modelling, secrets and dependency supply-chain rules.
+- deprecation-and-migration: new skill, started from Addy Osmani's agent-skills; plans removing old systems, APIs and features, including advisory versus compulsory deprecation and expand/contract schema migrations.
+- shipping-and-launch: new skill, started from Addy Osmani's agent-skills; works through a pre-launch checklist, staged rollout, monitoring and a rollback plan before deploying to production.
+- observability-and-instrumentation: new skill, started from Addy Osmani's agent-skills; adds structured logging, metrics, tracing and alerts with runbooks so production behaviour is diagnosable.
+- accessibility-engineering: new skill, started from Addy Osmani's agent-skills; audits existing interfaces for WCAG 2.2 AA conformance with axe-core and pa11y, then remediates the violations.
+- frontend-ui-engineering: new skill, started from Addy Osmani's agent-skills; builds accessible, responsive, production-quality user interfaces, covering components, layout, state and design-system use.
+- browser-testing-with-devtools: new skill, started from Addy Osmani's agent-skills; tests and debugs in a real browser through Chrome DevTools MCP, inspecting the DOM, console, network and performance.
 - intent: split into a core file plus per-size routes and per-kind guides, loaded only when the intent needs them; routing is unchanged.
 
 ## 0.5.0 - 2026-11-27
