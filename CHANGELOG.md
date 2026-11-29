@@ -38,6 +38,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - observability-and-instrumentation: new skill, started from Addy Osmani's agent-skills; adds structured logging, metrics, tracing and alerts with runbooks so production behaviour is diagnosable.
 - accessibility-engineering: new skill, started from Addy Osmani's agent-skills; audits existing interfaces for WCAG 2.2 AA conformance with axe-core and pa11y, then remediates the violations.
 - frontend-ui-engineering: new skill, started from Addy Osmani's agent-skills; builds accessible, responsive, production-quality user interfaces, covering components, layout, state and design-system use.
+- browser-testing-with-devtools: new skill, started from Addy Osmani's agent-skills; tests and debugs in a real browser through Chrome DevTools MCP, inspecting the DOM, console, network and performance.
 
 ## 0.5.0 - 2026-11-27
 
