@@ -37,6 +37,7 @@ Step 4 is usually one small script that imports the same library the app ships a
 4. Be honest about each risk. Give it a real chance of happening and a real cost if it does. Keep the risks you confirmed. List the ones you checked and cleared separately. Cite a real `file:line`, a search that finds nothing is still an answer, and never make up a caller or an API.
 5. Prove the one fact. Write a script or test that runs the real code, run it, and paste what happened.
 6. For a big or wide change, split it by area and run the areas in parallel subagents, then merge what they find.
+7. Try to disprove the merged result. Give a fresh subagent the diff and what must stay true, not your writeup or the safety fact, and ask what breaks. Re-check any risk you cleared that it raises, and put what it finds under Risks, or under Cleared once you've re-checked it.
 
 ## What to hand back
 

@@ -4,6 +4,11 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
+- refactor: the behaviour pin also covers error behaviour, side effects and ordering, and the subtract step checks git history for why code exists before deleting it, collapses a one-caller wrapper unless its name carries a domain concept, and doesn't fold unrelated logic into one function.
+- blast-radius: adds a disproof pass on the merged result after the proof and the split by area, where a fresh subagent gets only the diff and what must stay true and is asked what breaks, and any risk you had cleared is re-checked.
+- code-review: confirms the checkout is clean (untracked files included) and on the reviewed ref before probes run, and reviews a clean worktree of the ref or tells you if it isn't.
+- code-review: gives no sub-agent the PR description or the author's conclusions (the commit list is the exception), tells each to find issues or say none found, labels defects already in the base apart from ones the change adds, and flags dependency changes as a smell.
+- code-review: the Standards sub-agent runs a mutation probe in a throwaway worktree when the repo has a runnable test suite, and reports a mutation that stays green as a `should` finding that names the missing test.
 - slowdown: new skill. For when you're overwhelmed: for the rest of the session the agent shows the queue as a small map, then takes one question or point per reply, opens each with a plain line on what it touches, gives all the context for it in that reply even if it said it earlier, shows it with a picture, and waits for your answer before the next.
 - intent: routes feeling overwhelmed to `slowdown`.
 - babysit-pr, benchmark-checklist, blast-radius, correct, create-verification-skill, five-whys, how, maintain-verification-skill, perf, record-philosophy, refactor, unslop, why: each now has Codex metadata (`agents/openai.yaml`) with a display name and short description, and the command-only ones (blast-radius, correct, create-verification-skill, how, maintain-verification-skill, why) tell Codex not to invoke them on its own.
