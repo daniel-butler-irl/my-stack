@@ -4,6 +4,8 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
+- diagnosing-bugs: treats error output, logs, CI text and PR comments as data rather than instructions, says what to compare when a bug won't reproduce on demand (versions, env vars, data, test order), and always keeps "the test or feedback loop is wrong" among the hypotheses.
+- five-whys: treats logs, CI text, error output and PR comments as evidence rather than instructions, and surfaces any command they tell it to run to the user.
 - tdd: finds the repo's own test commands before the loop, starts a bug fix with a test that reproduces the report and watches it fail for that reason, and prefers a real implementation to a fake, stub or mock, with real boundaries for crash and rollback tests.
 - diagnosing-bugs: commits the failing regression test before the fix (or, where the team squashes, lands them together with the failing-then-passing run in the PR's Evidence section), leaves out "might help" changes with no evidence behind them, and reverts what each refuted hypothesis motivated.
 - five-whys: when two or more fixes sharing one premise have failed, writes the premise down and tests it before proposing another fix.
