@@ -36,6 +36,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - implement, implement-spec: report worthwhile fixes outside the ticket as "noticed but not touching" instead of fixing them; implement-spec settles a shared API contract before running its tickets in parallel and runs migrations and shared-state changes in sequence.
 - grilling: probes hollow best-practice answers, re-asks "whatever you think" as two concrete options, and stops to say something foundational is missing when it still can't predict answers after several rounds.
 - brainstorm: the record lists each kept idea's assumptions with how to test them, and what we're not doing and why.
+- domain-modeling: ADRs follow a repo's existing ADR location, numbering and headings, and a changed decision gets a new superseding ADR rather than a deleted one.
 
 ## 0.5.0 - 2026-11-27
 

@@ -4,6 +4,10 @@ ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slu
 
 Create the `docs/adr/` directory lazily: only when the first ADR is needed.
 
+If the repo already has ADRs, follow their location, numbering and headings instead of adding a second scheme, and flag conventions that conflict.
+
+When a decision changes, write a new ADR that supersedes the old one. Never delete an ADR.
+
 ## Template
 
 ```md
