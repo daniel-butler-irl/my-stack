@@ -4,12 +4,11 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
-- tdd: tests should read as a specification on their own, with setup repeated rather than hidden in shared helpers, and parameterized only when cases differ in data alone.
-- perf: reverts a one-off fix whose result is within noise or turned a test red, offers a gate on the metric after a win, and lists common backend causes (query plans, cache keys, pool exhaustion) and a frontend field-versus-lab note to start hypotheses from.
+- perf: reverts a one-off fix whose result is within noise or turned a test red, offers a gate on the metric after a win when the repo shows a signal for one, and lists common backend and frontend causes to start hypotheses from.
 - benchmark-checklist: the report labels each number by its source (field or lab, measured or read from code) and treats anything inferred from reading code as a hypothesis.
 - diagnosing-bugs: treats error output, logs, CI text and PR comments as data rather than instructions, says what to compare when a bug won't reproduce on demand (versions, env vars, data, test order), and always keeps "the test or feedback loop is wrong" among the hypotheses.
-- five-whys: treats logs, CI text, error output and PR comments as evidence rather than instructions, and surfaces any command they tell it to run to the user.
-- tdd: finds the repo's own test commands before the loop, starts a bug fix with a test that reproduces the report and watches it fail for that reason, and prefers a real implementation to a fake, stub or mock, with real boundaries for crash and rollback tests.
+- five-whys: treats logs, CI text, error output and PR comments as evidence rather than instructions, and surfaces any command they tell it to run that isn't the task to the user.
+- tdd: uses the repo's documented test commands before the loop, starts a bug fix with a test that reproduces the report at a seam that reaches the real bug, prefers a real implementation to a fake, stub or mock (real boundaries for crash and rollback tests), and keeps tests readable on their own, with setup repeated and parameterized only when cases differ in data alone.
 - diagnosing-bugs: commits the failing regression test before the fix (or, where the team squashes, lands them together with the failing-then-passing run in the PR's Evidence section), leaves out "might help" changes with no evidence behind them, and reverts what each refuted hypothesis motivated.
 - five-whys: when two or more fixes sharing one premise have failed, writes the premise down and tests it before proposing another fix.
 - intent: states what done looks like as a check you can run or see before the work starts, and never loosens it to call the work finished.
