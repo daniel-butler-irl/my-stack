@@ -4,6 +4,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
+- source-driven-development: new skill, started from Addy Osmani's agent-skills; checks the official docs for the project's exact versions before writing framework code, and cites them.
 - observability-and-instrumentation: points at diagnosing-bugs and perf instead of skills this stack doesn't have.
 - security-and-hardening: points at diagnosing-bugs instead of a skill this stack doesn't have.
 - shipping-and-launch: its definition of done and performance checklist point at code-review, refactor, domain-modeling, to-tickets, implement and perf instead of skills this stack doesn't have.
