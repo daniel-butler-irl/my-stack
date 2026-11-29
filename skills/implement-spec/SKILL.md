@@ -33,13 +33,14 @@ When those documents disagree, the more specific one wins: the ticket, then the 
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
    - calls the Skill tool with `tdd` to build the ticket;
    - once the tests pass, commits the work and runs the Right step from the `implement` skill, committing each phase as it says, but leaves `code-review` to step 7;
-   - merges the integration branch tip into its own branch before reporting done
+   - merges the integration branch tip into its own branch before reporting done;
+   - reports anything worth fixing outside its ticket as "noticed but not touching", and leaves it unfixed
 
    If a ticket needs an **interface** or **seam** that the spec and tickets didn't settle, the implementer stops that ticket and reports it as parked, with its recommendation and the alternatives. It doesn't pick one itself (see the "Who decides" section of `codebase-design`).
 
 5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**. The merger runs the full test suite on the integration branch after the merge, and no ticket starts from that branch until it's green.
 
-6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
+6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency. Tickets that share an API contract wait until the contract is settled, then run in parallel; migrations and shared-state changes run in sequence.
 
 7. Once every ticket is complete or parked, call the Skill tool with `code-review` on the integration branch. Fix the issues it raises in a single fresh **implementer subagent**, except any fix that would change an **interface** or **seam**: treat that as a parked decision.
 

@@ -33,6 +33,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - implement-spec: when the ticket, spec, ADRs and glossary, research notes and original request disagree, the more specific one wins, and the disagreement is named in the report rather than picked silently.
 - unslop: rule 11 now asks for each thing's real name rather than an invented label, and "it", "this" or "that" only when what they point to is obvious.
 - to-tickets: orders high-risk or uncertain tickets first within the blocking edges, and suggests a split for a ticket with "and" in its title, more than about three acceptance bullets, or two independent subsystems.
+- implement, implement-spec: report worthwhile fixes outside the ticket as "noticed but not touching" instead of fixing them; implement-spec settles a shared API contract before running its tickets in parallel and runs migrations and shared-state changes in sequence.
 
 ## 0.5.0 - 2026-11-27
 
