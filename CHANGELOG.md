@@ -35,6 +35,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - security-and-hardening: new skill, started from Addy Osmani's agent-skills; checks code that handles input, auth, data storage or integrations against the OWASP Top Ten, with threat-modelling, secrets and dependency supply-chain rules.
 - deprecation-and-migration: new skill, started from Addy Osmani's agent-skills; plans removing old systems, APIs and features, including advisory versus compulsory deprecation and expand/contract schema migrations.
 - shipping-and-launch: new skill, started from Addy Osmani's agent-skills; works through a pre-launch checklist, staged rollout, monitoring and a rollback plan before deploying to production.
+- observability-and-instrumentation: new skill, started from Addy Osmani's agent-skills; adds structured logging, metrics, tracing and alerts with runbooks so production behaviour is diagnosable.
 
 ## 0.5.0 - 2026-11-27
 
