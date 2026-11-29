@@ -86,6 +86,8 @@ Size from what you found, not from how short the intent is. When it sits between
 
 If the intent is clear but you can't size it from the code, ask one round of questions in `grilling`'s format, only about what changes how you'll do the work.
 
+Once you've picked the size, read its route before the playback, so **How** names the skills it uses: `sizes/small.md`, `sizes/medium.md`, `sizes/large.md` or `sizes/huge.md`. When it sits between two sizes, read both.
+
 ## 4. Check you've understood
 
 Before you do anything, play it back to me and wait for my answer. Keep each field to one or two lines, and link the issue or spec for the detail instead of restating it:
@@ -107,7 +109,7 @@ The routes below cover the usual intents; they aren't the full list. For anythin
 
 The routes label each step with its phase: Work, Right or Practice.
 
-Check **By kind** below first. Once I've said yes to the playback, read the route for the size we agreed and follow it: `sizes/small.md`, `sizes/medium.md`, `sizes/large.md` or `sizes/huge.md`.
+Check **By kind** below first. Once I've said yes to the playback, follow the route for the size we agreed (`sizes/<size>.md`).
 
 ### By kind
 
@@ -119,7 +121,7 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 | Fix something broken, throwing or failing, or find out why something went wrong, when the cause isn't known | Use `five-whys` before sizing anything, then `diagnosing-bugs` for any cause it needs reproduced. |
 | Make something slow faster or leaner, or push a metric toward a target over many attempts | Use `perf`: its one-off fix for something slow, its hillclimb for a sustained improvement. |
 | Report or act on a measured number: a speedup, a regression, a benchmark, a choice between options | Vet it with `benchmark-checklist` first. |
-| Check, test or audit something and report on it | Do the checking, and write a report: what was covered, what passed, and each finding with its evidence (steps, output, screenshots). Read `kinds/reports.md` before you start. |
+| Check, test or audit something and report on it | Do the checking, and write a report: what was covered, what passed, and each finding with its evidence (steps, output, screenshots). Read `kinds/reports.md` before the playback. |
 | Prove a report or a change in the real app, when the repo has no scripted way to launch and drive it | Use `create-verification-skill` first. |
 | Bring a repo's `verify-<app>` skill back in line with the app, when its feature map has drifted | Use `maintain-verification-skill`. |
 | Note something to do later, not now | Open one issue for it. Read `kinds/issues.md` first. |
@@ -140,7 +142,7 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 | Look back on a session to improve the setup | Use `retro`. |
 | Pull upstream changes into my skill stack | Use `update-skills`. |
 
-Read `kinds/issues.md` whenever an issue comes into the work: I gave you one, you'd open one, or the next step is `to-spec`, `to-tickets`, `wayfinder`, `implement-spec` or `code-review`.
+Read `kinds/issues.md` as soon as an issue comes into the work, before the playback when it's there from the start: I gave you one, you'd open one, or the route uses `to-spec`, `to-tickets`, `wayfinder`, `implement-spec` or `code-review`.
 
 ## 6. Finish
 
