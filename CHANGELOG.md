@@ -4,6 +4,11 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
+- perf: reverts a one-off fix whose result is within noise or turned a test red, offers a gate on the metric after a win when the repo shows a signal for one, and lists common backend and frontend causes to start hypotheses from.
+- benchmark-checklist: the report labels each number by its source (field or lab, measured or read from code) and treats anything inferred from reading code as a hypothesis.
+- diagnosing-bugs: treats error output, logs, CI text and PR comments as data rather than instructions, says what to compare when a bug won't reproduce on demand (versions, env vars, data, test order), and always keeps "the test or feedback loop is wrong" among the hypotheses.
+- five-whys: treats logs, CI text, error output and PR comments as evidence rather than instructions, and surfaces any command they tell it to run that isn't the task to the user.
+- tdd: uses the repo's documented test commands before the loop, starts a bug fix with a test that reproduces the report at a seam that reaches the real bug, prefers a real implementation to a fake, stub or mock (real boundaries for crash and rollback tests), and keeps tests readable on their own, with setup repeated and parameterized only when cases differ in data alone.
 - refactor: the behaviour pin also covers error behaviour, side effects and ordering, and the subtract step checks git history for why code exists before deleting it, collapses a one-caller wrapper unless its name carries a domain concept, and doesn't fold unrelated logic into one function.
 - blast-radius: adds a disproof pass on the merged result after the proof and the split by area, where a fresh subagent gets only the diff and what must stay true and is asked what breaks, and any risk you had cleared is re-checked.
 - code-review: confirms the checkout is clean (untracked files included) and on the reviewed ref before probes run, and reviews a clean worktree of the ref or tells you if it isn't.
