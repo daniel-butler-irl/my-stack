@@ -1,0 +1,3 @@
+interface:
+  display_name: "Perf"
+  short_description: "Make code faster or leaner, tied to measurements"

@@ -4,6 +4,8 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
+- babysit-pr, benchmark-checklist, blast-radius, correct, create-verification-skill, five-whys, how, maintain-verification-skill, perf, record-philosophy, refactor, unslop, why: each now has Codex metadata (`agents/openai.yaml`) with a display name and short description, and the command-only ones (blast-radius, correct, create-verification-skill, how, maintain-verification-skill, why) tell Codex not to invoke them on its own.
+- babysit-pr: `pr-wait`'s docstring describes the watcher it pairs with in harness-neutral terms instead of naming Claude Code's Monitor tool.
 - diagnosing-bugs: commits the failing regression test before the fix (or, where the team squashes, lands them together with the failing-then-passing run in the PR's Evidence section), leaves out "might help" changes with no evidence behind them, and reverts what each refuted hypothesis motivated.
 - five-whys: when two or more fixes sharing one premise have failed, writes the premise down and tests it before proposing another fix.
 - intent: states what done looks like as a check you can run or see before the work starts, and never loosens it to call the work finished.
@@ -32,6 +34,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - wayfinder: reviews each map body and resolution comment once before posting it, to make it shorter and more visual.
 - implement-spec: when the ticket, spec, ADRs and glossary, research notes and original request disagree, the more specific one wins, and the disagreement is named in the report rather than picked silently.
 - unslop: rule 11 now asks for each thing's real name rather than an invented label, and "it", "this" or "that" only when what they point to is obvious.
+- intent: split into a core file plus per-size routes and per-kind guides, loaded only when the intent needs them; routing is unchanged.
 
 ## 0.5.0 - 2026-11-27
 

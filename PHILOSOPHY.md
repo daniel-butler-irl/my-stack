@@ -41,6 +41,11 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 - **Why:** The skills are what travel into other repos. My own agent instruction files say how to work on the skills; they know about the skills, but the skills never know about them, and this file never points at them either.
 - **Since:** 2026-11-29
 
+### When a skill comes from an upstream that works for a lot of engineers, I trust its size and shape
+
+- **Why:** "I trust Matt. If it works for him and the thousands of engineers that use it, then I think it's okay." Said when deciding not to split `wayfinder`, which is about the same size as Matt's upstream copy.
+- **Since:** 2026-11-29
+
 ## Agents and design decisions
 
 ### Agents suggest architecture; I make the final decision

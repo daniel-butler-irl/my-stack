@@ -1,0 +1,4 @@
+interface:
+  display_name: "Babysit PR"
+  short_description: "Take an open PR through CI and review until ready to merge"
+  default_prompt: "Use $babysit-pr to take this PR through CI and review until it is ready to merge, then stop."
