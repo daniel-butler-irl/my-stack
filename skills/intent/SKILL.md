@@ -86,7 +86,7 @@ Size from what you found, not from how short the intent is. When it sits between
 
 If the intent is clear but you can't size it from the code, ask one round of questions in `grilling`'s format, only about what changes how you'll do the work.
 
-Once you've picked the size, read its route before the playback, so **How** names the skills it uses: `sizes/small.md`, `sizes/medium.md`, `sizes/large.md` or `sizes/huge.md`. When it sits between two sizes, read both.
+Once you've picked the size, read its route, and any `kinds/` file that **By kind** in step 5 points this intent to, before the playback, so **How** names the skills they use: `sizes/small.md`, `sizes/medium.md`, `sizes/large.md` or `sizes/huge.md`. When it sits between two sizes, read both.
 
 ## 4. Check you've understood
 
