@@ -5,7 +5,8 @@
 
 <pr> is a PR number or PR URL. Without --repo, the repo comes from the URL or
 from the current checkout. Stdout carries only events, one line each, so a
-monitor (Claude Code's Monitor tool) wakes the agent once per real event.
+harness tool that watches a background command's output wakes the agent once
+per real event.
 Progress and errors that do not end the run go to stderr.
 
 --until

@@ -32,6 +32,7 @@ class GateRepo:
         git(root, "init", "-q", "-b", "main")
         git(root, "config", "user.email", "t@example.com")
         git(root, "config", "user.name", "t")
+        git(root, "config", "commit.gpgsign", "false")
         (root / "app.txt").write_text(main_text)
         git(root, "add", ".")
         git(root, "commit", "-q", "-m", "main")
@@ -192,6 +193,7 @@ class CommentCheck(unittest.TestCase):
         git(self.root, "init", "-q", "-b", "main")
         git(self.root, "config", "user.email", "t@example.com")
         git(self.root, "config", "user.name", "t")
+        git(self.root, "config", "commit.gpgsign", "false")
         for name, text in self.COMMITTED.items():
             (self.root / name).write_text(text)
         git(self.root, "add", ".")

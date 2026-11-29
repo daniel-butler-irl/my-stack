@@ -12,7 +12,7 @@ If the work uncovers a real bug or a missing feature, split it out: ship the str
 
 ## 1. Pin the behaviour
 
-Trace the code you'll touch to learn what it does today, then pin that before any structure moves: a characterization test, a snapshot, or an equivalence harness that diffs old output against new. Existing tests count when they cover the code you'll move. Type checking and linting are not a pin. Done when the pin runs green on the current code and would go red if the behaviour changed.
+Trace the code you'll touch to learn what it does today, then pin that before any structure moves: a characterization test, a snapshot, or an equivalence harness that diffs old output against new. The pin covers error behaviour, side effects and their ordering as well as return values. Existing tests count when they cover the code you'll move. Type checking and linting are not a pin. Done when the pin runs green on the current code and would go red if the behaviour changed.
 
 ## 2. Name the missing structure
 
@@ -24,7 +24,7 @@ Describe the module layout, interfaces and call graph you'd build if starting to
 
 ## 4. Subtract first
 
-Delete dead code, collapse wrappers with one caller, drop redundant validators and remove orphan references before building the new shape. Commit the subtraction on its own with the pin green. Ship the smallest change that reaches the target, and revert a speculative cleanup that "might help".
+Delete dead code, collapse wrappers with one caller unless the name carries a domain concept, drop redundant validators and remove orphan references before building the new shape. Before deleting code that looks dead or redundant, read its `git blame` and history for why it exists. Don't fold unrelated logic into one function. Commit the subtraction on its own with the pin green. Ship the smallest change that reaches the target, and revert a speculative cleanup that "might help".
 
 ## 5. Reshape in small steps
 
