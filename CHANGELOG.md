@@ -46,6 +46,13 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - wayfinder: reviews each map body and resolution comment once before posting it, to make it shorter and more visual.
 - implement-spec: when the ticket, spec, ADRs and glossary, research notes and original request disagree, the more specific one wins, and the disagreement is named in the report rather than picked silently.
 - unslop: rule 11 now asks for each thing's real name rather than an invented label, and "it", "this" or "that" only when what they point to is obvious.
+- to-tickets: puts high-risk or uncertain tickets first within the blocking edges, and splits a ticket with "and" in its title, more than about three acceptance bullets, or two independent subsystems.
+- implement: lists worthwhile fixes outside the ticket as "noticed but not touching" in the final reply instead of fixing them.
+- implement-spec: implementers report "noticed but not touching" in their reports and the final report lists them; a shared API contract is a blocking edge (or a parked decision), and migrations and shared-state changes run in sequence.
+- grilling: probes hollow best-practice answers, re-asks "whatever you think" as two concrete options, and stops after three rounds of unpredictable answers.
+- brainstorm: the record lists each kept idea's assumptions with how to test them.
+- domain-modeling: ADRs follow a repo's existing ADR scheme, and a changed decision gets a new ADR that supersedes the old one.
+- codebase-design: adds principles for Hyrum's law, adding rather than changing an interface, and one error strategy per interface.
 - security-and-hardening: new skill, started from Addy Osmani's agent-skills; checks code that handles input, auth, data storage or integrations against the OWASP Top Ten, with threat-modelling, secrets and dependency supply-chain rules.
 - deprecation-and-migration: new skill, started from Addy Osmani's agent-skills; plans removing old systems, APIs and features, including advisory versus compulsory deprecation and expand/contract schema migrations.
 - shipping-and-launch: new skill, started from Addy Osmani's agent-skills; works through a pre-launch checklist, staged rollout, monitoring and a rollback plan before deploying to production.

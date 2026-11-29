@@ -33,12 +33,13 @@ Break the work into **tracer bullet** tickets.
 - A completed slice is demoable or verifiable on its own
 - Each slice is sized to fit in a single fresh context window
 - Any prefactoring should be done first
+- Split a ticket with "and" in its title, acceptance criteria that don't fit in about three bullets, or a reach into two or more independent subsystems
 
 </vertical-slice-rules>
 
 When a slice is the same mechanical edit repeated across many places, its first ticket is the **lever**: a script or codemod that does the edit, proven on one hand-done instance.
 
-Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
+Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately. Within what the edges allow, put the high-risk or uncertain tickets first, so a bad assumption fails early.
 
 Split each ticket's acceptance criteria into **Automated verification** (checks a test or command runs, using the repo's real commands) and **Manual verification** (checks made by driving the real app, with the repo's `verify-<app>` skill if it has one). The agent that builds the ticket runs both.
 
