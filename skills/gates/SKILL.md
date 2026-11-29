@@ -29,6 +29,7 @@ Each gate pays off for its own reason. Recommend each one separately:
 | **dry** | several people or agents work in parallel |
 | **mutation** | tests carry real risk: money, data, auth |
 | **leftovers** | debug code, untracked TODOs or temporary comments reach commits |
+| **weakened** | agents skip or delete tests, add suppressions, or lower thresholds to get green; not on by default |
 | **comments** | agents write comments outside the keep list |
 | **behaviour guards** | agents keep breaking a repo rule: editing generated or vendored code, skipping hooks, pushing to the main branch |
 
@@ -57,9 +58,10 @@ Copy [`template/gates`](template/gates) to `scripts/gates`, and copy only the ap
 - **Thresholds.** Existing code ratchets against `main`: a score can't get worse. New code has fixed thresholds: CRAP under 10, duplication under 0.8. Set `GATES_THRESHOLDS` only when the user picks other numbers.
 - **Tools.** For Clojure, Java, Go, TS/JS, Rust and Python, use Uncle Bob's [crapper](https://github.com/unclebob/crapper), [dryer](https://github.com/unclebob/dryer) and [mutator](https://github.com/unclebob/mutator), which the shipped adapters already call. mutator needs crapper checked out next to it. Point the adapters at the checkouts with `CRAPPER`, `DRYER` and `MUTATOR`. For other languages, use the tools the repo already has, then established ones (StrykerJS, mutmut, jscpd, a linter's complexity rule plus coverage), and write an adapter that prints the same `key<TAB>score` lines.
 - **Leftovers.** The shipped adapter covers TODOs that don't name an issue, temporary comments and debug calls. When the repo's linter can flag commented-out code, unused imports or deprecated APIs, add an adapter that turns its findings on changed files into `key<TAB>1` lines.
+- **Weakened.** Off by default; enable it by copying `template/gates.d/weakened`. It flags added test skips and checker suppressions, deleted test files, assertions removed from a test file that stays, and lowered threshold keys such as `fail_under` or `max-warnings`. It reads diff lines, not syntax, so expect false positives: consolidating tests into a parameterized one drops assertion lines, `.only(` or `.skip(` can belong to a non-test API, and a deleted fixture under a test directory counts as a deleted test file. A line that names an issue, as in `(#42)`, passes. A custom adapter gets deleted files in `GATES_DELETED` and runs when nothing but deletions changed, so it must print nothing when it has no files and nothing deleted to look at.
 - **Comments.** Copy [`template/check-comments`](template/check-comments) to `scripts/check-comments`. It's a PostToolUse check, not a `gates.d` adapter.
 
-Run `scripts/gates --changed` once by hand. Any gate that blocks on the current code is a calibration problem: fix the adapter or the threshold with the user before enforcing it.
+Run `scripts/gates --changed` once by hand. Any gate that blocks on the current code is a calibration problem: fix the adapter or the threshold with the user before enforcing it. Then prove each gate fails on a known violation and passes on a clean control, not only that it passes.
 
 ### Pre-commit
 

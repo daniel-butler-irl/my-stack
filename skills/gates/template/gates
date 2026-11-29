@@ -7,14 +7,16 @@
 #
 # An adapter takes file paths as arguments and prints one "key<TAB>score" line per
 # finding, higher being worse, and gets its threshold as GATES_THRESHOLD. A key that existed at the merge-base can't score higher
-# than it did there. A new key must score under its gate's threshold, set as
+# than it did there. Deleted files are never passed as arguments; every adapter gets them as a
+# newline-separated list in GATES_DELETED and runs even when no file changed, so with no
+# arguments and nothing deleted that concerns it, it prints nothing. A new key must score under its gate's threshold, set as
 # "gate=n" words in GATES_THRESHOLDS, which override the defaults below.
 # Exit codes: 0 nothing blocks, 1 usage error, 2 a gate blocks.
 
 set -u
 set -f
 
-thresholds="crap=10 dry=0.8 mutation=1 leftovers=1 ${GATES_THRESHOLDS:-}"
+thresholds="crap=10 dry=0.8 mutation=1 leftovers=1 weakened=1 ${GATES_THRESHOLDS:-}"
 base=${GATES_BASE:-main}
 changed=0
 only=""
@@ -62,16 +64,23 @@ trap cleanup EXIT
 trap 'exit 1' INT TERM
 
 if [ "$changed" = 1 ]; then
-  { git -c core.quotepath=off diff --name-only --diff-filter=ACMR "$merge_base"; git -c core.quotepath=off ls-files --others --exclude-standard; } | sort -u
+  { git -c core.quotepath=off diff -M --name-only --diff-filter=ACMR "$merge_base"; git -c core.quotepath=off ls-files --others --exclude-standard; } | sort -u
 else
   git -c core.quotepath=off ls-files
 fi | grep -v -e "^$self/gates\$" -e "^$self/gates\.d/" | while IFS= read -r file; do
   [ -f "$file" ] && printf '%s\n' "$file"
 done > "$tmp/files"
 
+deleted=""
+if [ "$changed" = 1 ]; then
+  deleted=$(git -c core.quotepath=off diff -M --name-only --diff-filter=D "$merge_base" | grep -v -e "^$self/gates\$" -e "^$self/gates\.d/" | while IFS= read -r file; do
+    [ -e "$file" ] || printf '%s\n' "$file"
+  done)
+fi
+
 if [ "$changed" = 1 ]; then scope="changed files"; else scope="all files"; fi
 echo "gates · $scope · vs $base"
-if [ ! -s "$tmp/files" ]; then
+if [ ! -s "$tmp/files" ] && [ -z "$deleted" ]; then
   echo "  verdict   nothing changed"
   exit 0
 fi
@@ -90,7 +99,9 @@ base_files() {
 score() {
   gate=$1 dir=$2 out=$3
   shift 3
-  (cd "$dir" && GATES_BASE=$merge_base GATES_THRESHOLD=$(threshold "$gate") "$adapters/$gate" "$@") > "$out" 2> "$tmp/stderr"
+  gone=""
+  [ "$dir" = "$root" ] && gone=$deleted
+  (cd "$dir" && GATES_BASE=$merge_base GATES_DELETED=$gone GATES_THRESHOLD=$(threshold "$gate") "$adapters/$gate" "$@") > "$out" 2> "$tmp/stderr"
 }
 
 threshold() {
