@@ -4,9 +4,11 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
-- refactor: the behaviour pin also covers error behaviour, side effects and ordering, and the subtract step checks git history for why code exists before deleting it and keeps wrappers that name a concept and unrelated logic apart.
-- blast-radius: adds a disproof pass after the proof, where a fresh subagent gets only the diff and what must stay true and is asked what breaks, and any risk you had cleared is re-checked.
-- code-review: confirms the checkout is clean and on the reviewed ref before probes run, gives sub-agents the diff and what the change must do rather than the author's conclusions, labels defects already in the base apart from ones the change adds (zero findings is valid), flags dependency changes as a smell, and has the Standards sub-agent run a mutation probe in a throwaway worktree, reporting a mutation that stays green as a missing test.
+- refactor: the behaviour pin also covers error behaviour, side effects and ordering, and the subtract step checks git history for why code exists before deleting it, collapses a one-caller wrapper unless its name carries a domain concept, and doesn't fold unrelated logic into one function.
+- blast-radius: adds a disproof pass on the merged result after the proof and the split by area, where a fresh subagent gets only the diff and what must stay true and is asked what breaks, and any risk you had cleared is re-checked.
+- code-review: confirms the checkout is clean (untracked files included) and on the reviewed ref before probes run, and reviews a clean worktree of the ref or tells you if it isn't.
+- code-review: gives no sub-agent the PR description or the author's conclusions (the commit list is the exception), tells each to find issues or say none found, labels defects already in the base apart from ones the change adds, and flags dependency changes as a smell.
+- code-review: the Standards sub-agent runs a mutation probe in a throwaway worktree when the repo has a runnable test suite, and reports a mutation that stays green as a `should` finding that names the missing test.
 - diagnosing-bugs: commits the failing regression test before the fix (or, where the team squashes, lands them together with the failing-then-passing run in the PR's Evidence section), leaves out "might help" changes with no evidence behind them, and reverts what each refuted hypothesis motivated.
 - five-whys: when two or more fixes sharing one premise have failed, writes the premise down and tests it before proposing another fix.
 - intent: states what done looks like as a check you can run or see before the work starts, and never loosens it to call the work finished.

@@ -24,7 +24,7 @@ Describe the module layout, interfaces and call graph you'd build if starting to
 
 ## 4. Subtract first
 
-Delete dead code, collapse wrappers with one caller, drop redundant validators and remove orphan references before building the new shape. Before deleting code that looks dead or redundant, read its `git blame` and history for why it exists. Keep a wrapper whose name gives a concept a name, and don't merge unrelated logic. Commit the subtraction on its own with the pin green. Ship the smallest change that reaches the target, and revert a speculative cleanup that "might help".
+Delete dead code, collapse wrappers with one caller unless the name carries a domain concept, drop redundant validators and remove orphan references before building the new shape. Before deleting code that looks dead or redundant, read its `git blame` and history for why it exists. Don't fold unrelated logic into one function. Commit the subtraction on its own with the pin green. Ship the smallest change that reaches the target, and revert a speculative cleanup that "might help".
 
 ## 5. Reshape in small steps
 
