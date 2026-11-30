@@ -15,7 +15,7 @@ This is not `prototype`, which builds throwaway code to answer one specific desi
 
 The prototype lives on its own branch, `vibe-prototype/<name>`, and stays there. Its code is never used: the implementation isn't meant to be correct, it's just the ideas thrown together. What comes out of it is a spec, written by `/prototype-to-spec`, and the real build starts from that spec.
 
-Say this to me once, when you create the branch. If I later ask to merge the branch, open a pull request from it into the main branch, rebase or cherry-pick its commits onto real work, or copy its code into another branch, warn me first: the code was never meant to be correct, and the way forward is the spec. Do it only if I still want it after the warning.
+If I ask to merge the branch, open a pull request from it into the main branch, rebase or cherry-pick its commits onto real work, or copy its code into another branch, warn me first: the code was never meant to be correct, and the way forward is the spec. Do it only if I still want it after the warning.
 
 ## 1. Start the branch
 
@@ -32,7 +32,9 @@ Build the whole thing, quickly, so I can try it:
 - **Trivial to run.** One command or one file to open. Tell me what it is every time it changes.
 - **Commit freely** to the branch, after each change, with a short message saying what you tried.
 
-The repo's gate and comment hooks will still report on this branch. Those reports are for real work: read past them and carry on. Keep to any hook that blocks a push to the main branch, and never bypass a hook with `--no-verify` or similar.
+The repo's gate and comment hooks will still report on this branch. Those reports are for real work: read past them and carry on. Keep to any hook that blocks a push to the main branch.
+
+If a hook blocks a commit, or blocks you from finishing, stop and ask me what to do. Leave the hook as it is, and never get round it with `--no-verify` or any other workaround.
 
 ## 3. Iterate on how it feels
 
