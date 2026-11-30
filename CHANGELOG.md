@@ -4,6 +4,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
+- pr: warns before opening a PR from a `vibe-prototype/` branch, since that branch is never merged, and opens it only if you insist.
 - vibe-prototype: new skill. Vibe codes a whole prototype by feel on its own `vibe-prototype/<name>` branch, with no tests or gates, iterating with you on how features and interfaces feel; the branch is never merged, and a hook that blocks a commit stops it to ask you.
 - prototype-to-spec: new skill. Turns a finished vibe prototype branch into a spec on the issue tracker, using `to-spec`'s template and publishing, taking the prototype's features, interfaces and behaviour but not its code, linking the branch and leaving it unmerged.
 - intent: routes trying ideas out by feel, with no specific question, to `vibe-prototype`, and a finished vibe prototype to `prototype-to-spec`, then on as Large from `to-tickets`.

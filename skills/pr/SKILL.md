@@ -12,6 +12,8 @@ metadata:
 
 If the diff is over about 1000 changed lines (count with `git diff --shortstat <base>...HEAD`, not counting vendored, generated or verbatim-copied files), tell the user before writing the PR, and either explain why it belongs together or propose a split. This is a prompt, not a limit.
 
+If the branch is a `vibe-prototype/` branch, warn the user before opening the PR: that branch is never merged, and its output is a spec, through `/prototype-to-spec`. Open the PR only if they insist.
+
 Use this template for writing the PR body:
 
 ```markdown
