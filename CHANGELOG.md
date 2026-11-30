@@ -2,7 +2,7 @@
 
 The version of this skill stack, and what changed in each release. See [`AGENTS.md`](AGENTS.md) for how it's kept up to date and how a release is cut.
 
-## Unreleased
+## 0.7.0 - 2026-11-30
 
 - pr: warns before opening a PR from a `vibe-prototype/` branch, since that branch is never merged, and opens it only if you insist.
 - vibe-prototype: new skill. Vibe codes a whole prototype by feel on its own `vibe-prototype/<name>` branch, with no tests or gates, iterating with you on how features and interfaces feel; the branch is never merged, and a hook that blocks a commit stops it to ask you.
