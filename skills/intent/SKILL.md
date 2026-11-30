@@ -42,7 +42,7 @@ Lead every reply to me (the playback, parked decisions, answers, reports, the fi
 The skills in this stack sit next to this one, at `../<name>/SKILL.md` from this file.
 
 - Skills you can call with the Skill tool, call that way.
-- Some skills are set so only I can start them by command (`disable-model-invocation: true`): `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder`, `implement`, `implement-spec`, `handoff`, `retro`, `setup-matt-pocock-skills`, `update-skills`, `blast-radius`, `correct`, `create-verification-skill`, `maintain-verification-skill`, `how`, `why`, `slowdown` and `vibe-prototype`. Asking for my intent is asking for those too, when the work needs them. Follow its `SKILL.md` as if I had typed its command: here when it's a conversation with me, in a worker otherwise (see **Who does the work**).
+- Some skills are set so only I can start them by command (`disable-model-invocation: true`): `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder`, `implement`, `implement-spec`, `handoff`, `retro`, `setup-matt-pocock-skills`, `update-skills`, `blast-radius`, `correct`, `create-verification-skill`, `maintain-verification-skill`, `how`, `why`, `slowdown`, `vibe-prototype` and `prototype-to-spec`. Asking for my intent is asking for those too, when the work needs them. Follow its `SKILL.md` as if I had typed its command: here when it's a conversation with me, in a worker otherwise (see **Who does the work**).
 - If you can't run a skill (you can't find its `SKILL.md`, it isn't installed, this harness won't let you, or it has to start in a fresh session), say so and why. Give me the exact command to paste, with its argument, in its own code block, and stop there. Don't fake the skill's work from memory.
 
 Either way, read a skill's `SKILL.md` before you use it. The summaries below are for orientation, and the skill wins when they disagree. If a skill exists that isn't in this file, use it when its `description` fits.
@@ -127,6 +127,7 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 | Note something to do later, not now | Open one issue for it. Read `kinds/issues.md` first. |
 | Kick ideas around, explore options or see what's out there: there's no intent yet, just an area | Use `brainstorm` instead of sizing. If I want to carry on from what it records, that record is the intent. |
 | Try ideas out by feel, with no specific question, before anything is specced | Use `vibe-prototype` instead of sizing. |
+| Turn a finished vibe prototype into a spec | Use `prototype-to-spec`, then carry on as **Large** from `to-tickets`. |
 | Stress-test a plan or idea, with nothing to build yet | Use `grill-with-docs`, or `grilling` when there's no repo to keep docs in. |
 | Improve a module's design, find a seam, make code easier to test | Use `codebase-design` to design the change, then do it at its size. |
 | Restructure code without changing what it does: a refactor | Use `refactor` at its size, with `codebase-design` for the target shape. |
@@ -144,7 +145,7 @@ Some intents are a kind of work, whatever their size. Check these first. Skills 
 | Look back on a session to improve the setup | Use `retro`. |
 | Pull upstream changes into my skill stack | Use `update-skills`. |
 
-Read `kinds/issues.md` as soon as an issue comes into the work, before the playback when it's there from the start: I gave you one, you'd open one, or the route uses `to-spec`, `to-tickets`, `wayfinder`, `implement-spec` or `code-review`.
+Read `kinds/issues.md` as soon as an issue comes into the work, before the playback when it's there from the start: I gave you one, you'd open one, or the route uses `to-spec`, `prototype-to-spec`, `to-tickets`, `wayfinder`, `implement-spec` or `code-review`.
 
 ## 6. Finish
 

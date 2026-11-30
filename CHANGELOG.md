@@ -5,7 +5,8 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 ## Unreleased
 
 - vibe-prototype: new skill. Vibe codes a whole prototype by feel on its own `vibe-prototype/<name>` branch, with no tests or gates, iterating with you on how features and interfaces feel; the branch is never merged.
-- intent: routes trying ideas out by feel, with no specific question, to `vibe-prototype`.
+- prototype-to-spec: new skill. Turns a finished vibe prototype branch into a spec on the issue tracker, using `to-spec`'s template and publishing, taking the prototype's features, interfaces and behaviour but not its code, linking the branch and leaving it unmerged.
+- intent: routes trying ideas out by feel, with no specific question, to `vibe-prototype`, and a finished vibe prototype to `prototype-to-spec`, then on as Large from `to-tickets`.
 
 ## 0.6.0 - 2026-11-30
 

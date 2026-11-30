@@ -54,6 +54,7 @@ Start with [`/intent`](skills/intent/SKILL.md). Tell it what you want; it sizes 
 | Settle decisions | `vibe-prototype` | Vibe codes a whole prototype by feel, on a branch that's never merged | Mine |
 | Settle decisions | `research` | Facts from primary sources, saved as notes | Matt Pocock |
 | Plan | `to-spec` | Turns the conversation into a spec on the issue tracker | Matt Pocock |
+| Plan | `prototype-to-spec` | Turns a vibe prototype's ideas into a spec on the issue tracker | Mine |
 | Plan | `to-tickets` | Breaks a spec into tickets with blocking edges | Matt Pocock |
 | Plan | `wayfinder` | Maps work too big for one session as decision tickets | Matt Pocock |
 | Build | `tdd` | Red, green, refactor at agreed seams | Matt Pocock |
