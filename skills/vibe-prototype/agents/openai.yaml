@@ -1,0 +1,5 @@
+interface:
+  display_name: "Vibe Prototype"
+  short_description: "Vibe code a throwaway prototype on its own branch"
+policy:
+  allow_implicit_invocation: false

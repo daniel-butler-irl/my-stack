@@ -126,6 +126,13 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 - **Why:** not stated yet. In my words: "hard gates and verification of that actual application".
 - **Since:** 2026-11-17
 
+## Prototypes and specs
+
+### Prototype code is never merged; the spec is the output
+
+- **Why:** "We vibe code a prototype, and once we're happy with it, that code lives in a branch and never gets merged into main. We don't use that code. We base a spec on what we vibe coded. That way we don't need to spec everything out up front: we vibe code it and see how we feel about different features, interfaces, etc. No tests or anything like that in the vibe prototype." "We don't expect the implementation to be correct in the prototype. It's just the ideas thrown together." (issue #30)
+- **Since:** 2026-11-17
+
 ## Superseded
 
 Nothing yet.

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Prototype to Spec"
+  short_description: "Turn a vibe prototype branch into a spec"
+policy:
+  allow_implicit_invocation: false
