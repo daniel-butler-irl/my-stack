@@ -51,6 +51,7 @@ Start with [`/intent`](skills/intent/SKILL.md). Tell it what you want; it sizes 
 | Settle decisions | `domain-modeling` | Keeping the project's glossary and ADRs | Matt Pocock |
 | Settle decisions | `codebase-design` | Deep modules, interfaces and seams, and who decides them | Matt Pocock |
 | Settle decisions | `prototype` | Throwaway code to answer a design question | Matt Pocock |
+| Settle decisions | `vibe-prototype` | Vibe codes a whole prototype by feel, on a branch that's never merged | Mine |
 | Settle decisions | `research` | Facts from primary sources, saved as notes | Matt Pocock |
 | Plan | `to-spec` | Turns the conversation into a spec on the issue tracker | Matt Pocock |
 | Plan | `to-tickets` | Breaks a spec into tickets with blocking edges | Matt Pocock |

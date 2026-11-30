@@ -2,6 +2,11 @@
 
 The version of this skill stack, and what changed in each release. See [`AGENTS.md`](AGENTS.md) for how it's kept up to date and how a release is cut.
 
+## Unreleased
+
+- vibe-prototype: new skill. Vibe codes a whole prototype by feel on its own `vibe-prototype/<name>` branch, with no tests or gates, iterating with you on how features and interfaces feel; the branch is never merged.
+- intent: routes trying ideas out by feel, with no specific question, to `vibe-prototype`.
+
 ## 0.6.0 - 2026-11-30
 
 - pr: asks you to justify or split a diff over about 1000 changed lines.
