@@ -2,7 +2,7 @@
 
 The version of this skill stack, and what changed in each release. See [`AGENTS.md`](AGENTS.md) for how it's kept up to date and how a release is cut.
 
-## Unreleased
+## 0.6.0 - 2026-11-30
 
 - pr: asks you to justify or split a diff over about 1000 changed lines.
 - ci-cd-and-automation: new skill, started from Addy Osmani's agent-skills; sets up CI quality gates and deployment pipelines, and feeds CI failures back into the work.
