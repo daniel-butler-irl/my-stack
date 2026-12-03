@@ -4,7 +4,7 @@ description: Compact the current conversation into a handoff document for anothe
 argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
 ---
-<!-- upstream: vendor/mattpocock/skills/productivity/handoff @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
+<!-- upstream: vendor/mattpocock/skills/productivity/handoff @ fe3b143d813e0d9f0b22531e4e4c5f239745d643 -->
 
 Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
 

@@ -2,6 +2,18 @@
 
 The version of this skill stack, and what changed in each release. See [`AGENTS.md`](AGENTS.md) for how it's kept up to date and how a release is cut.
 
+## 0.8.0 - 2026-12-03
+
+- be-delusional: new command-only skill that rewrites a timid prompt into a 10x–100x target on the same axis, with a hard invariant and a proof bar, then stops for review.
+- intent: routes raising a task's target by an order of magnitude to `be-delusional`.
+- browser-testing-with-devtools: the untrusted-content rule describes injection attempts instead of quoting them, so skill scanners no longer flag it.
+- source-driven-development: the list of directives to ignore describes injection attempts instead of quoting them, so skill scanners no longer flag it.
+- shipping-and-launch: the example error handler returns 4xx errors to the client with a generic body and reports only 5xx.
+- domain-modeling: outdated ADRs are deleted instead of marked superseded, and ADRs no longer carry a Status field.
+- domain-modeling: glossary definitions bold the other terms they mention.
+- setup-matt-pocock-skills: the GitHub frontier query is a single `gh api` call over the map's sub-issues.
+- to-tickets: the ticket template shows the parent issue's title with its reference, and the section is optional.
+
 ## 0.7.0 - 2026-11-30
 
 - pr: warns before opening a PR from a `vibe-prototype/` branch, since that branch is never merged, and opens it only if you insist.

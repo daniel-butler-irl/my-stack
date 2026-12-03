@@ -2,7 +2,7 @@
 name: codebase-design
 description: Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.
 ---
-<!-- upstream: vendor/mattpocock/skills/engineering/codebase-design @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
+<!-- upstream: vendor/mattpocock/skills/engineering/codebase-design @ fe3b143d813e0d9f0b22531e4e4c5f239745d643 -->
 
 # Codebase Design
 

@@ -2,7 +2,7 @@
 name: unslop
 description: Cut AI tells from writing people will read. Use when writing or reviewing prose for a person, such as PR bodies, specs, tickets, reports, docs and replies. For skills and agent instruction files, use `writing-for-agents`.
 ---
-<!-- upstream: vendor/cursor-plugins/pstack/skills/unslop @ e1cc03121a0e71129a4fb730d7c5528a0a3e43c8 -->
+<!-- upstream: vendor/cursor-plugins/pstack/skills/unslop @ ee0b0d82edfc0b352f78943a4703b7866d0f98e6 -->
 
 # Unslop
 

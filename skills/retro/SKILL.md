@@ -3,7 +3,7 @@ name: retro
 description: "Conduct a retrospective on a coding session."
 disable-model-invocation: true
 ---
-<!-- upstream: vendor/mattpocock/skills/engineering/retro @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
+<!-- upstream: vendor/mattpocock/skills/engineering/retro @ fe3b143d813e0d9f0b22531e4e4c5f239745d643 -->
 
 The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
 

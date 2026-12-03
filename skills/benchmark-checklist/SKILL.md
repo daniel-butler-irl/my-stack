@@ -2,7 +2,7 @@
 name: benchmark-checklist
 description: "Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report or act on it. Use when you run a benchmark or report a speedup or regression you measured."
 ---
-<!-- upstream: vendor/cursor-plugins/pstack/skills/benchmark-checklist @ e1cc03121a0e71129a4fb730d7c5528a0a3e43c8 -->
+<!-- upstream: vendor/cursor-plugins/pstack/skills/benchmark-checklist @ ee0b0d82edfc0b352f78943a4703b7866d0f98e6 -->
 
 # Benchmark checklist
 

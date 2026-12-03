@@ -3,7 +3,7 @@ name: implement-spec
 description: "Implement the result of /to-spec and /to-tickets in code."
 disable-model-invocation: true
 ---
-<!-- upstream: vendor/mattpocock/skills/engineering/implement-spec @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
+<!-- upstream: vendor/mattpocock/skills/engineering/implement-spec @ fe3b143d813e0d9f0b22531e4e4c5f239745d643 -->
 
 You have been provided a spec. This spec should have tickets associated with it, describing how to implement the spec.
 

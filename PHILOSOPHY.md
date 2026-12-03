@@ -68,6 +68,11 @@ New skills should fit what's here. When one doesn't, either the skill changes to
 - **Why:** not stated yet. I kept this even for fully autonomous runs: pushing to a shared branch, deleting data, migrations, and anything outside the repo wait for me.
 - **Since:** 2026-11-16
 
+### Outdated ADRs get deleted, not kept and marked superseded
+
+- **Why:** "They'll be in the commit history still, so still accessible if really needed for an audit in the future." Said along with the evidence in mattpocock/skills#822: on a project with 72 ADRs, 11 were superseded or rejected but still read by agents, statuses were wrong both ways, and an agent reasoned from an ADR marked Proposed that had long since shipped.
+- **Since:** 2026-12-03
+
 ## How agents run the work
 
 ### The main thread never edits files and never makes me wait; all work runs in subagents

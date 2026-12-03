@@ -2,7 +2,7 @@
 name: ci-cd-and-automation
 description: Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipelines. Use when you need to automate quality gates, configure test runners in CI, or establish deployment strategies.
 ---
-<!-- upstream: vendor/addyosmani/skills/ci-cd-and-automation @ e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 -->
+<!-- upstream: vendor/addyosmani/skills/ci-cd-and-automation @ 57d90c8b288b6d87787e6451f24af6e095ef4488 -->
 
 # CI/CD and Automation
 

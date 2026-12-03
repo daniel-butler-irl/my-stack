@@ -2,7 +2,7 @@
 name: diagnosing-bugs
 description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
 ---
-<!-- upstream: vendor/mattpocock/skills/engineering/diagnosing-bugs @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
+<!-- upstream: vendor/mattpocock/skills/engineering/diagnosing-bugs @ fe3b143d813e0d9f0b22531e4e4c5f239745d643 -->
 
 # Diagnosing Bugs
 
