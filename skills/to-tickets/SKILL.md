@@ -3,7 +3,7 @@ name: to-tickets
 description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).
 disable-model-invocation: true
 ---
-<!-- upstream: vendor/mattpocock/skills/engineering/to-tickets @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
+<!-- upstream: vendor/mattpocock/skills/engineering/to-tickets @ fe3b143d813e0d9f0b22531e4e4c5f239745d643 -->
 
 # To Tickets
 
@@ -94,9 +94,9 @@ Do NOT close or modify any parent issue.
 
 <issue-template>
 
-## Parent
+## Parent (optional)
 
-A reference to the parent issue on the tracker (if the source was an existing issue, otherwise omit this section).
+The parent issue's title, followed by its reference on the tracker. Omit this section if the source wasn't an existing issue.
 
 ## What to build
 

@@ -10,6 +10,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - domain-modeling: outdated ADRs are deleted instead of marked superseded, and ADRs no longer carry a Status field.
 - domain-modeling: glossary definitions bold the other terms they mention.
 - setup-matt-pocock-skills: the GitHub frontier query is a single `gh api` call over the map's sub-issues.
+- to-tickets: the ticket template shows the parent issue's title with its reference, and the section is optional.
 
 ## 0.7.0 - 2026-11-30
 
