@@ -4,6 +4,8 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 
 ## Unreleased
 
+- be-delusional: new command-only skill that rewrites a timid prompt into a 10x–100x target on the same axis, with a hard invariant and a proof bar, then stops for review.
+- intent: routes raising a task's target by an order of magnitude to `be-delusional`.
 - browser-testing-with-devtools: the untrusted-content rule describes injection attempts instead of quoting them, so skill scanners no longer flag it.
 - source-driven-development: the list of directives to ignore describes injection attempts instead of quoting them, so skill scanners no longer flag it.
 - shipping-and-launch: the example error handler returns 4xx errors to the client with a generic body and reports only 5xx.
