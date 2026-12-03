@@ -2,7 +2,7 @@
 name: observability-and-instrumentation
 description: Instruments code so production behavior is visible and diagnosable. Use when adding logging, metrics, tracing, or alerting. Use when shipping any feature that runs in production and you need evidence it works. Use when production issues are reported but you can't tell what happened from the available data.
 ---
-<!-- upstream: vendor/addyosmani/skills/observability-and-instrumentation @ e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 -->
+<!-- upstream: vendor/addyosmani/skills/observability-and-instrumentation @ 57d90c8b288b6d87787e6451f24af6e095ef4488 -->
 
 # Observability and Instrumentation
 

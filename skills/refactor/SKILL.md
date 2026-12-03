@@ -2,7 +2,7 @@
 name: refactor
 description: Restructure code without changing what it does. Use when the user asks to refactor, clean up, untangle or reshape code, or to change a module's structure while keeping its behaviour.
 ---
-<!-- upstream: vendor/cursor-plugins/pstack/skills/poteto-mode @ e1cc03121a0e71129a4fb730d7c5528a0a3e43c8 -->
+<!-- upstream: vendor/cursor-plugins/pstack/skills/poteto-mode @ ee0b0d82edfc0b352f78943a4703b7866d0f98e6 -->
 
 # Refactor
 

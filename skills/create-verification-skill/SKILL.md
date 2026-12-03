@@ -3,7 +3,7 @@ name: create-verification-skill
 description: "Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform. Use for /create-verification-skill, \"make a verification skill for this repo\", or when a project has no scripted way to prove UI/CLI/service behavior."
 disable-model-invocation: true
 ---
-<!-- upstream: vendor/cursor-plugins/pstack/skills/create-verification-skill @ e1cc03121a0e71129a4fb730d7c5528a0a3e43c8 -->
+<!-- upstream: vendor/cursor-plugins/pstack/skills/create-verification-skill @ ee0b0d82edfc0b352f78943a4703b7866d0f98e6 -->
 
 # Create a verification skill
 

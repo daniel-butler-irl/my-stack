@@ -3,7 +3,7 @@ name: implement
 description: "Implement a piece of work based on a spec or set of tickets."
 disable-model-invocation: true
 ---
-<!-- upstream: vendor/mattpocock/skills/engineering/implement @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
+<!-- upstream: vendor/mattpocock/skills/engineering/implement @ fe3b143d813e0d9f0b22531e4e4c5f239745d643 -->
 
 Implement the work described by the user in the spec or tickets.
 

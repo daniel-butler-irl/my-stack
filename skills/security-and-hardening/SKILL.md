@@ -2,7 +2,7 @@
 name: security-and-hardening
 description: Hardens code against vulnerabilities. Use when auditing an input handler for vulnerabilities, when handling user input, authentication, data storage, or external integrations, or when checking a login flow is safe against the OWASP Top Ten. Use when building any feature that accepts untrusted data, manages user sessions or session cookies, or interacts with third-party services. Use when auditing dependencies for known vulnerabilities, triaging package-manager audit findings, or assessing supply-chain risk in a new package. Use when personal data or privacy compliance (GDPR, CCPA) is involved.
 ---
-<!-- upstream: vendor/addyosmani/skills/security-and-hardening @ e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 -->
+<!-- upstream: vendor/addyosmani/skills/security-and-hardening @ 57d90c8b288b6d87787e6451f24af6e095ef4488 -->
 
 # Security and Hardening
 

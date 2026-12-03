@@ -2,7 +2,7 @@
 name: frontend-ui-engineering
 description: Builds production-quality, accessible, responsive user-facing UIs. Use when building or modifying interfaces and pages, creating components, implementing layouts, meeting WCAG accessibility requirements, managing state, or when the output needs to look and feel production-quality rather than AI-generated.
 ---
-<!-- upstream: vendor/addyosmani/skills/frontend-ui-engineering @ e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 -->
+<!-- upstream: vendor/addyosmani/skills/frontend-ui-engineering @ 57d90c8b288b6d87787e6451f24af6e095ef4488 -->
 
 # Frontend UI Engineering
 

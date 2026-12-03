@@ -3,7 +3,7 @@ name: grill-with-docs
 description: A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.
 disable-model-invocation: true
 ---
-<!-- upstream: vendor/mattpocock/skills/engineering/grill-with-docs @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
+<!-- upstream: vendor/mattpocock/skills/engineering/grill-with-docs @ fe3b143d813e0d9f0b22531e4e4c5f239745d643 -->
 
 Call the Skill tool twice, for "grilling" and "domain-modeling".
 

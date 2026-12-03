@@ -2,7 +2,7 @@
 name: perf
 description: "Make code faster or leaner with every change tied to a measurement. Use when something is slow or uses too much memory, or to push one metric toward a target over many attempts (a hillclimb)."
 ---
-<!-- upstream: vendor/cursor-plugins/pstack/skills/poteto-mode @ e1cc03121a0e71129a4fb730d7c5528a0a3e43c8 -->
+<!-- upstream: vendor/cursor-plugins/pstack/skills/poteto-mode @ ee0b0d82edfc0b352f78943a4703b7866d0f98e6 -->
 
 # Perf
 

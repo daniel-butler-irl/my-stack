@@ -3,7 +3,7 @@ name: maintain-verification-skill
 description: "Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR of proven corrections. Use for /maintain-verification-skill or \"audit the verify skill\"."
 disable-model-invocation: true
 ---
-<!-- upstream: vendor/cursor-plugins/pstack/skills/maintain-verification-skill @ e1cc03121a0e71129a4fb730d7c5528a0a3e43c8 -->
+<!-- upstream: vendor/cursor-plugins/pstack/skills/maintain-verification-skill @ ee0b0d82edfc0b352f78943a4703b7866d0f98e6 -->
 
 # Maintain a verification skill
 

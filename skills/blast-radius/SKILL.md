@@ -3,7 +3,7 @@ name: blast-radius
 description: "Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up. Use for 'blast radius of X', 'what could this break', or reviewing a small diff you don't trust."
 disable-model-invocation: true
 ---
-<!-- upstream: vendor/cursor-plugins/pstack/skills/blast-radius @ e1cc03121a0e71129a4fb730d7c5528a0a3e43c8 -->
+<!-- upstream: vendor/cursor-plugins/pstack/skills/blast-radius @ ee0b0d82edfc0b352f78943a4703b7866d0f98e6 -->
 
 # Blast radius
 

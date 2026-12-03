@@ -2,7 +2,7 @@
 name: research
 description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
 ---
-<!-- upstream: vendor/mattpocock/skills/engineering/research @ 5863806dd4e15c63174bee4e7515a4256792ecfa -->
+<!-- upstream: vendor/mattpocock/skills/engineering/research @ fe3b143d813e0d9f0b22531e4e4c5f239745d643 -->
 
 Spin up a **background agent** to do the research, so you keep working while it reads. Start it with a fresh context window.
 

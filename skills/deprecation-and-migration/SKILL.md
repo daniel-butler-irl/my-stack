@@ -2,7 +2,7 @@
 name: deprecation-and-migration
 description: Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another. Use when migrating a database schema in production, such as renaming or dropping a column without downtime (expand/contract). Use when deciding whether to maintain or sunset existing code.
 ---
-<!-- upstream: vendor/addyosmani/skills/deprecation-and-migration @ e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 -->
+<!-- upstream: vendor/addyosmani/skills/deprecation-and-migration @ 57d90c8b288b6d87787e6451f24af6e095ef4488 -->
 
 # Deprecation and Migration
 
