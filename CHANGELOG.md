@@ -2,7 +2,7 @@
 
 The version of this skill stack, and what changed in each release. See [`AGENTS.md`](AGENTS.md) for how it's kept up to date and how a release is cut.
 
-## Unreleased
+## 0.8.0 - 2026-12-03
 
 - be-delusional: new command-only skill that rewrites a timid prompt into a 10x–100x target on the same axis, with a hard invariant and a proof bar, then stops for review.
 - intent: routes raising a task's target by an order of magnitude to `be-delusional`.
