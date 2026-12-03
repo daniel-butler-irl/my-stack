@@ -1,5 +1,0 @@
-interface:
-  display_name: "Intent"
-  short_description: "Say what you want and get it done"
-policy:
-  allow_implicit_invocation: false
