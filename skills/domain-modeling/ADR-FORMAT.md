@@ -6,7 +6,7 @@ Create the `docs/adr/` directory lazily: only when the first ADR is needed.
 
 If the repo already has ADRs, follow their location, numbering and headings instead of adding a second scheme, and tell the user about conventions that conflict.
 
-When a decision changes, write a new ADR that supersedes the old one and mark the old one `superseded by ADR-NNNN`. Never delete an ADR.
+The code is the source of truth for what the app does; an ADR only adds why. When the code moves on from an ADR, write a new ADR for the new decision, list the old approach and why it was dropped in its Considered Options, and delete the old ADR. Git history keeps it if it's ever needed, for example for an audit. Also delete any ADR that no longer meets the bar in "When to offer an ADR".
 
 ## Template
 
@@ -22,7 +22,6 @@ That's it. An ADR can be a single paragraph. The value is in recording *that* a 
 
 Only include these when they add genuine value. Most ADRs won't need them.
 
-- **Status** frontmatter (`proposed | accepted | deprecated | superseded by ADR-NNNN`): useful when decisions are revisited
 - **Considered Options**: only when the rejected alternatives are worth remembering
 - **Consequences**: only when non-obvious downstream effects need to be called out
 

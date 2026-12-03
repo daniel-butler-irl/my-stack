@@ -7,6 +7,8 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - browser-testing-with-devtools: the untrusted-content rule describes injection attempts instead of quoting them, so skill scanners no longer flag it.
 - source-driven-development: the list of directives to ignore describes injection attempts instead of quoting them, so skill scanners no longer flag it.
 - shipping-and-launch: the example error handler returns 4xx errors to the client with a generic body and reports only 5xx.
+- domain-modeling: outdated ADRs are deleted instead of marked superseded, and ADRs no longer carry a Status field.
+- domain-modeling: glossary definitions bold the other terms they mention.
 
 ## 0.7.0 - 2026-11-30
 
