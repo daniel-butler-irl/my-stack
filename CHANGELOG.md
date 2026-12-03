@@ -2,6 +2,10 @@
 
 The version of this skill stack, and what changed in each release. See [`AGENTS.md`](AGENTS.md) for how it's kept up to date and how a release is cut.
 
+## Unreleased
+
+- browser-testing-with-devtools: the untrusted-content rule describes injection attempts instead of quoting them, so skill scanners no longer flag it.
+
 ## 0.7.0 - 2026-11-30
 
 - pr: warns before opening a PR from a `vibe-prototype/` branch, since that branch is never merged, and opens it only if you insist.
