@@ -5,6 +5,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 ## Unreleased
 
 - browser-testing-with-devtools: the untrusted-content rule describes injection attempts instead of quoting them, so skill scanners no longer flag it.
+- source-driven-development: the list of directives to ignore describes injection attempts instead of quoting them, so skill scanners no longer flag it.
 
 ## 0.7.0 - 2026-11-30
 
