@@ -9,6 +9,7 @@ The version of this skill stack, and what changed in each release. See [`AGENTS.
 - shipping-and-launch: the example error handler returns 4xx errors to the client with a generic body and reports only 5xx.
 - domain-modeling: outdated ADRs are deleted instead of marked superseded, and ADRs no longer carry a Status field.
 - domain-modeling: glossary definitions bold the other terms they mention.
+- setup-matt-pocock-skills: the GitHub frontier query is a single `gh api` call over the map's sub-issues.
 
 ## 0.7.0 - 2026-11-30
 
